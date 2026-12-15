@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { ModulesStickyList } from "@/components/ui/ModulesStickyList";
+import { DemoRequestButton } from "@/components/ui/DemoRequestModal";
 
 const modules = [
   {
@@ -122,7 +123,7 @@ export default function LCPIPage() {
                 <p className="text-xl text-white/50 leading-relaxed">La Calculatrice de l&apos;Ingénieur Civil</p>
               </div>
               <div className="flex gap-4 flex-wrap">
-                <a href="#demo" className="bg-cyan text-black px-8 py-3.5 font-mono text-[10px] tracking-[0.25em] uppercase hover:bg-cyan/90 transition-colors">Demander une démo</a>
+                <DemoRequestButton product="lcpi" className="bg-cyan text-black px-8 py-3.5 font-mono text-[10px] tracking-[0.25em] uppercase hover:bg-cyan/90 transition-colors">Demander une démo</DemoRequestButton>
                 <a href="#modules" className="border border-white/20 px-8 py-3.5 font-mono text-[10px] tracking-[0.25em] uppercase hover:border-white transition-colors">Explorer →</a>
               </div>
             </div>
@@ -496,7 +497,7 @@ export default function LCPIPage() {
               Rejoignez les bureaux d&apos;études qui ont choisi la rigueur déterministe et l&apos;auditabilité totale pour leurs projets d&apos;infrastructure.
             </p>
             <div className="flex flex-col md:flex-row gap-4 justify-center">
-              <a href="/" className="bg-cyan text-black px-10 py-4 font-mono text-[10px] tracking-[0.3em] uppercase hover:bg-cyan/90 transition-colors">Demander une démo</a>
+              <DemoRequestButton product="lcpi" className="bg-cyan text-black px-10 py-4 font-mono text-[10px] tracking-[0.3em] uppercase hover:bg-cyan/90 transition-colors">Demander une démo</DemoRequestButton>
               <a href="/" className="border border-black/20 text-black px-10 py-4 font-mono text-[10px] tracking-[0.3em] uppercase hover:border-black transition-colors">← Retour à l&apos;accueil</a>
             </div>
           </FadeIn>

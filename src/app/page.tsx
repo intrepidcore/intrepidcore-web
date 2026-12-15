@@ -1,37 +1,41 @@
 import Image from "next/image";
+import Link from "next/link";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { StickyReveal } from "@/components/ui/StickyReveal";
 import { HorizontalScrollCarousel } from "@/components/ui/HorizontalScrollCarousel";
 import { HeroCarousel } from "@/components/ui/HeroCarousel";
 import { ProductTabs } from "@/components/ui/ProductTabs";
-import { StatsCounter } from "@/components/ui/StatsCounter";
+import { ScientificTicker } from "@/components/ui/ScientificTicker";
 import { TestimonialsCarousel } from "@/components/ui/TestimonialsCarousel";
 
 const productsData = [
   {
     id: "lcpi",
     name: "LCPI",
-    tag: "/ 0.1 — Hydraulique & Structure",
+    tag: "0.1 — Hydraulique & Structure",
     image: "/lcpi_mockup_1781920015282.png",
     href: "/produits/lcpi",
+    features: ["Solveur Hardy-Cross et BFS", "Dimensionnement hydraulique", "Conformité BAEL 91"],
     description:
       "Solveurs déterministes pour l'analyse structurelle et le dimensionnement des réseaux. Intégration native des algorithmes de résolution (Hardy-Cross, BFS) et conformité stricte aux normes internationales (BAEL 91).",
   },
   {
     id: "atlas",
     name: "Atlas",
-    tag: "/ 0.2 — Intelligence Spatiale",
+    tag: "0.2 — Intelligence Spatiale",
     image: "/atlas_mockup_1781920004813.png",
     href: "/produits/atlas",
+    features: ["Krigeage KED / RK", "Caractérisation RGA et VBS", "Données sur 56 600 km²"],
     description:
       "Cartographie prédictive et modélisation géostatistique. Analyse spatiale par krigeage (KED, RK) et caractérisation minéralogique (RGA, VBS) couvrant plus de 56 600 km² sur les bassins sédimentaires et zones géologiques prioritaires.",
   },
   {
     id: "ignis",
     name: "IgnisCore",
-    tag: "/ 0.3 — Énergie & Thermochimie",
+    tag: "0.3 — Énergie & Thermochimie",
     image: "/ignis_mockup_1781920024909.png",
     href: "/produits/igniscore",
+    features: ["Moteur thermochimique BioCore", "Valorisation de la biomasse", "Dimensionnement énergétique"],
     description:
       "Modélisation des processus de valorisation de la biomasse. Le moteur BioCore anticipe le comportement thermochimique pour dimensionner les infrastructures énergétiques de demain.",
   },
@@ -76,11 +80,30 @@ const standardsData = [
   },
 ];
 
-const brutalistProducts = [
-  { name: "LCPI", colorHover: "group-hover:text-cyan", desc: "Hydraulique & Structure", href: "/produits/lcpi" },
-  { name: "Atlas", colorHover: "group-hover:text-atlas", desc: "Intelligence Spatiale", href: "/produits/atlas" },
-  { name: "IgnisCore", colorHover: "group-hover:text-ignis", desc: "Énergie & Thermochimie", href: "/produits/igniscore" },
-];
+function SocialIcon({ name }: { name: "linkedin" | "youtube" | "x" }) {
+  if (name === "linkedin") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="h-[18px] w-[18px]" fill="currentColor">
+        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM3.555 20.452h3.564V9H3.555v11.452z" />
+      </svg>
+    );
+  }
+
+  if (name === "youtube") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="h-[18px] w-[18px]" fill="currentColor">
+        <path d="M23.498 6.186a2.994 2.994 0 0 0-2.107-2.118C19.523 3.5 12 3.5 12 3.5s-7.523 0-9.391.568A2.994 2.994 0 0 0 .502 6.186C0 8.056 0 12 0 12s0 3.944.502 5.814a2.994 2.994 0 0 0 2.107 2.118C4.477 20.5 12 20.5 12 20.5s7.523 0 9.391-.568a2.994 2.994 0 0 0 2.107-2.118C24 15.944 24 12 24 12s0-3.944-.502-5.814z" />
+        <path d="m9.6 15.5 6.3-3.5-6.3-3.5v7z" fill="#000" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-[18px] w-[18px]" fill="currentColor">
+      <path d="M18.901 1.153h3.68L14.54 10.83 24 22.847h-7.406l-5.8-7.585-6.63 7.585H.482l8.59-9.782L0 1.153h7.594l5.24 6.932 6.067-6.932zm-1.294 19.58h2.039L6.482 3.153h-2.19l13.315 17.58z" />
+    </svg>
+  );
+}
 
 export default function Home() {
   return (
@@ -112,50 +135,14 @@ export default function Home() {
           </FadeIn>
         </div>
 
-        {/* Scroll to explore */}
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-3">
-          <span className="font-mono text-[8px] tracking-[0.4em] text-white/20 uppercase">
-            Scroll to Explore
-          </span>
-          <div className="w-[1px] h-10 bg-gradient-to-b from-white/20 to-transparent animate-pulse" />
-        </div>
       </section>
 
-      {/* ── STATS COUNTER ── */}
-      <StatsCounter />
+      <ScientificTicker />
 
       {/* ── HORIZONTAL SCROLL-JACKING ── */}
       <div id="products">
         <StickyReveal products={productsData} />
       </div>
-
-      {/* ── RUPTURE VISUELLE BRUTALISTE ── */}
-      <section className="bg-white text-black overflow-hidden">
-        <div className="max-w-[1280px] mx-auto px-8 md:px-12 py-20 md:py-28">
-          <FadeIn>
-            <p className="font-mono text-[9px] tracking-[0.35em] text-[#bbb] uppercase mb-14 md:mb-20">
-              / Écosystème IntrepidCore
-            </p>
-          </FadeIn>
-          <div>
-            {brutalistProducts.map((product, i) => (
-              <FadeIn key={product.name} delay={i * 0.08}>
-                <a
-                  href={product.href}
-                  className="group flex flex-col md:flex-row md:items-baseline md:justify-between border-b border-[#e8e8e8] py-5 md:py-4"
-                >
-                  <span className={`text-[13vw] md:text-[9vw] lg:text-[8vw] font-medium tracking-tighter leading-none text-black transition-colors duration-200 ${product.colorHover}`}>
-                    {product.name}
-                  </span>
-                  <span className="font-mono text-[9px] tracking-[0.25em] text-[#bbb] uppercase mt-2 md:mt-0 group-hover:text-black transition-colors duration-200">
-                    {product.desc} →
-                  </span>
-                </a>
-              </FadeIn>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* ── STANDARD ICES ── */}
       <div id="standards">
@@ -238,10 +225,7 @@ export default function Home() {
               de nos solveurs sur vos projets d&apos;ingénierie civile.
             </p>
             <div className="flex flex-col md:flex-row gap-4 justify-center items-center">
-              <a href="#" className="border border-white px-10 py-4 font-mono text-[10px] tracking-[0.3em] uppercase hover:bg-white hover:text-black transition-colors">
-                Demander une démo
-              </a>
-              <a href="#" className="font-mono text-[10px] text-[#444] tracking-[0.2em] uppercase hover:text-white transition-colors">
+              <a href="mailto:eyaoutir@gmail.com" className="font-mono text-[10px] text-[#444] tracking-[0.2em] uppercase hover:text-white transition-colors">
                 Nous contacter →
               </a>
             </div>
@@ -253,9 +237,19 @@ export default function Home() {
       <footer className="bg-black text-white border-t border-[#111]">
         <div className="max-w-[1280px] mx-auto px-8 md:px-12 pt-14 pb-8 border-b border-[#111]">
           <div className="flex flex-wrap gap-3">
-            {["LINKEDIN", "YOUTUBE", "X / TWITTER", "POLITIQUE DES COOKIES"].map((s) => (
-              <a key={s} href="#" className="border border-[#252525] rounded-full px-5 py-2.5 font-mono text-[9px] tracking-[0.2em] text-[#444] hover:text-white hover:border-[#555] transition-colors uppercase">
-                {s}
+            {[
+              { label: "LinkedIn", name: "linkedin" as const },
+              { label: "YouTube", name: "youtube" as const },
+              { label: "X", name: "x" as const },
+            ].map((item) => (
+              <a
+                key={item.name}
+                href="#"
+                aria-label={item.label}
+                title={item.label}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#252525] text-[#777] transition-colors hover:border-[#555] hover:text-white"
+              >
+                <SocialIcon name={item.name} />
               </a>
             ))}
           </div>
@@ -274,13 +268,19 @@ export default function Home() {
               { title: "Secteurs", color: "text-atlas", links: [{ l: "Génie Hydraulique", h: "#" }, { l: "Géotechnique", h: "#" }, { l: "Valorisation Biomasse", h: "#" }, { l: "Réseaux Incendie", h: "#" }, { l: "Fondations", h: "#" }] },
               { title: "Technologies", color: "text-ignis", links: [{ l: "Modélisation FEA", h: "#" }, { l: "Réseaux PINN", h: "#" }, { l: "Krigeage KED/RK", h: "#" }, { l: "Moteur BioCore", h: "#" }, { l: "Ed25519 + SHA3-256", h: "#" }] },
               { title: "Standards", color: "text-[#555]", links: [{ l: "BAEL 91", h: "#" }, { l: "Eurocodes", h: "#" }, { l: "EPS-001", h: "#" }, { l: "Conformité Sismique", h: "#" }, { l: "Standard ICES", h: "/produits/ices" }] },
-              { title: "Ressources", color: "text-[#555]", links: [{ l: "Documentation", h: "#" }, { l: "Paper Atlas", h: "#" }, { l: "À propos", h: "#" }, { l: "Contact", h: "/#demo" }, { l: "Mentions légales", h: "#" }] },
+              { title: "Ressources", color: "text-[#555]", links: [{ l: "Documentation", h: "#" }, { l: "Paper Atlas", h: "#" }, { l: "À propos", h: "#" }, { l: "Contact", h: "mailto:eyaoutir@gmail.com" }, { l: "Mentions légales", h: "/mentions-legales" }, { l: "Politique de confidentialité", h: "/politique-confidentialite" }] },
             ].map((col) => (
               <div key={col.title}>
                 <h4 className={`font-mono text-[9px] tracking-[0.3em] uppercase mb-6 ${col.color}`}>{col.title}</h4>
                 <ul className="space-y-3.5 text-sm text-[#444]">
                   {col.links.map((link) => (
-                    <li key={link.l}><a href={link.h} className="hover:text-white transition-colors">{link.l}</a></li>
+                    <li key={link.l}>
+                      {link.h.startsWith("mailto:") ? (
+                        <a href={link.h} className="hover:text-white transition-colors">{link.l}</a>
+                      ) : (
+                        <Link href={link.h} className="hover:text-white transition-colors">{link.l}</Link>
+                      )}
+                    </li>
                   ))}
                 </ul>
               </div>
@@ -290,9 +290,17 @@ export default function Home() {
             <p className="font-mono text-[9px] text-[#2a2a2a] uppercase tracking-[0.2em]">
               &copy; {new Date().getFullYear()} IntrepidCore Technologies — Lomé, Togo
             </p>
-            <div className="flex gap-8 font-mono text-[9px] text-[#2a2a2a] uppercase tracking-[0.2em]">
-              {["Terms", "Privacy", "Contact"].map((l) => (
-                <a key={l} href="#" className="hover:text-white transition-colors">{l}</a>
+            <div className="flex flex-wrap gap-5 font-mono text-[9px] text-[#2a2a2a] uppercase tracking-[0.2em]">
+              {[
+                { label: "Mentions légales", href: "/mentions-legales" },
+                { label: "Politique de confidentialité", href: "/politique-confidentialite" },
+                { label: "Contact", href: "mailto:eyaoutir@gmail.com" },
+              ].map((item) => (
+                item.href.startsWith("mailto:") ? (
+                  <a key={item.label} href={item.href} className="hover:text-white transition-colors">{item.label}</a>
+                ) : (
+                  <Link key={item.label} href={item.href} className="hover:text-white transition-colors">{item.label}</Link>
+                )
               ))}
             </div>
           </div>

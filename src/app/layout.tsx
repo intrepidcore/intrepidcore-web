@@ -3,6 +3,7 @@ import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import { HamburgerNav } from "@/components/ui/HamburgerNav";
+import { DemoRequestProvider } from "@/components/ui/DemoRequestModal";
 import { LenisProvider } from "@/components/ui/LenisProvider";
 
 export const metadata: Metadata = {
@@ -27,8 +28,10 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         <LenisProvider>
-          <HamburgerNav />
-          {children}
+          <DemoRequestProvider>
+            <HamburgerNav />
+            {children}
+          </DemoRequestProvider>
         </LenisProvider>
       </body>
     </html>

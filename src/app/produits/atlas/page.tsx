@@ -3,6 +3,7 @@
 import { useRef, useState, useCallback, useEffect } from "react";
 import { motion, useScroll, useTransform, useInView, AnimatePresence } from "framer-motion";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { DemoRequestButton } from "@/components/ui/DemoRequestModal";
 
 const hierarchyLevels = [
   {
@@ -1068,7 +1069,13 @@ export default function AtlasPage() {
                       </li>
                     ))}
                   </ul>
-                  <a href="#demo" className={`text-center py-3 font-mono text-[10px] tracking-[0.25em] uppercase transition-colors ${tier.ctaStyle}`}>{tier.cta}</a>
+                  {tier.cta === "Demander une démo" ? (
+                    <DemoRequestButton product="atlas" className={`text-center py-3 font-mono text-[10px] tracking-[0.25em] uppercase transition-colors ${tier.ctaStyle}`}>
+                      {tier.cta}
+                    </DemoRequestButton>
+                  ) : (
+                    <a href={tier.cta === "Nous contacter" ? "mailto:eyaoutir@gmail.com" : "#demo"} className={`text-center py-3 font-mono text-[10px] tracking-[0.25em] uppercase transition-colors ${tier.ctaStyle}`}>{tier.cta}</a>
+                  )}
                 </div>
               </FadeIn>
             ))}

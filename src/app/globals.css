@@ -93,6 +93,33 @@ body {
 /* Let Lenis manage scroll behavior — override browser smooth-scroll */
 html {
   scroll-behavior: auto;
+  background-color: #000;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+  background: transparent;
+}
+
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-track-piece,
+*::-webkit-scrollbar-corner {
+  background: transparent !important;
+}
+
+*::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.28);
 }
 
 /* Scroll snap — hero section only (proximity = doux, non bloquant) */
@@ -101,4 +128,50 @@ html {
 }
 .hero-snap-target {
   scroll-snap-align: start;
+}
+
+.science-marquee {
+  overflow: hidden;
+}
+
+.science-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: science-marquee 40s linear infinite;
+}
+
+.science-marquee:hover .science-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes science-marquee {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .science-marquee {
+    overflow: visible;
+  }
+
+  .science-marquee-track {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: none;
+  }
+
+  .science-marquee-copy {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .science-marquee-copy:not(:first-child) {
+    display: none;
+  }
 }

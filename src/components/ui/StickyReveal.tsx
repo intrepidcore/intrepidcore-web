@@ -1,212 +1,248 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { cn } from "@/lib/utils";
+import { useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface Product {
   id: string;
   name: string;
   tag: string;
   image: string;
-  description?: string;
+  description: string;
+  features: string[];
+  href: string;
 }
 
 interface StickyRevealProps {
   products: Product[];
 }
 
-const accentMap: Record<string, { text: string; border: string; bar: string; dot: string }> = {
-  lcpi: { text: "text-cyan", border: "border-cyan/30", bar: "bg-cyan", dot: "bg-cyan" },
-  atlas: { text: "text-atlas", border: "border-atlas/30", bar: "bg-atlas", dot: "bg-atlas" },
-  ignis: { text: "text-ignis", border: "border-ignis/30", bar: "bg-ignis", dot: "bg-ignis" },
+const accentMap: Record<string, { text: string; border: string; bar: string }> = {
+  lcpi: { text: "text-cyan", border: "border-cyan/40", bar: "bg-cyan" },
+  atlas: { text: "text-atlas", border: "border-atlas/40", bar: "bg-atlas" },
+  ignis: { text: "text-ignis", border: "border-ignis/40", bar: "bg-ignis" },
 };
 
-function ProductCard({
+const defaultAccent = {
+  text: "text-white",
+  border: "border-white/20",
+  bar: "bg-white",
+};
+
+function StackedProductCard({
   product,
   index,
   total,
+  active,
+  progress,
 }: {
   product: Product;
   index: number;
   total: number;
+  active: boolean;
+  progress: MotionValue<number>;
 }) {
-  const colors = accentMap[product.id] || {
-    text: "text-white",
-    border: "border-white/20",
-    bar: "bg-white",
-    dot: "bg-white",
-  };
-
-  return (
-    <div className="relative w-screen h-full flex-shrink-0 flex flex-col md:flex-row items-stretch">
-      {/* Left — Mockup image */}
-      <div className="w-full md:w-1/2 h-1/2 md:h-full flex items-center justify-center p-6 md:p-16 bg-[#060606]">
-        <div
-          className={cn(
-            "relative w-full h-full max-w-xl max-h-[560px] bg-[#0d0d0d] border overflow-hidden",
-            colors.border
-          )}
-        >
-          <Image
-            src={product.image}
-            alt={product.name}
-            fill
-            className="object-contain p-3 md:p-5"
-            priority={index === 0}
-          />
-
-          {/* Terminal overlay */}
-          <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black via-black/60 to-transparent">
-            <div className="font-mono text-[9px] tracking-[0.18em] text-[#3a3a3a] uppercase">
-              <div className="flex justify-between mb-2">
-                <span>SYSTEM_STATUS</span>
-                <span className={colors.text}>ACTIVE</span>
-              </div>
-              <div className="w-full bg-[#111] h-[2px] overflow-hidden">
-                <motion.div
-                  className={cn("h-full", colors.bar)}
-                  initial={{ width: "0%" }}
-                  whileInView={{ width: "100%" }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 2.5, ease: "easeOut", delay: 0.2 }}
-                />
-              </div>
-              <div className="flex justify-between mt-1">
-                <span>VALIDATION</span>
-                <span>100%</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Right — Content */}
-      <div className="w-full md:w-1/2 h-1/2 md:h-full flex flex-col justify-center p-6 md:p-16 lg:p-20 bg-white">
-        <p className={cn("font-mono text-[9px] md:text-[10px] tracking-[0.3em] uppercase mb-4 md:mb-6", colors.text)}>
-          {product.tag}
-        </p>
-        <h2 className="text-5xl md:text-8xl lg:text-[120px] xl:text-[150px] font-medium tracking-tighter leading-none text-black mb-6 md:mb-8">
-          {product.name}
-        </h2>
-        <p className="text-sm md:text-base text-[#666] leading-relaxed max-w-md">
-          {product.description}
-        </p>
-
-        {/* Progress dots */}
-        <div className="mt-10 md:mt-14 flex items-center gap-3">
-          {Array.from({ length: total }).map((_, j) => (
-            <div
-              key={j}
-              className={cn(
-                "h-[2px] transition-all duration-500",
-                j === index ? cn("w-10", colors.bar) : "w-4 bg-[#ddd]"
-              )}
-            />
-          ))}
-          <span className="ml-4 font-mono text-[9px] tracking-[0.2em] text-[#ccc] uppercase">
-            / 0{index + 1}
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* Desktop — True horizontal scroll-jacking */
-function DesktopReveal({ products }: StickyRevealProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [vw, setVw] = useState(0);
-
-  useEffect(() => {
-    const update = () => setVw(window.innerWidth);
-    update();
-    window.addEventListener("resize", update, { passive: true });
-    return () => window.removeEventListener("resize", update);
-  }, []);
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"],
+  const colors = accentMap[product.id] ?? defaultAccent;
+  const x = useTransform(progress, (value) => {
+    const distance = value - index;
+    if (distance < 0) return `${Math.min(4, -distance * 2)}%`;
+    if (distance <= 0.5) return `${distance * 30}%`;
+    if (distance <= 1) return `${15 - (distance - 0.5) * 21}%`;
+    return "4%";
   });
-
-  const translateX = useTransform(
-    scrollYProgress,
-    [0, 1],
-    [0, -(products.length - 1) * vw]
+  const y = useTransform(progress, (value) => {
+    const distance = value - index;
+    if (distance < 0) return Math.max(-28, distance * 14);
+    if (distance <= 0.5) return distance * 80;
+    if (distance <= 1) return 40 + (distance - 0.5) * 64;
+    return Math.min(96, 72 + (distance - 1) * 12);
+  });
+  const scale = useTransform(progress, (value) =>
+    Math.max(0.92, 1 - Math.abs(value - index) * 0.035)
+  );
+  const rotate = useTransform(progress, (value) => {
+    const distance = value - index;
+    if (distance < 0) return Math.min(1.2, -distance * 0.4);
+    if (distance <= 0.5) return distance * 4;
+    if (distance <= 1) return 2 - (distance - 0.5) * 2.4;
+    return Math.max(0.4, 0.8 - (distance - 1) * 0.1);
+  });
+  const opacity = useTransform(progress, (value) =>
+    Math.max(0.58, 1 - Math.abs(value - index) * 0.12)
+  );
+  const zIndex = useTransform(
+    progress,
+    (value) => 100 - Math.round(Math.abs(value - index) * 10)
   );
 
   return (
-    <div
-      ref={containerRef}
-      style={{ height: `${products.length * 100}vh` }}
+    <motion.article
+      aria-hidden={!active}
+      className={cn(
+        "absolute inset-x-1 top-4 bottom-10 overflow-hidden border bg-[#090909] shadow-[0_30px_70px_rgba(0,0,0,0.55)] md:inset-x-5 md:top-6 md:bottom-14",
+        colors.border
+      )}
+      style={{ x, y, scale, rotate, opacity, zIndex, transformOrigin: "center center" }}
     >
-      <div className="sticky top-0 h-screen overflow-hidden">
-        <motion.div
-          className="flex h-full"
-          style={{ x: translateX, width: `${products.length * 100}vw` }}
-        >
-          {products.map((product, i) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              index={i}
-              total={products.length}
-            />
-          ))}
-        </motion.div>
+      <Image
+        src={product.image}
+        alt={active ? `${product.name} — aperçu de la plateforme` : ""}
+        fill
+        sizes="(max-width: 768px) 100vw, 55vw"
+        className="object-contain p-2 sm:p-4 md:p-6"
+        priority={index === 0}
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/80" />
+      <div className="absolute inset-x-4 top-4 flex items-center justify-between font-mono text-[9px] tracking-[0.2em] text-white/55 uppercase md:inset-x-6 md:top-5 md:text-[10px]">
+        <span>IntrepidCore — {product.name}</span>
+        <span>0{index + 1} — 0{total}</span>
       </div>
-    </div>
-  );
-}
-
-/* Mobile — Vertical stack */
-function MobileReveal({ products }: StickyRevealProps) {
-  return (
-    <div className="bg-white">
-      {products.map((product, i) => {
-        const colors = accentMap[product.id] || {
-          text: "text-white",
-          border: "border-white/20",
-          bar: "bg-white",
-          dot: "bg-white",
-        };
-        return (
-          <div key={product.id} className="border-b border-[#eee]">
-            <div className="relative w-full h-64 bg-[#060606] overflow-hidden">
-              <Image src={product.image} alt={product.name} fill className="object-contain p-4" />
-            </div>
-            <div className="px-6 py-10">
-              <p className={cn("font-mono text-[9px] tracking-[0.3em] uppercase mb-3", colors.text)}>
-                {product.tag}
-              </p>
-              <h2 className="text-5xl font-medium tracking-tighter text-black mb-4">
-                {product.name}
-              </h2>
-              <p className="text-sm text-[#666] leading-relaxed">{product.description}</p>
-              <div className="mt-6 flex items-center gap-2">
-                {products.map((_, j) => (
-                  <div key={j} className={cn("h-[2px]", j === i ? cn("w-8", colors.bar) : "w-3 bg-[#ddd]")} />
-                ))}
-              </div>
-            </div>
-          </div>
-        );
-      })}
-    </div>
+      <div className="absolute inset-x-4 bottom-4 font-mono text-[9px] tracking-[0.18em] text-white/50 uppercase md:inset-x-6 md:bottom-5 md:text-[10px]">
+        <div className="mb-2 flex justify-between">
+          <span>System status</span>
+          <span className={colors.text}>Active</span>
+        </div>
+        <div className="h-px bg-white/15">
+          <div className={cn("h-full w-full", colors.bar)} />
+        </div>
+      </div>
+    </motion.article>
   );
 }
 
 export function StickyReveal({ products }: StickyRevealProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end end"],
+  });
+  const lastIndex = Math.max(products.length - 1, 0);
+  const progress = useTransform(scrollYProgress, [0, 1], [0, lastIndex]);
+
+  useMotionValueEvent(progress, "change", (value) => {
+    const next = Math.min(lastIndex, Math.floor(value + 0.5));
+    setActive((current) => (current === next ? current : next));
+  });
+
+  const product = products[active];
+  if (!product) return null;
+
+  const colors = accentMap[product.id] ?? defaultAccent;
+
   return (
-    <>
-      <div className="hidden md:block">
-        <DesktopReveal products={products} />
+    <section
+      ref={containerRef}
+      aria-label="Plateformes IntrepidCore"
+      className="relative bg-black text-white"
+      style={{ height: `${products.length * 100}svh` }}
+    >
+      <div className="sticky top-16 h-[calc(100svh-4rem)] bg-black md:top-20 md:h-[calc(100svh-5rem)]">
+        <div className="mx-auto grid h-full max-w-[1280px] grid-rows-[0.95fr_1.05fr] gap-3 px-6 py-4 sm:px-8 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:grid-rows-1 md:gap-10 md:px-12 md:py-8 lg:gap-16">
+          <div className="flex min-h-0 flex-col justify-center border-b border-white/10 pb-3 md:border-b-0 md:pb-0 md:pr-4">
+            <p className="mb-3 font-mono text-[9px] tracking-[0.3em] text-white/35 uppercase md:mb-5 md:text-[10px]">
+              Fonctionnalités — IntrepidCore
+            </p>
+
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={product.id}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.24, ease: "easeOut" }}
+              >
+                <p className={cn("mb-2 font-mono text-[10px] tracking-[0.25em] uppercase md:mb-3 md:text-[11px]", colors.text)}>
+                  {product.tag}
+                </p>
+                <h2 className="mb-3 text-[49px] font-medium leading-[0.9] tracking-tighter text-white sm:text-[61px] md:mb-5 md:text-[73px] lg:text-[97px]">
+                  {product.name}
+                </h2>
+                <p className="max-w-xl text-[13px] leading-relaxed text-white/60 sm:text-[15px] md:text-[17px]">
+                  {product.description}
+                </p>
+
+                <div className="mt-4 md:mt-6">
+                  <p className="mb-2 font-mono text-[9px] tracking-[0.22em] text-white/35 uppercase md:mb-3 md:text-[10px]">
+                    Points clés
+                  </p>
+                  <ul className="grid gap-x-4 gap-y-1.5 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
+                    {product.features.map((feature) => (
+                      <li
+                        key={feature}
+                        className="flex items-start gap-2 text-[11px] leading-snug text-white/70 md:text-[13px]"
+                      >
+                        <span className={cn("mt-1 h-1 w-1 flex-shrink-0", colors.bar)} />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <Link
+                  href={product.href}
+                  className={cn(
+                    "mt-4 inline-flex items-center gap-2 border border-white/20 px-3 py-2 font-mono text-[9px] tracking-[0.18em] text-white/70 uppercase transition-colors hover:border-white/60 hover:text-white md:mt-6 md:px-4 md:py-3 md:text-[10px]",
+                    colors.text
+                  )}
+                >
+                  Découvrir {product.name}
+                  <ArrowUpRight size={14} strokeWidth={1.5} />
+                </Link>
+              </motion.div>
+            </AnimatePresence>
+
+            <div
+              className="mt-4 flex items-center gap-2 md:mt-8"
+              role="img"
+              aria-label={`Progression des plateformes : ${active + 1} sur ${products.length}, ${product.name}`}
+            >
+              {products.map((item, index) => (
+                <span
+                  key={item.id}
+                  className="relative h-[2px] w-7 bg-white/15 md:w-9"
+                  aria-hidden="true"
+                >
+                  {active === index && (
+                    <motion.span
+                      layoutId="sticky-reveal-progress"
+                      className={cn("absolute inset-0", colors.bar)}
+                      transition={{ type: "spring", stiffness: 360, damping: 32 }}
+                    />
+                  )}
+                </span>
+              ))}
+              <span className="ml-2 font-mono text-[9px] tracking-[0.2em] text-white/35 uppercase md:text-[10px]">
+                0{active + 1} — 0{products.length}
+              </span>
+            </div>
+          </div>
+
+          <div className="relative min-h-0 h-full w-full overflow-hidden">
+            {products.map((item, index) => (
+              <StackedProductCard
+                key={item.id}
+                product={item}
+                index={index}
+                total={products.length}
+                active={active === index}
+                progress={progress}
+              />
+            ))}
+          </div>
+        </div>
       </div>
-      <div className="md:hidden">
-        <MobileReveal products={products} />
-      </div>
-    </>
+    </section>
   );
 }

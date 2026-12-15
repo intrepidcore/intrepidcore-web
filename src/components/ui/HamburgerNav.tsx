@@ -1,8 +1,11 @@
 "use client";
 
+import Link from "next/link";
+import Image from "next/image";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Menu, Search } from "lucide-react";
+import { useDemoRequest } from "@/components/ui/DemoRequestModal";
 
 const navColumns = [
   {
@@ -23,12 +26,12 @@ const navColumns = [
     ],
   },
   {
-    title: "Entreprise",
+    title: "Entreprises",
     links: [
       { label: "À propos", href: "#" },
       { label: "Recherche & Publications", href: "#" },
       { label: "Partenaires", href: "#" },
-      { label: "Contacter l'équipe", href: "/#demo" },
+      { label: "Contacter l'équipe", href: "mailto:eyaoutir@gmail.com" },
     ],
   },
   {
@@ -45,11 +48,21 @@ const navColumns = [
 export function HamburgerNav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const openDemoRequest = useDemoRequest();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const closeOnDesktop = () => {
+      if (window.innerWidth >= 1024) setOpen(false);
+    };
+
+    window.addEventListener("resize", closeOnDesktop);
+    return () => window.removeEventListener("resize", closeOnDesktop);
   }, []);
 
   useEffect(() => {
@@ -71,13 +84,43 @@ export function HamburgerNav() {
         }`}
       >
         <div className="max-w-[1280px] mx-auto px-8 md:px-12 h-16 md:h-20 flex items-center justify-between">
-          <a href="/" className="flex items-center z-10 relative">
-            <img
+          <Link href="/" className="flex items-center z-10 relative">
+            <Image
               src="/logos/logo-intrepid-core.svg"
               alt="intrepidcore"
-              className="h-7 md:h-9 w-auto brightness-0 invert"
+              width={314}
+              height={50}
+              className="h-8 md:h-12 w-auto"
             />
-          </a>
+          </Link>
+
+          <nav aria-label="Navigation principale" className="hidden lg:flex items-center gap-5 xl:gap-8">
+            {navColumns.map((col) => (
+              <div key={col.title} className="relative group">
+                <button
+                  type="button"
+                  aria-haspopup="true"
+                  className="py-5 font-mono text-[9px] tracking-[0.2em] uppercase text-white/60 hover:text-white focus-visible:outline focus-visible:outline-1 focus-visible:outline-cyan transition-colors"
+                >
+                  {col.title}
+                </button>
+                <div className="invisible pointer-events-none absolute left-0 top-full z-50 w-64 translate-y-2 pt-2 opacity-0 transition-all duration-200 group-hover:visible group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                  <ul className="space-y-1 border border-white/10 bg-[#080808] p-3 shadow-xl">
+                    {col.links.map((link) => (
+                      <li key={link.label}>
+                        <Link
+                          href={link.href}
+                          className="block px-2 py-2 text-sm leading-snug text-[#888] hover:bg-white/5 hover:text-white transition-colors"
+                        >
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ))}
+          </nav>
 
           <div className="flex items-center gap-4 md:gap-6">
             <button
@@ -86,17 +129,21 @@ export function HamburgerNav() {
             >
               <Search size={17} strokeWidth={1.5} />
             </button>
-            <a
-              href="#demo"
-              onClick={() => setOpen(false)}
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                openDemoRequest();
+              }}
               className="hidden md:block font-mono text-[10px] tracking-[0.25em] uppercase text-white/50 hover:text-white transition-colors border border-white/15 hover:border-white/50 px-5 py-2.5"
             >
               Démo
-            </a>
+            </button>
             <button
               onClick={() => setOpen(!open)}
-              className="p-2 text-white/60 hover:text-white transition-colors"
+              className="p-2 text-white/60 hover:text-white transition-colors lg:hidden"
               aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+              aria-expanded={open}
             >
               {open ? (
                 <X size={20} strokeWidth={1.5} />
@@ -129,7 +176,7 @@ export function HamburgerNav() {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.35, delay: 0.08 + i * 0.07, ease: "easeOut" }}
                     >
-                      <p className="font-mono text-[9px] tracking-[0.35em] text-[#3a3a3a] uppercase mb-6 border-b border-[#1a1a1a] pb-3">
+                      <p className="font-mono text-[9px] tracking-[0.35em] text-[#666] uppercase mb-6 border-b border-[#1a1a1a] pb-3">
                         {col.title}
                       </p>
                       <ul className="space-y-4">
@@ -138,7 +185,7 @@ export function HamburgerNav() {
                             <a
                               href={link.href}
                               onClick={() => setOpen(false)}
-                              className="text-base md:text-xl font-medium text-[#444] hover:text-white transition-colors duration-200 leading-snug block"
+                              className="text-base md:text-xl font-medium text-[#888] hover:text-white transition-colors duration-200 leading-snug block"
                             >
                               {link.label}
                             </a>
@@ -163,13 +210,16 @@ export function HamburgerNav() {
                       Lomé, Togo — Afrique de l&apos;Ouest
                     </p>
                   </div>
-                  <a
-                    href="#demo"
-                    onClick={() => setOpen(false)}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setOpen(false);
+                      openDemoRequest();
+                    }}
                     className="text-white border border-white/30 hover:border-white px-10 py-4 font-mono text-[10px] tracking-[0.3em] uppercase hover:bg-white hover:text-black transition-all duration-200"
                   >
                     Demander une démo →
-                  </a>
+                  </button>
                 </motion.div>
               </div>
             </div>
