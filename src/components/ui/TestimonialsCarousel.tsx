@@ -65,11 +65,14 @@ export function TestimonialsCarousel() {
       const nextScrollLeft = Math.max(0, Math.min(maxScroll, track.scrollLeft + delta));
 
       if (nextScrollLeft === track.scrollLeft) {
-        section.removeAttribute("data-lenis-prevent-vertical");
+        section.removeAttribute("data-lenis-prevent");
+        event.preventDefault();
+        window.scrollBy({ top: event.deltaY || event.deltaX, behavior: "auto" });
         return;
       }
 
-      section.setAttribute("data-lenis-prevent-vertical", "");
+      section.setAttribute("data-lenis-prevent", "");
+      event.stopPropagation();
       event.preventDefault();
       track.scrollLeft = nextScrollLeft;
       resumeAt = performance.now() + 1800;
@@ -79,6 +82,7 @@ export function TestimonialsCarousel() {
 
     return () => {
       section.removeEventListener("wheel", handleWheel);
+      section.removeAttribute("data-lenis-prevent");
       if (autoScrollId !== null) window.clearInterval(autoScrollId);
     };
   }, []);

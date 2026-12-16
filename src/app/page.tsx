@@ -229,31 +229,29 @@ export default function Home() {
                 Nous contacter →
               </a>
             </div>
+            <div className="mt-8 flex justify-center gap-3" aria-label="Réseaux sociaux">
+              {[
+                { label: "LinkedIn", name: "linkedin" as const },
+                { label: "YouTube", name: "youtube" as const },
+                { label: "X", name: "x" as const },
+              ].map((item) => (
+                <a
+                  key={item.name}
+                  href="#"
+                  aria-label={item.label}
+                  title={item.label}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#252525] text-[#777] transition-colors hover:border-[#555] hover:text-white"
+                >
+                  <SocialIcon name={item.name} />
+                </a>
+              ))}
+            </div>
           </FadeIn>
         </div>
       </section>
 
       {/* ── MEGA-FOOTER ── */}
       <footer className="bg-black text-white border-t border-[#111]">
-        <div className="max-w-[1280px] mx-auto px-8 md:px-12 pt-14 pb-8 border-b border-[#111]">
-          <div className="flex flex-wrap gap-3">
-            {[
-              { label: "LinkedIn", name: "linkedin" as const },
-              { label: "YouTube", name: "youtube" as const },
-              { label: "X", name: "x" as const },
-            ].map((item) => (
-              <a
-                key={item.name}
-                href="#"
-                aria-label={item.label}
-                title={item.label}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#252525] text-[#777] transition-colors hover:border-[#555] hover:text-white"
-              >
-                <SocialIcon name={item.name} />
-              </a>
-            ))}
-          </div>
-        </div>
         <div className="max-w-[1280px] mx-auto px-8 md:px-12 py-14">
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-10 pb-14 border-b border-[#111]">
             <div className="col-span-2 md:col-span-3 lg:col-span-1">

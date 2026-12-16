@@ -185,13 +185,35 @@ export function DemoRequestProvider({ children }: { children: ReactNode }) {
                 </p>
               )}
 
-              <button
-                type="button"
-                onClick={() => setIsOpen(false)}
-                className="mt-8 border border-white/20 px-5 py-3 font-mono text-[9px] tracking-[0.2em] text-white/70 uppercase transition-colors hover:border-white/60 hover:text-white"
-              >
-                Fermer
-              </button>
+              {product === "lcpi" && (
+                <div className="mt-7 flex flex-col items-center gap-4">
+                  <a
+                    href="https://lcpi-beta.vercel.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono text-[10px] tracking-[0.12em] text-white/55 uppercase underline decoration-white/30 underline-offset-4 transition-colors hover:text-white"
+                  >
+                    Devenir beta testeur
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setIsOpen(false)}
+                    className="border border-white/20 px-5 py-3 font-mono text-[9px] tracking-[0.2em] text-white/70 uppercase transition-colors hover:border-white/60 hover:text-white"
+                  >
+                    Fermer
+                  </button>
+                </div>
+              )}
+
+              {product !== "lcpi" && (
+                <button
+                  type="button"
+                  onClick={() => setIsOpen(false)}
+                  className="mt-8 border border-white/20 px-5 py-3 font-mono text-[9px] tracking-[0.2em] text-white/70 uppercase transition-colors hover:border-white/60 hover:text-white"
+                >
+                  Fermer
+                </button>
+              )}
             </motion.div>
           </motion.div>
         )}
