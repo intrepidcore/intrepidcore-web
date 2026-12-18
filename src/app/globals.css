@@ -554,3 +554,23 @@ body {
     display: none !important;
   }
 }
+
+/* ---------- Séquence applicative : l'explication de chaque étape entre en douceur ---------- */
+@keyframes seq-entree {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.seq-cartouche {
+  animation: seq-entree 420ms var(--ease-out) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .seq-cartouche {
+    animation: none;
+  }
+}

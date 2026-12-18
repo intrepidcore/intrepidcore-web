@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { ModuleIntro } from "@/components/modules/ModuleIntro";
-import { CaptureStory } from "@/components/story/CaptureStory";
+import { AppSequence, type SequenceStep } from "@/components/story/AppSequence";
 import { StructureStory } from "@/components/story/DomainStories";
 import { CtaBlocks, SectionHead, TextLink } from "@/components/ui/primitives";
-import { STRUCTURE_CAPTURES } from "@/lib/recits";
 import { EXTERNAL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -13,6 +12,51 @@ export const metadata: Metadata = {
   alternates: { canonical: "/produits/lcpi/structure" },
   openGraph: { images: [{ url: "/lcpi/structure/ouverture-1600.webp", width: 1600, height: 900, alt: "LCPI Structure" }] },
 };
+
+/* Débuts d'étape dans la séquence à 25 images par seconde (index du montage). */
+const SEQUENCE_IMAGES = 3890;
+const SEQUENCE: SequenceStep[] = [
+  { debut: 0, titre: "Ouvrir l'atelier Structure", texte: "Depuis LCPI, le modèle de démarrage Béton armé ouvre l'assistant de projet Structure.", cadrage: [0, 0.02, 0.62, 0.5] },
+  {
+    debut: 114,
+    titre: "Décrire l'ouvrage",
+    texte: "Bâtiment multi-étagé, Eurocode 2, béton C25/30, trame de deux travées de 5 m sur deux de 4 m, niveaux et emplacement du fichier.",
+    cadrage: [0, 0.02, 0.62, 0.62],
+  },
+  { debut: 361, titre: "Poser les poteaux", texte: "L'outil Poteau s'accroche aux intersections de la trame ; chaque poteau reçoit la section et le béton choisis.", cadrage: [0.3, 0.22, 0.78, 0.82] },
+  {
+    debut: 536,
+    titre: "Tracer les poutres",
+    texte: "Les poutres 30 × 50 se tracent en chaîne continue. Une opération qui touche plusieurs objets demande une confirmation explicite.",
+    cadrage: [0.3, 0.22, 0.78, 0.82],
+  },
+  {
+    debut: 861,
+    titre: "Fermer les planchers",
+    texte: "Dalles de 20 cm créées d'un geste dans les quatre mailles, puis l'étage R+1 monté de la même façon.",
+    cadrage: [0.3, 0.22, 0.78, 0.82],
+  },
+  { debut: 1371, titre: "Contrôler l'ouvrage en 3D", texte: "La maquette tourne sous la souris. Une poutre choisie dans l'explorateur montre sa section et son matériau.", cadrage: [0.2, 0.2, 0.85, 0.95] },
+  {
+    debut: 2017,
+    titre: "Appliquer les charges",
+    texte: "Poids propre pesé à partir de la géométrie et des matériaux, puis 1,5 kN/m² d'exploitation sur le plancher du premier étage.",
+    cadrage: [0.28, 0.18, 0.82, 0.92],
+  },
+  {
+    debut: 2717,
+    titre: "Mailler et calculer",
+    texte: "Combinaisons EN 1990 générées, dalles maillées en quadrangles, étude statique linéaire calculée.",
+    cadrage: [0.3, 0.17, 0.82, 0.9],
+  },
+  { debut: 3420, titre: "Lire les résultats", texte: "Déplacements des nœuds, puis moments dans les barres, avec la légende de l'analyse qui les a produits.", cadrage: [0.2, 0.2, 0.88, 0.95] },
+  {
+    debut: 3738,
+    titre: "Vérifier l'équilibre",
+    texte: "Le cheminement des charges compare actions et réactions : 686,82 kN appliqués, 686,82 kN repris par les appuis, résidu nul.",
+    cadrage: [0.55, 0.17, 0.82, 0.95],
+  },
+];
 
 export default function StructurePage() {
   return (
@@ -52,18 +96,20 @@ export default function StructurePage() {
         </div>
       </section>
 
-      <section className="bg-paper-2 pt-16 md:pt-24" aria-labelledby="titre-captures-structure">
-        <div className="shell">
-          <SectionHead title="Un ouvrage, de la saisie à la vérification." id="titre-captures-structure">
-            <p>Cinq étapes, cinq captures de l&apos;application. La caméra cadre à chaque fois la zone qui porte l&apos;information.</p>
+      <section className="pt-16 md:pt-24" aria-labelledby="titre-sequence-structure">
+        <div className="shell pb-10 md:pb-14">
+          <SectionHead title="Un ouvrage, de la saisie à la vérification." id="titre-sequence-structure">
+            <p>
+              Un immeuble R+1 construit dans LCPI, de l&apos;assistant de projet jusqu&apos;au bilan d&apos;équilibre. Faites défiler : chaque
+              image est un état réel de l&apos;application.
+            </p>
           </SectionHead>
         </div>
-        <CaptureStory
-          shots={STRUCTURE_CAPTURES}
-          label="Récit sur captures : modèle, maillage, charges, résultats et vérification d'une structure dans LCPI"
-          sceneSide="left"
-          caption="Captures de LCPI, module Structure, décembre 2026."
-        />
+        <AppSequence base="/lcpi/structure/sequence/structure" images={SEQUENCE_IMAGES} steps={SEQUENCE} label="Séquence enregistrée dans LCPI Structure : construire, charger, calculer et vérifier un immeuble R+1" />
+        <p className="shell mt-4 text-caption text-ink-3">
+          Séquence enregistrée dans l&apos;application LCPI native le 18 décembre 2026, à 25 images par seconde, sur un projet de démonstration.
+          Montage par extraits successifs, sans accélération ni image ajoutée : chaque image est un état de l&apos;écran.
+        </p>
       </section>
 
       <section id="mesures" className="scroll-mt-24 py-20 md:py-28" aria-labelledby="titre-mesures">
