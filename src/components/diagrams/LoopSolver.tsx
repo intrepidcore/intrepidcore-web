@@ -1,80 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { NETWORK_STEPS, NODES, PIPES, TOLERANCE } from "@/lib/demo-calc";
 
 /*
-  Calcul réel, exécuté dans le navigateur : méthode de Hardy Cross (1936) sur la
-  topologie du réseau public à deux boucles d'Alperovits et Shamir (1977).
-  Demandes du cas publié ; longueurs de 1 000 m ; diamètres et coefficient de
-  Hazen-Williams choisis pour l'illustration. Ce n'est pas le moteur de LCPI,
-  qui utilise la méthode du gradient global : c'est le principe qu'il partage,
-  itérer jusqu'à passer sous une tolérance écrite avant le calcul.
+  Calcul réel, exécuté dans le navigateur : méthode de Hardy Cross sur la
+  topologie publique à deux boucles d'Alperovits et Shamir (voir lib/demo-calc).
+  Ce n'est pas le moteur de LCPI : c'est le principe qu'il partage, itérer
+  jusqu'à passer sous une tolérance écrite avant le calcul.
 */
-
-type Pipe = { id: string; a: number; b: number; d: number };
-const NODES: Record<number, { x: number; y: number; label: string }> = {
-  1: { x: 52, y: 58, label: "Réservoir" },
-  2: { x: 196, y: 58, label: "2" },
-  3: { x: 372, y: 58, label: "3" },
-  4: { x: 196, y: 190, label: "4" },
-  5: { x: 372, y: 190, label: "5" },
-  6: { x: 196, y: 322, label: "6" },
-  7: { x: 372, y: 322, label: "7" },
-};
-const PIPES: Pipe[] = [
-  { id: "1-2", a: 1, b: 2, d: 0.5 },
-  { id: "2-3", a: 2, b: 3, d: 0.25 },
-  { id: "2-4", a: 2, b: 4, d: 0.4 },
-  { id: "3-5", a: 3, b: 5, d: 0.2 },
-  { id: "4-5", a: 4, b: 5, d: 0.2 },
-  { id: "4-6", a: 4, b: 6, d: 0.35 },
-  { id: "5-7", a: 5, b: 7, d: 0.15 },
-  { id: "6-7", a: 6, b: 7, d: 0.2 },
-];
-// Boucles orientées : [identifiant, signe] (signe +1 si le sens de la conduite suit la boucle).
-const LOOPS: [string, number][][] = [
-  [["2-3", 1], ["3-5", 1], ["4-5", -1], ["2-4", -1]],
-  [["4-5", 1], ["5-7", 1], ["6-7", -1], ["4-6", -1]],
-];
-const TOLERANCE = 0.001; // mètre, fixée avant le calcul
-const C = 130;
-const L = 1000;
-
-function resistance(d: number) {
-  return (10.67 * L) / (Math.pow(C, 1.852) * Math.pow(d, 4.87));
-}
-
-type Step = { q: Record<string, number>; residual: number };
-
-function solve(): Step[] {
-  // Débits initiaux (m³/h) qui respectent la continuité aux nœuds.
-  const q: Record<string, number> = { "1-2": 1120, "2-3": 400, "2-4": 620, "3-5": 300, "4-5": 100, "4-6": 400, "5-7": 130, "6-7": 70 };
-  const r = Object.fromEntries(PIPES.map((p) => [p.id, resistance(p.d)]));
-  const head = (id: string) => {
-    const Q = q[id] / 3600;
-    return r[id] * Q * Math.pow(Math.abs(Q), 0.852);
-  };
-  const imbalance = () => Math.max(...LOOPS.map((loop) => Math.abs(loop.reduce((s, [id, sg]) => s + sg * head(id), 0))));
-  const steps: Step[] = [{ q: { ...q }, residual: imbalance() }];
-  for (let it = 0; it < 30 && steps[steps.length - 1].residual > TOLERANCE; it++) {
-    for (const loop of LOOPS) {
-      let num = 0;
-      let den = 0;
-      for (const [id, sg] of loop) {
-        const h = head(id);
-        num += sg * h;
-        den += Math.abs(h / (q[id] / 3600));
-      }
-      const dq = (-num / (1.852 * den)) * 3600;
-      for (const [id, sg] of loop) q[id] += sg * dq;
-    }
-    steps.push({ q: { ...q }, residual: imbalance() });
-  }
-  return steps;
-}
-
-// Le calcul est déterministe : il est fait une fois, au chargement du module.
-const STEPS = solve();
+const STEPS = NETWORK_STEPS;
 
 export function LoopSolver({ tone = "paper" }: { tone?: "paper" | "night" }) {
   const steps = STEPS;

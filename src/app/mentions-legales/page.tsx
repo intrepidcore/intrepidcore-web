@@ -103,6 +103,17 @@ export default function MentionsLegalesPage() {
                   , {c.modification}.
                 </li>
               ))}
+              <li>
+                Image d&apos;ouverture de l&apos;accueil : Milad Fakurian,{" "}
+                <a href="https://unsplash.com/photos/PGdW_bHDbpI" target="_blank" rel="noopener noreferrer">
+                  Unsplash
+                </a>
+                , licence{" "}
+                <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">
+                  Unsplash
+                </a>
+                , recadrée, floutée et animée.
+              </li>
             </ul>
           ),
         },

@@ -22,7 +22,7 @@ export function PageIntro({
       <div className="shell">
         {kicker ? <p className="mb-6 text-small text-ink-3">{kicker}</p> : null}
         <div className="grid-12 gap-y-8 pb-12 md:pb-16">
-          <h1 className="col-span-12 text-h1 font-light tracking-[-0.025em] text-balance lg:col-span-7">{title}</h1>
+          <h1 data-reveal="title" className="col-span-12 text-h1 font-light tracking-[-0.025em] text-balance lg:col-span-7">{title}</h1>
           {lede || aside ? (
             <div className="col-span-12 self-end lg:col-span-4 lg:col-start-9">
               {lede ? <p className="text-lede text-ink-2">{lede}</p> : null}
@@ -55,7 +55,7 @@ export function SectionHead({
       <div className="col-span-12">
         <div className="rule" />
       </div>
-      <h2 className="col-span-12 pt-6 text-h2 font-light tracking-[-0.02em] text-balance lg:col-span-6">{title}</h2>
+      <h2 data-reveal="title" className="col-span-12 pt-6 text-h2 font-light tracking-[-0.02em] text-balance lg:col-span-6">{title}</h2>
       {children ? (
         <div className={cn("col-span-12 pt-0 text-body lg:col-span-5 lg:col-start-8 lg:pt-8", tone === "night" ? "text-night-ink-2" : "text-ink-2")}>
           {children}
@@ -208,4 +208,12 @@ export function Status({ children, tone = "neutral" }: { children: ReactNode; to
       {children}
     </span>
   );
+}
+
+/**
+ * Paire d'actions : deux boîtes de même largeur et de même hauteur, quel que
+ * soit le libellé. Côte à côte sur ordinateur, l'une sous l'autre sur téléphone.
+ */
+export function ButtonPair({ children, className }: { children: ReactNode; className?: string }) {
+  return <div className={cn("grid w-full max-w-[34rem] grid-cols-1 gap-3 sm:grid-cols-2 [&>*]:w-full", className)}>{children}</div>;
 }

@@ -84,7 +84,7 @@ export default function EntreprisePage() {
 
       <section className="py-20 md:py-28">
         <div className="shell">
-          <SectionHead title="Les fondateurs.">
+          <SectionHead title="Les fondateurs." id="fondateurs">
             <p>IntrepidCore est porté par deux cofondateurs, à Lomé.</p>
           </SectionHead>
           <ul className="grid-12 gap-y-8">

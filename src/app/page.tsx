@@ -2,15 +2,39 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { LoopSolver } from "@/components/diagrams/LoopSolver";
-import { ArticleCard } from "@/components/publications/ArticleCard";
-import { ButtonLink, Screen, SectionHead, TextLink } from "@/components/ui/primitives";
-import { ARTICLES } from "@/lib/publications";
+import { FeatureCarousel } from "@/components/publications/FeatureCarousel";
+import { HeroMedia } from "@/components/hero/HeroMedia";
+import { IcesSeal } from "@/components/diagrams/IcesSeal";
+import { TypeText } from "@/components/motion/TypeText";
+import { ButtonLink, Screen, SectionHead, TextLink, ButtonPair } from "@/components/ui/primitives";
+import { ARTICLES, formatDate } from "@/lib/publications";
 import { EXTERNAL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: { absolute: "IntrepidCore, logiciels de calcul pour l'ingénierie civile" },
   alternates: { canonical: "/" },
 };
+
+// Intitulés courts des onglets du carrousel.
+const SHORT: Record<string, string> = {
+  "notre-solveur-de-structures-a-fini": "Solveur de structures",
+  "remplacer-un-mailleur-de-reference": "Mailleur natif",
+  "pourquoi-le-plus-petit-de-nos-modeles": "Fichier de projet",
+  "trois-defauts-deux-reseaux-publics": "HEO",
+  "quand-lelectricite-se-coupe-votre": "Coupures d'électricité",
+  "nexus-eau-energie-intermittence": "Nexus eau-énergie",
+  "cent-mille-calculs-pour-une-seule": "Fiabilité",
+  "apprentissage-actif-fiabilite-hydraulique": "Apprentissage actif",
+  "trois-questions-a-poser-avant-de": "Note de calcul",
+};
+const CAROUSEL = ARTICLES.filter((a) => a.reproduced).map((a) => ({
+  slug: a.slug,
+  label: SHORT[a.slug] ?? a.category,
+  title: a.title,
+  category: a.category,
+  dateLabel: formatDate(a.date),
+  cover: a.cover,
+}));
 
 const METHODE = [
   {
@@ -32,27 +56,46 @@ const METHODE = [
 ];
 
 export default function Home() {
-  const [featured, ...rest] = ARTICLES.filter((a) => a.reproduced);
   return (
     <>
-      {/* Ouverture : ce que nous faisons, et un calcul qui converge sous vos yeux. */}
-      <section className="pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+5rem)]">
-        <div className="shell grid-12 gap-y-12 pb-16 md:pb-24">
-          <h1 className="col-span-12 text-display font-light tracking-[-0.035em] text-balance lg:col-span-11">
+      {/* Ouverture : l'image vivante occupe tout l'écran ; elle accueillera la vidéo commandée. */}
+      <section className="relative isolate flex min-h-[100svh] items-end overflow-hidden">
+        <HeroMedia image="/hero/ouverture-2400.webp" texture="/hero/ouverture-texture.jpg" alt="" />
+        {/* Voile : vertical et léger sur téléphone, où le texte couvre toute la largeur ; horizontal ensuite. */}
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-paper/60 via-paper/45 to-paper/20 md:bg-gradient-to-r md:from-paper/85 md:via-paper/45 md:to-paper/0" />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-paper to-paper/0" />
+        <div className="shell relative grid-12 gap-y-8 pb-20 pt-[calc(var(--header-h)+4rem)] md:pb-28">
+          <h1 data-reveal="title" className="col-span-12 text-display font-light tracking-[-0.035em] text-balance lg:col-span-9">
             Des logiciels de calcul que l&apos;on peut vérifier.
           </h1>
-          <div className="col-span-12 lg:col-span-5 lg:pt-4">
+          <div className="col-span-12 lg:col-span-6">
             <p className="max-w-[46ch] text-lede text-ink-2">
               IntrepidCore conçoit à Lomé LCPI, un logiciel de calcul et une plateforme d&apos;ingénierie pour l&apos;eau potable,
               l&apos;assainissement et les structures, et ICES, un standard ouvert qui permet de contrôler une note de calcul sans dépendre de la
               parole de son auteur.
             </p>
-            <div className="mt-10 flex flex-wrap gap-3">
+            <ButtonPair className="mt-10">
               <ButtonLink href="/produits/lcpi">Découvrir LCPI</ButtonLink>
               <ButtonLink href={EXTERNAL.beta} variant="line" external>
                 Rejoindre la bêta
               </ButtonLink>
-            </div>
+            </ButtonPair>
+          </div>
+        </div>
+      </section>
+
+      {/* Le calcul, visible : un vrai calcul converge dans le navigateur. */}
+      <section className="pb-20 pt-4 md:pb-28">
+        <div className="shell grid-12 items-center gap-y-10">
+          <div className="col-span-12 lg:col-span-5">
+            <h2 data-reveal="title" className="text-h2 font-light tracking-[-0.02em] text-balance">
+              Un calcul converge, sous vos yeux.
+            </h2>
+            <p className="mt-6 max-w-[48ch] text-body text-ink-2">
+              Un réseau d&apos;eau à deux boucles, résolu par itérations jusqu&apos;à passer sous une tolérance fixée avant le calcul. C&apos;est le
+              principe que partagent nos moteurs : une erreur mesurée, une limite écrite à l&apos;avance, un résultat qui dit s&apos;il l&apos;a
+              atteinte.
+            </p>
           </div>
           <figure className="col-span-12 border border-line bg-paper-2 p-5 md:p-7 lg:col-span-6 lg:col-start-7">
             <LoopSolver />
@@ -83,28 +126,26 @@ export default function Home() {
                 sizes="(min-width: 1024px) 60vw, 100vw"
               />
               <div className="mt-6 flex items-baseline justify-between gap-6">
-                <h3 className="text-h3 font-light tracking-[-0.015em] transition-colors group-hover:text-cyan-ink">LCPI</h3>
+                <TypeText as="h3" text="LCPI" className="text-h3 font-light tracking-[-0.015em] transition-colors group-hover:text-cyan-ink" />
                 <p className="text-small text-ink-3">Logiciel de Calcul et Plateforme d&apos;Ingénierie</p>
               </div>
               <p className="mt-3 max-w-[60ch] text-body text-ink-2">
                 Eau potable, assainissement et structures dans un même projet, avec des moteurs de calcul qualifiés capacité par capacité.
               </p>
             </Link>
-            <Link href="/produits/ices" className="group col-span-12 flex flex-col border border-line p-6 transition-colors hover:border-ink md:p-8 lg:col-span-4">
-              <div className="flex items-center gap-3 text-small text-ink-3">
-                <span>Calcul</span>
-                <span aria-hidden className="h-px flex-1 bg-line" />
-                <span>Sceau</span>
-                <span aria-hidden className="h-px flex-1 bg-line" />
-                <span>Vérification</span>
+            <div className="col-span-12 flex flex-col border border-line p-6 md:p-8 lg:col-span-4">
+              <div className="min-h-[340px] flex-1">
+                <IcesSeal />
               </div>
-              <h3 className="mt-auto pt-16 text-h3 font-light tracking-[-0.015em] transition-colors group-hover:text-cyan-ink">ICES</h3>
-              <p className="mt-3 text-body text-ink-2">
-                Un standard ouvert de preuve de calcul. Le sceau atteste l&apos;intégrité du dossier et son origine ; il ne prétend pas attester la
-                justesse physique du modèle.
-              </p>
-              <p className="mt-6 text-small text-ink-3">Vérificateur de référence public depuis le 5 novembre 2026.</p>
-            </Link>
+              <Link href="/produits/ices" className="group mt-8 block border-t border-line pt-6">
+                <TypeText as="h3" text="ICES" className="text-h3 font-light tracking-[-0.015em] transition-colors group-hover:text-cyan-ink" />
+                <p className="mt-3 text-body text-ink-2">
+                  Un standard ouvert de preuve de calcul. Le sceau atteste l&apos;intégrité du dossier et son origine ; il ne prétend pas attester la
+                  justesse physique du modèle.
+                </p>
+                <p className="mt-4 text-small text-ink-3">Vérificateur de référence public depuis le 5 novembre 2026.</p>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -178,7 +219,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Publications. */}
+      {/* Publications : carrousel dont la durée se lit dans les intitulés. */}
       <section className="py-20 md:py-28">
         <div className="shell">
           <SectionHead title="Ce que nous publions.">
@@ -187,18 +228,8 @@ export default function Home() {
               ici en entier.
             </p>
           </SectionHead>
-          <div className="grid-12 gap-y-12">
-            <div className="col-span-12 lg:col-span-7">{featured ? <ArticleCard a={featured} size="large" /> : null}</div>
-            <ul className="col-span-12 lg:col-span-4 lg:col-start-9">
-              {rest.slice(0, 4).map((a) => (
-                <li key={a.slug} className="border-t border-line py-6 first:border-t-0 first:pt-0 lg:first:border-t lg:first:pt-6">
-                  <ArticleCard a={a} />
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="mt-12 flex flex-wrap gap-x-8 gap-y-3">
-            <TextLink href="/publications">Toutes les publications</TextLink>
+          <FeatureCarousel items={CAROUSEL} />
+          <div className="mt-10">
             <TextLink href="/en-developpement">Nos initiatives en développement</TextLink>
           </div>
         </div>
@@ -214,14 +245,14 @@ export default function Home() {
               structure. L&apos;équipe étudie chaque candidature et répond par courriel au plus tard le 26 décembre.
             </p>
           </div>
-          <div className="col-span-12 flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
+          <ButtonPair className="col-span-12 lg:col-span-4 lg:col-start-9 lg:justify-self-end lg:grid-cols-1 xl:grid-cols-2">
             <ButtonLink href={EXTERNAL.beta} external>
               Déposer une candidature
             </ButtonLink>
             <ButtonLink href={EXTERNAL.betaConditions} variant="line" external>
               Lire les conditions
             </ButtonLink>
-          </div>
+          </ButtonPair>
         </div>
       </section>
     </>

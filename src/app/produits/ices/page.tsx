@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ButtonLink, PageIntro, SectionHead, TextLink } from "@/components/ui/primitives";
+import { ButtonLink, PageIntro, SectionHead, TextLink, ButtonPair } from "@/components/ui/primitives";
 import { EXTERNAL, WHITEPAPER_PAGES } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -57,12 +57,12 @@ export default function IcesPage() {
         title="ICES lie chaque note de calcul à ses entrées et à son auteur."
         lede="Gratuit à produire et à vérifier, contrôlable hors ligne avec un outil public. ICES dit précisément ce qu'il garantit, et ce qu'il ne garantit pas."
         aside={
-          <div className="mt-8 flex flex-wrap gap-3">
+          <ButtonPair className="mt-8">
             <ButtonLink href={EXTERNAL.whitepaper}>Livre blanc ({WHITEPAPER_PAGES} pages, PDF)</ButtonLink>
             <ButtonLink href={EXTERNAL.icesRepo} variant="line" external>
               Vérificateur sur GitHub
             </ButtonLink>
-          </div>
+          </ButtonPair>
         }
       />
 

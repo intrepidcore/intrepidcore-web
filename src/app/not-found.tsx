@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ButtonLink } from "@/components/ui/primitives";
+import { ButtonLink, ButtonPair } from "@/components/ui/primitives";
 
 export const metadata: Metadata = {
   title: "Page introuvable",
@@ -16,12 +16,12 @@ export default function NotFound() {
           Certaines pages ont été regroupées lors de la refonte du site. Les produits, les publications et les informations sur l&apos;entreprise
           restent accessibles depuis l&apos;accueil.
         </p>
-        <div className="col-span-12 flex flex-wrap gap-3">
+        <ButtonPair className="col-span-12">
           <ButtonLink href="/">Revenir à l&apos;accueil</ButtonLink>
           <ButtonLink href="/publications" variant="line">
             Voir les publications
           </ButtonLink>
-        </div>
+        </ButtonPair>
       </div>
     </section>
   );

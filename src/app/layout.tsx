@@ -6,6 +6,8 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { RevealObserver } from "@/components/site/RevealObserver";
 import { BootMark } from "@/components/brand/BootMark";
+import { NavLoader } from "@/components/brand/NavLoader";
+import { ARTICLES, formatDate } from "@/lib/publications";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -31,12 +33,21 @@ export const viewport: Viewport = {
   themeColor: "#ffffff",
 };
 
+// Seules les données utiles au menu partent vers le navigateur, pas le texte des articles.
+const LATEST = ARTICLES.filter((a) => a.reproduced)
+  .slice(0, 2)
+  .map((a) => ({ slug: a.slug, title: a.title, category: a.category, cover: a.cover, dateLabel: formatDate(a.date) }));
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="fr" className={`${GeistSans.variable} ${GeistMono.variable} antialiased`}>
       <body className="flex min-h-screen flex-col bg-paper text-ink">
+        <noscript>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}[data-reveal] .rule{transform:none!important}[data-typetext]>[aria-hidden]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         <BootMark />
-        <Header />
+        <NavLoader />
+        <Header latest={LATEST} />
         <main id="contenu" className="flex-1">
           {children}
         </main>

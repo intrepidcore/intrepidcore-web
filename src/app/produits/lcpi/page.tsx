@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { CalcPipeline } from "@/components/diagrams/CalcPipeline";
-import { ButtonLink, Screen, SectionHead, Status, TextLink } from "@/components/ui/primitives";
+import { ButtonLink, ButtonPair, Screen, SectionHead, Status, TextLink } from "@/components/ui/primitives";
 import { SubNav } from "@/components/ui/SubNav";
+import { AepStory, SewerStory, StructureStory } from "@/components/story/DomainStories";
+import { TypeText } from "@/components/motion/TypeText";
 import { EXTERNAL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -41,7 +43,7 @@ function ModuleHead({
       <div className="flex items-center gap-6">
         <div className="grid h-20 w-28 shrink-0 place-items-center">{logo}</div>
         <div>
-          <h3 className="text-h2 font-light tracking-[-0.02em]">{name}</h3>
+          <TypeText as="h3" text={name} className="text-h2 font-light tracking-[-0.02em]" />
           <p className="mt-1 text-small text-ink-3">{full}</p>
         </div>
       </div>
@@ -57,19 +59,19 @@ export default function LcpiPage() {
         <div className="shell grid-12 gap-y-10 pb-14 md:pb-20">
           <div className="col-span-12 lg:col-span-5">
             <p className="text-small text-ink-3">Logiciel de Calcul et Plateforme d&apos;Ingénierie</p>
-            <h1 className="mt-4 text-display font-light tracking-[-0.04em]">LCPI</h1>
+            <TypeText as="h1" text="LCPI" className="mt-4 block text-display font-light tracking-[-0.04em]" />
             <p className="mt-8 text-lede text-ink-2">
               L&apos;eau potable, l&apos;assainissement et les structures dans un même projet, calculés par nos propres moteurs, avec pour chaque
               résultat la capacité qui l&apos;a produit et jusqu&apos;où elle a été vérifiée.
             </p>
-            <div className="mt-10 flex flex-wrap gap-3">
+            <ButtonPair className="mt-10">
               <ButtonLink href={EXTERNAL.beta} external>
                 Rejoindre la bêta de LCPI V1
               </ButtonLink>
               <ButtonLink href="#parcours" variant="line">
                 Voir le parcours d&apos;un calcul
               </ButtonLink>
-            </div>
+            </ButtonPair>
             <div className="mt-12 flex items-center gap-8 border-t border-line pt-6">
               <Image src="/lcpi/modules/aep-symbole.svg" alt="Logo du module AEP" width={64} height={64} className="h-12 w-auto" />
               <Image src="/lcpi/modules/structure-embleme.webp" alt="Emblème du module Structure" width={900} height={352} className="h-10 w-auto" />
@@ -184,7 +186,7 @@ export default function LcpiPage() {
         </div>
       </section>
 
-      <section id="modules" className="bg-paper-2 py-20 md:py-28">
+      <section id="modules" className="bg-paper-2 pb-20 pt-20 md:pb-28 md:pt-28">
         <div className="shell">
           <SectionHead title="Trois modules, trois niveaux de preuve.">
             <p>
@@ -192,10 +194,10 @@ export default function LcpiPage() {
               écrivons « qualifiée techniquement » quand une capacité a passé notre qualification, et rien de plus.
             </p>
           </SectionHead>
+        </div>
 
-          <div className="space-y-24">
-            {/* Structure */}
-            <article>
+          <article id="structure" className="pt-16 md:pt-24">
+            <div className="shell">
               <ModuleHead
                 logo={<Image src="/lcpi/modules/structure-embleme.webp" alt="" width={900} height={352} className="h-auto w-full" />}
                 name="Structure"
@@ -203,7 +205,12 @@ export default function LcpiPage() {
                 status="Douze types d'analyse qualifiés techniquement, 17 décembre 2026"
                 tone="ok"
               />
-              <div className="grid-12 mt-10 gap-y-10">
+            </div>
+            <div className="mt-8">
+              <StructureStory />
+            </div>
+            <div className="shell pb-8 pt-12 md:pt-16">
+              <div className="grid-12 gap-y-10">
                 <div className="col-span-12 space-y-5 text-body text-ink-2 lg:col-span-5">
                   <p>
                     Le solveur calcule des ossatures de barres, des dalles et des voiles, des massifs de fondation en trois dimensions, des
@@ -241,10 +248,10 @@ export default function LcpiPage() {
                   />
                 </div>
               </div>
-            </article>
-
-            {/* AEP */}
-            <article>
+            </div>
+          </article>
+          <article id="aep" className="pt-16 md:pt-24">
+            <div className="shell">
               <ModuleHead
                 logo={<Image src="/lcpi/modules/aep-symbole.svg" alt="" width={64} height={64} className="h-16 w-auto" />}
                 name="AEP"
@@ -252,7 +259,12 @@ export default function LcpiPage() {
                 status="Capacités implémentées et testées, aucune encore qualifiée"
                 tone="neutral"
               />
-              <div className="grid-12 mt-10 gap-y-10">
+            </div>
+            <div className="mt-8">
+              <AepStory />
+            </div>
+            <div className="shell pb-8 pt-12 md:pt-16">
+              <div className="grid-12 gap-y-10">
                 <div className="col-span-12 space-y-5 text-body text-ink-2 lg:col-span-5">
                   <p>
                     Le moteur hydraulique repose sur la méthode du gradient global publiée par Todini et Pilati en 1988. Son optimiseur, HEO,
@@ -281,10 +293,10 @@ export default function LcpiPage() {
                   />
                 </div>
               </div>
-            </article>
-
-            {/* Assainissement */}
-            <article>
+            </div>
+          </article>
+          <article id="assainissement" className="pt-16 md:pt-24">
+            <div className="shell">
               <ModuleHead
                 logo={<Image src="/lcpi/modules/assainissement-embleme.webp" alt="" width={900} height={572} className="h-auto w-full" />}
                 name="Assainissement"
@@ -292,15 +304,23 @@ export default function LcpiPage() {
                 status="Marqué expérimental dans l'application"
                 tone="pending"
               />
-              <div className="grid-12 mt-10 gap-y-6">
+            </div>
+            <div className="mt-8">
+              <SewerStory />
+            </div>
+            <div className="shell pb-8 pt-12 md:pt-16">
+              <div className="grid-12 gap-y-6">
                 <p className="col-span-12 text-body text-ink-2 lg:col-span-6">
                   Le module modélise des réseaux gravitaires sur un modèle de type SWMM, avec un assistant dédié qui crée le projet. Nous
                   n&apos;avons encore publié aucune mesure de qualification pour ce module : il entre dans la bêta comme tel.
                 </p>
+                <p className="col-span-12 text-small text-ink-3 lg:col-span-6">
+                  Le récit animé illustre le principe d&apos;un bassin de rétention pluvial, calculé par un simple bilan de volume. Il ne décrit pas
+                  une fonction qualifiée du module.
+                </p>
               </div>
-            </article>
-          </div>
-        </div>
+            </div>
+          </article>
       </section>
 
       <section id="verification" className="py-20 md:py-28">
@@ -369,14 +389,14 @@ export default function LcpiPage() {
               Au plus 25 testeurs l&apos;utilisent jusqu&apos;au 28 janvier 2027, sous Windows, sur un projet réel ou d&apos;école en eau potable,
               en assainissement ou en structure. Chaque candidature est étudiée ; la réponse arrive par courriel au plus tard le 26 décembre.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <ButtonPair className="mt-8">
               <ButtonLink href={EXTERNAL.beta} external>
                 Déposer une candidature
               </ButtonLink>
               <ButtonLink href="/produits/ices" variant="line">
                 Découvrir ICES
               </ButtonLink>
-            </div>
+            </ButtonPair>
           </div>
           <dl className="col-span-12 grid grid-cols-2 gap-px self-start bg-line lg:col-span-5 lg:col-start-8">
             {[
