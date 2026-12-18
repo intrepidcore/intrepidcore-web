@@ -60,7 +60,6 @@ export function StructureScene({ progress: p, narrow }: { progress: number; narr
   const zoom = ease.inOut(segment(p, 0.52, 0.68));
   const deform = ease.inOut(segment(p, 0.68, 0.86));
   const result = segment(p, 0.86, 0.94);
-  const count = ease.out(segment(p, 0.88, 0.98));
 
   const vb = FULL.map((v, i) => lerp(v, ZOOM[i], zoom));
   const dim = 1 - 0.8 * zoom;
@@ -229,9 +228,9 @@ export function StructureScene({ progress: p, narrow }: { progress: number; narr
         style={{ opacity: result, transform: `translateY(${(1 - result) * 12}px)` }}
       >
         <p className="text-caption text-ink-3">Poutre de {fr(BEAM.L, 0)} m, 30 × 50 cm, béton C25/30, 25 kN/m</p>
-        <p className="mt-2 text-h3 font-light tabular-nums tracking-[-0.01em]">{fr(BEAM_MAX * 1000 * count, 2)} mm</p>
+        <p className="mt-2 text-h3 font-light tabular-nums tracking-[-0.01em]">{fr(BEAM_MAX * 1000, 2)} mm</p>
         <p className="text-small text-ink-2">Flèche maximale, soit L/{Math.round(BEAM.L / BEAM_MAX).toLocaleString("fr-FR")}</p>
-        <p className="mt-2 text-small tabular-nums text-ink-2">Moment maximal {fr((BEAM_MOMENT / 1000) * count, 1)} kN·m</p>
+        <p className="mt-2 text-small tabular-nums text-ink-2">Moment maximal {fr(BEAM_MOMENT / 1000, 1)} kN·m</p>
         <p className="mt-1 text-small text-ink-2">Limite d&apos;aspect L/250 = 24 mm : respectée</p>
       </div>
       <p className="absolute bottom-0 left-0 text-caption text-ink-3">Illustration pédagogique, calcul analytique : pas un résultat du solveur de LCPI.</p>
