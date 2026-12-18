@@ -46,7 +46,7 @@ export const PARCOURS: Shot[] = [
     src: C + "structure-maillage-qualite.webp",
     ...FULL,
     alt: "LCPI, panneau de qualité du maillage : générateur natif, 7 392 conformes, 0 avertissement, 0 hors critère.",
-    focus: [0.45, 0.15, 0.85, 0.62],
+    focus: [0.25, 0.1, 1, 0.85], // zoom limité : les identifiants internes du panneau restent illisibles
     marks: [{ box: [0.6, 0.17, 0.81, 0.55], label: "Qualité du maillage" }],
   },
   {
@@ -125,7 +125,7 @@ export const ESPACE: Shot[] = [
     titre: "La preuve à côté du modèle",
     texte: "Le panneau de preuve relie la révision du modèle et l'analyse par leurs identifiants : le graphe mesure l'impact d'une modification.",
     ...GRAPHE,
-    focus: [0.55, 0.15, 0.85, 0.42],
+    focus: [0.4, 0.08, 1, 0.7], // zoom limité, même raison
     marks: [{ box: [0.612, 0.175, 0.8, 0.35], label: "Preuve et scellement" }],
   },
   {
@@ -156,7 +156,7 @@ export const STRUCTURE_CAPTURES: Shot[] = [
     src: C + "structure-maillage.webp",
     ...FULL,
     alt: "LCPI, maillage d'une tour en 3D et panneau de maillage indiquant le générateur utilisé.",
-    focus: [0.12, 0.15, 0.82, 1],
+    focus: [0.1, 0.12, 0.88, 0.92], // zoom limité, même raison
     marks: [{ box: [0.6, 0.17, 0.81, 0.7], label: "Ce qui a réellement servi" }],
   },
   {
@@ -185,7 +185,7 @@ export const STRUCTURE_CAPTURES: Shot[] = [
     src: C + "structure-maillage-qualite.webp",
     ...FULL,
     alt: "LCPI, panneau de qualité du maillage natif : 7 392 conformes.",
-    focus: [0.45, 0.15, 0.85, 0.62],
+    focus: [0.25, 0.1, 1, 0.85], // zoom limité : les identifiants internes du panneau restent illisibles
     marks: [{ box: [0.6, 0.17, 0.81, 0.55], label: "Qualité du maillage" }],
   },
 ];
