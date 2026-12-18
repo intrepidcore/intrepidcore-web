@@ -53,6 +53,27 @@ function Prix({ o, periode, grand = true }: { o: Offre; periode: Periode; grand?
   );
 }
 
+/** Dans le carrousel du téléphone : le montant de l'autre période, toujours visible. */
+function AutrePeriode({ o, periode }: { o: Offre; periode: Periode }) {
+  if (!o.annuel || o.mensuel === null || o.annuel === null) return null;
+  const poste = o.parPoste ? " et par poste" : "";
+  return (
+    <p className="mt-3 border-t border-line pt-3 text-small text-ink">
+      {periode === "annuel" ? (
+        <>
+          ou <span className="tabular-nums">{fcfa(o.mensuel)}</span> FCFA par mois{poste}
+          <span className="block text-caption text-ink-3">{o.regleMensuel}</span>
+        </>
+      ) : (
+        <>
+          ou <span className="tabular-nums">{fcfa(o.annuel)}</span> FCFA par an{poste}
+          {o.euroAnnuel ? <span className="block text-caption text-ink-3">Soit {o.euroAnnuel} € par an{poste}, à titre indicatif</span> : null}
+        </>
+      )}
+    </p>
+  );
+}
+
 function Bouton({ o, className }: { o: Offre; className?: string }) {
   const a = o.id === "starter" ? ACTIONS.essai : ACTIONS.principale;
   const label = o.id === "starter" ? a.label : ETAT === "commercialisation" ? a.label : "Suivre l'ouverture";
@@ -145,6 +166,7 @@ function VueTelephone({ periode }: { periode: Periode }) {
         <p className="mt-2 text-small text-ink-2">{o.pour}</p>
         <div className="mt-5">
           <Prix o={o} periode={periode} grand={false} />
+          <AutrePeriode o={o} periode={periode} />
         </div>
         <p className="mt-3 text-small">{o.postes}</p>
         <Bouton o={o} className="mt-5" />
