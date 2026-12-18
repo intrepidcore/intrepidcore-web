@@ -434,7 +434,7 @@ body {
   transform: translateX(0.35rem);
 }
 
-/* ---------- Transition pleine page (600 ms) ---------- */
+/* ---------- Transition pleine page (1 200 ms) ---------- */
 .pt-root {
   position: fixed;
   inset: 0;
@@ -508,32 +508,32 @@ body {
     opacity: 0.55;
   }
 }
-/* Premier chargement : 0 à 240 ms barre sombre, 120 à 420 ms pictogramme, 400 à 600 ms barre claire et sortie. */
+/* Premier chargement : 0 à 480 ms barre sombre, 240 à 840 ms pictogramme, 800 à 1200 ms barre claire et sortie. */
 .pt-boot {
-  animation: pt-hide 1ms linear 600ms forwards;
+  animation: pt-hide 1ms linear 1200ms forwards;
 }
 .pt-boot .pt-bar-dark,
 .pt-nav.pt-in .pt-bar-dark {
-  animation: pt-sweep 240ms var(--ease-in-out) forwards;
+  animation: pt-sweep 480ms var(--ease-in-out) forwards;
 }
 .pt-boot .pt-mark,
 .pt-nav.pt-in .pt-mark {
   clip-path: inset(0 100% 0 0);
-  animation: pt-reveal 200ms var(--ease-out) 40ms forwards;
+  animation: pt-reveal 400ms var(--ease-out) 80ms forwards;
 }
 .pt-boot .pt-mark path,
 .pt-nav.pt-in .pt-mark path {
-  animation: loader-draw 300ms var(--ease-in-out) 120ms forwards;
+  animation: loader-draw 600ms var(--ease-in-out) 240ms forwards;
 }
 .pt-boot .pt-veil {
-  animation: pt-veil-out 200ms var(--ease-in-out) 400ms forwards;
+  animation: pt-veil-out 400ms var(--ease-in-out) 800ms forwards;
 }
 .pt-boot .pt-bar-light {
-  animation: pt-sweep 200ms var(--ease-in-out) 400ms forwards;
+  animation: pt-sweep 400ms var(--ease-in-out) 800ms forwards;
 }
 /* Changement de page : le voile entre derrière la barre sombre, attend si besoin, sort derrière la barre claire. */
 .pt-nav.pt-in .pt-veil {
-  animation: pt-veil-in 240ms var(--ease-in-out) forwards;
+  animation: pt-veil-in 480ms var(--ease-in-out) forwards;
 }
 .pt-nav.pt-hold .pt-mark path,
 .pt-nav.pt-out .pt-mark path {
@@ -544,10 +544,10 @@ body {
   animation: pt-pulse 900ms var(--ease-in-out) infinite;
 }
 .pt-nav.pt-out .pt-veil {
-  animation: pt-veil-out 200ms var(--ease-in-out) forwards;
+  animation: pt-veil-out 400ms var(--ease-in-out) forwards;
 }
 .pt-nav.pt-out .pt-bar-light {
-  animation: pt-sweep 200ms var(--ease-in-out) forwards;
+  animation: pt-sweep 400ms var(--ease-in-out) forwards;
 }
 @media (prefers-reduced-motion: reduce) {
   .pt-root {

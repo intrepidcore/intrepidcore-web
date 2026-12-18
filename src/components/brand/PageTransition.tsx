@@ -5,21 +5,30 @@ import { useEffect, useRef, useState } from "react";
 import { SYMBOL_PATHS, SYMBOL_VIEWBOX } from "./symbol-paths";
 
 /**
- * Transition pleine page en 600 ms, au premier chargement et à chaque
+ * Transition pleine page en 1 200 ms, au premier chargement et à chaque
  * changement de page :
  *   1. une barre oblique sombre traverse l'écran et révèle le pictogramme ;
  *   2. le pictogramme se construit ;
  *   3. une barre oblique claire traverse à son tour et découvre la page.
  * La page de destination se prépare pendant ce temps. Si elle n'est pas prête
- * à 400 ms, le pictogramme attend sur l'écran, puis la sortie se joue dès
+ * à 800 ms, le pictogramme attend sur l'écran, puis la sortie se joue dès
  * l'arrivée : jamais d'écran vide, jamais d'attente au-delà de ce qu'impose le
  * réseau. Avec la réduction des animations, rien ne s'affiche.
  */
 type Phase = "in" | "hold" | "out" | null;
 
+const MARK_VIEWBOX = SYMBOL_VIEWBOX.split(" ").map(Number).map((v, i) => (i < 2 ? v - 3 : v + 6)).join(" ");
+
 function Mark() {
   return (
-    <svg viewBox={SYMBOL_VIEWBOX} className="pt-mark h-14 w-14 text-cyan md:h-16 md:w-16" aria-hidden>
+    // Cadre élargi de la demi-épaisseur du contour, pour que le contour ne soit pas rogné :
+    // la silhouette entière occupe la hauteur de l'écran (la largeur sur téléphone).
+    <svg
+      viewBox={MARK_VIEWBOX}
+      className="pt-mark w-auto text-cyan"
+      style={{ height: "min(100svh, calc(100vw * 246 / 229))" }}
+      aria-hidden
+    >
       {SYMBOL_PATHS.map((d, i) => (
         <path key={i} d={d} pathLength={1} fill="currentColor" stroke="currentColor" strokeWidth={6} />
       ))}
@@ -67,7 +76,7 @@ export function PageTransition() {
       clear();
       setPhase(null);
       setFrom(null);
-    }, 200);
+    }, 400);
     return () => window.clearTimeout(t);
   }, [phase]);
 
@@ -85,7 +94,7 @@ export function PageTransition() {
       setFrom(location.pathname);
       setPhase("in");
       timers.current.push(
-        window.setTimeout(() => setPhase((ph) => (ph === "in" ? "hold" : ph)), 400),
+        window.setTimeout(() => setPhase((ph) => (ph === "in" ? "hold" : ph)), 800),
         // Navigation annulée ou en échec : on rend la page au bout de 8 s.
         window.setTimeout(() => setPhase("out"), 8000),
       );
