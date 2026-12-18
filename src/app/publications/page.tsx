@@ -29,7 +29,7 @@ export default function PublicationsPage() {
     <>
       <PageIntro
         title="Ce que le laboratoire a construit, mesuré et raté."
-        lede={`${ARTICLES.length} articles parus sur Medium et sur Substack depuis septembre 2026, repris ici en entier, avec leurs dates et leurs sources.`}
+        lede={`${ARTICLES.length} articles parus sur Medium et sur Substack depuis septembre 2026. ${readable.length} sont repris ici en entier, avec leurs dates et leurs sources ; les autres s'ouvrent sur leur plateforme d'origine.`}
         aside={
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
             <TextLink href={EXTERNAL.medium}>Sur Medium</TextLink>
@@ -38,7 +38,10 @@ export default function PublicationsPage() {
         }
       />
 
-      <section className="pb-16 pt-12 md:pb-24">
+      <section className="pb-16 pt-12 md:pb-24" aria-labelledby="a-la-une">
+        <h2 id="a-la-une" className="sr-only">
+          À la une
+        </h2>
         <div className="shell grid-12 gap-y-12">
           <div className="col-span-12 lg:col-span-7">{lead ? <ArticleCard a={lead} size="large" /> : null}</div>
           <div className="col-span-12 space-y-10 lg:col-span-4 lg:col-start-9">

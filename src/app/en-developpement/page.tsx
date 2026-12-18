@@ -134,7 +134,7 @@ export default function EnDeveloppementPage() {
         domaine="Valorisation énergétique de la biomasse"
         statut="En pause"
         reverse
-        photo={{ src: "/photos/briquettes-biomasse.webp", w: 1800, h: 1200, alt: "Briquettes de bois compressé issues de biomasse arbustive." }}
+        photo={{ src: "/photos/briquettes-biomasse.webp", w: 1600, h: 1067, alt: "Briquettes de bois compressé issues de biomasse arbustive." }}
         credit={
           <>
             Briquettes de biomasse compressée, Namibie. Photographie du projet Bush Control and Biomass Utilisation de la GIZ,{" "}

@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/primitives";
+
+export const metadata: Metadata = {
+  title: "Page introuvable",
+  robots: { index: false },
+};
 
 export default function NotFound() {
   return (

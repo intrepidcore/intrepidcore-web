@@ -131,7 +131,7 @@ export function Header() {
         hidden={!open}
         className="fixed inset-0 top-[var(--header-h)] z-40 overflow-y-auto bg-paper"
       >
-        <div className="shell grid-12 gap-y-12 py-10 md:py-16">
+        <div className="shell grid-12 gap-y-12 pb-28 pt-10 sm:pb-16 md:pt-16">
           {NAV.map((g, gi) => (
             <section key={g.title} className="col-span-12 md:col-span-4" style={{ animation: open ? `menu-in 420ms var(--ease) ${gi * 60}ms both` : undefined }}>
               <h2 className="border-b border-line pb-3 text-small text-ink-3">{g.title}</h2>
