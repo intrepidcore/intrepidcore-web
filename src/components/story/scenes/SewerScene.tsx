@@ -72,8 +72,15 @@ export function SewerScene({ progress: p, narrow }: { progress: number; narrow: 
             style={{ animation: `rain-fall 700ms linear ${d.d}ms infinite` }}
           />
         ))}
-        {/* Sol */}
-        <rect x="0" y="300" width="800" height="600" fill="var(--paper-2)" opacity={site} />
+        {/* Sol : terrain en coupe, teinté et tramé de points. */}
+        <defs>
+          <pattern id="sol-coupe" width="14" height="14" patternUnits="userSpaceOnUse">
+            <circle cx="3" cy="4" r="0.9" fill="var(--ink-3)" opacity="0.45" />
+            <circle cx="10" cy="11" r="0.7" fill="var(--ink-3)" opacity="0.35" />
+          </pattern>
+        </defs>
+        <rect x="0" y="300" width="800" height="600" fill="var(--paper-3)" opacity={site} />
+        <rect x="0" y="300" width="800" height="600" fill="url(#sol-coupe)" opacity={site} />
         <line x1="0" y1="300" x2="800" y2="300" stroke="var(--ink)" strokeWidth="1.2" opacity={site} />
         {/* Bâtiments et chaussée : les surfaces imperméables s'allument. */}
         {[

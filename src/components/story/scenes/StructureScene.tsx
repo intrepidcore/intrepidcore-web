@@ -186,7 +186,7 @@ export function StructureScene({ progress: p, narrow }: { progress: number; narr
       </svg>
 
       {/* Légendes des charges. */}
-      <ul className="absolute left-0 top-0 space-y-1 text-caption text-ink-2" style={{ opacity: Math.max(gLoad, 0) * (1 - zoom) }}>
+      <ul className="absolute left-0 top-0 space-y-1 bg-paper-2/90 py-1.5 pr-3 text-caption text-ink-2" style={{ opacity: Math.max(gLoad, 0) * (1 - zoom) }}>
         <li className="flex items-center gap-2" style={{ opacity: gLoad }}>
           <span className="h-0.5 w-4 bg-ink-3" /> Charges permanentes
         </li>
