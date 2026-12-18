@@ -6,6 +6,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     "",
     "/produits/lcpi",
+    "/produits/lcpi/aep",
+    "/produits/lcpi/structure",
+    "/produits/lcpi/assainissement",
     "/produits/ices",
     "/publications",
     "/en-developpement",

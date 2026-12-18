@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import credits from "@/content/credits-photos.json";
 import { LegalLayout } from "@/components/site/LegalLayout";
 import { EXTERNAL } from "@/lib/site";
 
@@ -87,22 +86,10 @@ export default function MentionsLegalesPage() {
         },
         {
           id: "credits",
-          titre: "Crédits photographiques",
+          titre: "Crédits des images",
           contenu: (
             <ul className="space-y-3">
-              {credits.map((c) => (
-                <li key={c.fichier}>
-                  {c.titre.replace(/\.jpg$/i, "")} : {c.auteur},{" "}
-                  <a href={c.source} target="_blank" rel="noopener noreferrer">
-                    Wikimedia Commons
-                  </a>
-                  , licence{" "}
-                  <a href={c.licence_url} target="_blank" rel="noopener noreferrer">
-                    {c.licence}
-                  </a>
-                  , {c.modification}.
-                </li>
-              ))}
+              <li>Visuels d&apos;ouverture des modules LCPI et des initiatives en développement : IntrepidCore.</li>
               <li>
                 Image d&apos;ouverture de l&apos;accueil : Milad Fakurian,{" "}
                 <a href="https://unsplash.com/photos/PGdW_bHDbpI" target="_blank" rel="noopener noreferrer">

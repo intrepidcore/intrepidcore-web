@@ -353,3 +353,204 @@ body {
     transform: scaleX(1);
   }
 }
+
+/* ---------- Cartes des modules LCPI (accueil) ---------- */
+/* Téléphone et écrans sans survol : l'image est présentée, le logo posé dans son coin. */
+.module-card-media {
+  opacity: 1;
+}
+.module-card-logo {
+  left: 0.75rem;
+  top: 0.75rem;
+  width: 4.5rem;
+  height: 3.25rem;
+  padding: 0.4rem;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+}
+.module-card-name {
+  transition: transform 600ms var(--ease-out);
+}
+@media (min-width: 768px) and (hover: hover) {
+  /* Au repos : seul le logo occupe le cadre, à la place que l'image prendra. */
+  .module-card-media {
+    opacity: 0;
+    clip-path: inset(0 60% 34% 0);
+    transform: scale(1.06);
+    transform-origin: 0 0;
+    transition:
+      clip-path 700ms var(--ease-out),
+      opacity 320ms var(--ease-out),
+      transform 900ms var(--ease-out);
+  }
+  .module-card-logo {
+    left: 0;
+    top: 0;
+    width: 40%;
+    height: 66%;
+    padding: 0 1.5rem 1.5rem 0;
+    background: transparent;
+    transition:
+      opacity 360ms var(--ease-out),
+      transform 600ms var(--ease-out),
+      filter 360ms var(--ease-out);
+  }
+  .module-card:hover .module-card-media,
+  .module-card:focus-visible .module-card-media {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+  }
+  .module-card:hover .module-card-logo,
+  .module-card:focus-visible .module-card-logo {
+    opacity: 0;
+    transform: scale(0.92);
+    filter: blur(3px);
+  }
+  .module-card:hover .module-card-name,
+  .module-card:focus-visible .module-card-name {
+    transform: translateX(0.9rem);
+  }
+}
+.module-card:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--cyan);
+}
+@media (prefers-reduced-motion: reduce) {
+  .module-card-media,
+  .module-card-logo,
+  .module-card-name {
+    transition: none !important;
+  }
+}
+
+/* ---------- Grands blocs d'action ---------- */
+.cta-block {
+  transition: background-color 320ms var(--ease-out), color 320ms var(--ease-out);
+}
+.cta-block .cta-arrow {
+  transition: transform 420ms var(--ease-out);
+}
+.cta-block:hover .cta-arrow,
+.cta-block:focus-visible .cta-arrow {
+  transform: translateX(0.35rem);
+}
+
+/* ---------- Transition pleine page (600 ms) ---------- */
+.pt-root {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+  overflow: hidden;
+}
+.pt-veil {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+}
+.pt-bar {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  width: 34vw;
+  transform: translateX(-50vw) skewX(-16deg);
+}
+.pt-bar-dark {
+  background: var(--ink);
+}
+.pt-bar-light {
+  background: #cdeef5;
+}
+.pt-mark path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  fill-opacity: 0;
+}
+@keyframes pt-sweep {
+  from {
+    transform: translateX(-50vw) skewX(-16deg);
+  }
+  to {
+    transform: translateX(135vw) skewX(-16deg);
+  }
+}
+@keyframes pt-veil-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes pt-veil-out {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+@keyframes pt-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes pt-hide {
+  to {
+    visibility: hidden;
+  }
+}
+@keyframes pt-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+/* Premier chargement : 0 à 240 ms barre sombre, 120 à 420 ms pictogramme, 400 à 600 ms barre claire et sortie. */
+.pt-boot {
+  animation: pt-hide 1ms linear 600ms forwards;
+}
+.pt-boot .pt-bar-dark,
+.pt-nav.pt-in .pt-bar-dark {
+  animation: pt-sweep 240ms var(--ease-in-out) forwards;
+}
+.pt-boot .pt-mark,
+.pt-nav.pt-in .pt-mark {
+  clip-path: inset(0 100% 0 0);
+  animation: pt-reveal 200ms var(--ease-out) 40ms forwards;
+}
+.pt-boot .pt-mark path,
+.pt-nav.pt-in .pt-mark path {
+  animation: loader-draw 300ms var(--ease-in-out) 120ms forwards;
+}
+.pt-boot .pt-veil {
+  animation: pt-veil-out 200ms var(--ease-in-out) 400ms forwards;
+}
+.pt-boot .pt-bar-light {
+  animation: pt-sweep 200ms var(--ease-in-out) 400ms forwards;
+}
+/* Changement de page : le voile entre derrière la barre sombre, attend si besoin, sort derrière la barre claire. */
+.pt-nav.pt-in .pt-veil {
+  animation: pt-veil-in 240ms var(--ease-in-out) forwards;
+}
+.pt-nav.pt-hold .pt-mark path,
+.pt-nav.pt-out .pt-mark path {
+  stroke-dashoffset: 0;
+  fill-opacity: 1;
+}
+.pt-nav.pt-hold .pt-mark {
+  animation: pt-pulse 900ms var(--ease-in-out) infinite;
+}
+.pt-nav.pt-out .pt-veil {
+  animation: pt-veil-out 200ms var(--ease-in-out) forwards;
+}
+.pt-nav.pt-out .pt-bar-light {
+  animation: pt-sweep 200ms var(--ease-in-out) forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-root {
+    display: none !important;
+  }
+}

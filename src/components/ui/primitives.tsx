@@ -217,3 +217,50 @@ export function Status({ children, tone = "neutral" }: { children: ReactNode; to
 export function ButtonPair({ children, className }: { children: ReactNode; className?: string }) {
   return <div className={cn("grid w-full max-w-[34rem] grid-cols-1 gap-3 sm:grid-cols-2 [&>*]:w-full", className)}>{children}</div>;
 }
+
+/**
+ * Deux grands blocs d'action côte à côte, encadrés de deux filets : l'intitulé
+ * en haut à gauche, la flèche en haut à droite. Le premier est clair, le
+ * second sombre, pour marquer la hiérarchie.
+ */
+export function CtaBlocks({
+  items,
+  className,
+}: {
+  items: { label: string; href: string; external?: boolean; note?: string }[];
+  className?: string;
+}) {
+  return (
+    <div className={cn("border-y border-line-strong py-8", className)}>
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
+        {items.map((it, i) => {
+          const dark = i === items.length - 1 && items.length > 1;
+          const cls = cn(
+            "cta-block group flex min-h-[9rem] flex-col justify-between rounded-[3px] p-5 md:min-h-[11.5rem] md:p-6",
+            dark ? "bg-ink text-paper hover:bg-[#262d33]" : "bg-paper-3 text-ink hover:bg-[#dcdfe2]",
+          );
+          const inner = (
+            <>
+              <span className="flex items-start justify-between gap-6">
+                <span className="text-[clamp(1.6rem,2.6vw,2.6rem)] font-light leading-[1.05] tracking-[-0.025em]">{it.label}</span>
+                <svg aria-hidden viewBox="0 0 24 24" className="cta-arrow mt-2 h-6 w-6 shrink-0 md:h-7 md:w-7" fill="none" stroke="currentColor" strokeWidth={1.4}>
+                  <path d="M3 12h17M14 6l6 6-6 6" />
+                </svg>
+              </span>
+              {it.note ? <span className={cn("text-small", dark ? "text-paper/70" : "text-ink-2")}>{it.note}</span> : null}
+            </>
+          );
+          return it.external || it.href.startsWith("http") ? (
+            <a key={it.href} href={it.href} target="_blank" rel="noopener noreferrer" className={cls}>
+              {inner}
+            </a>
+          ) : (
+            <Link key={it.href} href={it.href} className={cls}>
+              {inner}
+            </Link>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

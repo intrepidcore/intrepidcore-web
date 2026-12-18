@@ -1,29 +1,13 @@
 "use client";
 
-import { BASIN, BEAM, BEAM_MAX, BEAM_MOMENT, fr, NETWORK_PRESSURES, NETWORK_STEPS, NODES, ROUTING_HMAX, ROUTING_PEAK_OUT } from "@/lib/demo-calc";
+import { BEAM, BEAM_MAX, BEAM_MOMENT, fr } from "@/lib/demo-calc";
 import { ScrollStory, type StoryStep } from "./ScrollStory";
-import { AepScene } from "./scenes/AepScene";
-import { SewerScene } from "./scenes/SewerScene";
+import { MELODE_AT, MelodeScene } from "./scenes/MelodeScene";
+import { DRAIN_AT, DrainageScene } from "./scenes/DrainageScene";
+import { DECALAGE, DEVERSOIR, HMAX, PEAK_IN, PEAK_OUT_B, VOLUME_DEBORDE, VOLUME_STOCKE, pipeFlows } from "@/lib/drainage";
+import { DISTRIBUTION, MELODE, NB_CONDUITES, NB_FERMEES, PMAX_POINTE, PMIN_POINTE, VMAX_POINTE } from "@/lib/melode";
 import { StructureScene } from "./scenes/StructureScene";
 
-const totalDemand = Object.values(NODES).reduce((s, n) => s + n.demand, 0) / 3.6;
-const pMin = Object.entries(NETWORK_PRESSURES).sort((a, b) => a[1] - b[1])[0];
-
-const AEP_STEPS: StoryStep[] = [
-  { at: 0, titre: "Le réseau", texte: "Deux boucles, sept nœuds, huit conduites : la topologie du réseau public d'Alperovits et Shamir, avec les cotes de terrain de chaque nœud." },
-  { at: 0.18, titre: "Le réservoir et les demandes", texte: `Le réservoir fixe la charge à 210 m. Chaque nœud prélève son débit : ${fr(totalDemand, 0)} L/s au total.` },
-  {
-    at: 0.3,
-    titre: "Les itérations",
-    texte: "Le calcul corrige les débits boucle par boucle. Chaque cran de défilement parcourt une itération réelle, jusqu'à passer sous un millimètre de déséquilibre.",
-  },
-  { at: 0.64, titre: "Les pressions", texte: "Les charges se propagent depuis le réservoir. La couleur de chaque nœud donne sa pression de service, en mètres de colonne d'eau." },
-  {
-    at: 0.82,
-    titre: "Le bilan",
-    texte: `${NETWORK_STEPS.length - 1} itérations, une pression minimale de ${fr(pMin[1], 1)} m au nœud ${pMin[0]}. Dans LCPI, la méthode du gradient global tient ce rôle, comparée à EPANET sur des réseaux publics.`,
-  },
-];
 
 const STRUCTURE_STEPS: StoryStep[] = [
   { at: 0, titre: "Le modèle", texte: "Deux travées de 6 m, deux niveaux de 3,5 m : les poteaux, puis les poutres, prennent place." },
@@ -38,22 +22,6 @@ const STRUCTURE_STEPS: StoryStep[] = [
   },
 ];
 
-const SEWER_STEPS: StoryStep[] = [
-  { at: 0, titre: "Le bassin versant", texte: "Un quartier : toitures et chaussées imperméables renvoient presque toute la pluie vers le réseau." },
-  { at: 0.16, titre: "La pluie et le ruissellement", texte: "L'averse commence. L'eau ruisselle sur les surfaces et rejoint les descentes et les avaloirs." },
-  { at: 0.3, titre: "Le réseau enterré", texte: "Sous la chaussée : branchements, regards de visite, collecteur en pente, jusqu'au bassin de rétention." },
-  { at: 0.46, titre: "Le laminage", texte: `Pendant ${BASIN.tEnd} minutes, le collecteur se charge et le bassin monte. Un orifice de 30 cm limite le débit rejeté.` },
-  {
-    at: 0.86,
-    titre: "L'écrêtement",
-    texte: `La pointe passe de ${fr(BASIN.Qp, 2)} à ${fr(ROUTING_PEAK_OUT.qout, 2)} m³/s, avec ${fr(ROUTING_HMAX, 2)} m d'eau dans le bassin au plus haut.`,
-  },
-];
-
-export function AepStory() {
-  return <ScrollStory label="Récit animé : le calcul d'un réseau d'eau potable" steps={AEP_STEPS} scene={(p, o) => <AepScene progress={p} narrow={o.narrow} />} />;
-}
-
 export function StructureStory() {
   return (
     <ScrollStory
@@ -65,6 +33,97 @@ export function StructureStory() {
   );
 }
 
-export function SewerStory() {
-  return <ScrollStory label="Récit animé : un bassin de rétention pendant un orage" steps={SEWER_STEPS} scene={(p, o) => <SewerScene progress={p} narrow={o.narrow} />} />;
+
+const M = MELODE_AT;
+const MELODE_STEPS: StoryStep[] = [
+  {
+    at: M.trace,
+    titre: "Un réseau réel, tracé depuis son fichier",
+    texte: `Le réseau de Melode, ville fictive de notre formation, tel que le décrit son fichier EPANET : ${NB_CONDUITES} conduites, ${fr(MELODE.longueurKm, 1)} km. Il se dessine dans l'ordre où l'eau atteint chaque conduite depuis le forage.`,
+  },
+  {
+    at: M.production,
+    titre: "La production",
+    texte: "Le forage F1 alimente la station de traitement, puis la bâche T1. Les reprises SP1 et SP2 refoulent vers la ville, que le réservoir T2, à 176 m, équilibre depuis le point haut.",
+  },
+  {
+    at: M.diametres,
+    titre: "Les diamètres",
+    texte: `L'épaisseur suit le diamètre, de DN 80 en distribution à DN 300 sur l'adduction. ${NB_FERMEES} conduites sont fermées, en pointillés : neuf séparent les zones de pression, la dixième contourne la filtration.`,
+  },
+  {
+    at: M.pointe,
+    titre: "La pointe de 7 heures",
+    texte: `Débits et vitesses calculés par EPANET 2.2 sur le modèle complet, à la pointe du matin. Le trait blanc glisse dans le sens de l'écoulement. Vitesse la plus forte : ${fr(VMAX_POINTE, 2)} m/s.`,
+  },
+  {
+    at: M.zone,
+    titre: "La zone basse, en gros plan",
+    texte: `Un stabilisateur aval protège la zone basse. La couleur des nœuds donne la pression à 7 h : la plus faible est de ${fr(PMIN_POINTE.pp, 1)} m, au nœud ${PMIN_POINTE.id}.`,
+  },
+  {
+    at: M.bilan,
+    titre: "Le bilan",
+    texte: `${DISTRIBUTION.length} nœuds desservis, de ${fr(PMIN_POINTE.pp, 1)} à ${fr(PMAX_POINTE.pp, 1)} m de pression à la pointe. Ces valeurs sont celles d'une simulation EPANET ; elles ne décrivent pas un réseau en service.`,
+  },
+];
+
+export function MelodeStory() {
+  return (
+    <ScrollStory
+      label="Récit animé : le réseau d'eau potable de Melode, de la topologie à la simulation"
+      steps={MELODE_STEPS}
+      vhPerStep={95}
+      reducedAt={0.55}
+      scene={(p, o) => <MelodeScene progress={p} narrow={o.narrow} />}
+    />
+  );
+}
+
+const D = DRAIN_AT;
+const pointeAval = pipeFlows(30, "B").c3;
+const DRAIN_STEPS: StoryStep[] = [
+  { at: D.ville, titre: "Un quartier, deux sous-bassins", texte: "Toitures et chaussées renvoient la pluie vers les rues. Les limites des deux sous-bassins versants et le sens du ruissellement apparaissent." },
+  {
+    at: D.plongee,
+    titre: "Sous la chaussée",
+    texte: "Le sol devient transparent : regards, branchements des avaloirs, collecteur principal DN 1000 et branchement DN 500. La caméra suit l'écoulement le long du collecteur.",
+  },
+  {
+    at: D.regard,
+    titre: "Dans le regard de jonction",
+    texte: "Coupe du regard où le branchement rejoint le collecteur. Hauteurs d'eau et vitesses sont calculées par la formule de Manning-Strickler, pour le débit de l'instant.",
+  },
+  {
+    at: D.simulation,
+    titre: "L'orage monte",
+    texte: `Le débit entrant croît jusqu'à ${fr(PEAK_IN.q, 1)} m³/s. À la pointe, le collecteur aval est rempli à ${fr(pointeAval.fill * 100, 0)} % : l'écoulement reste à surface libre, sans mise en charge.`,
+  },
+  {
+    at: D.ouvrage,
+    titre: "L'ouvrage de régulation",
+    texte: `Chambre d'arrivée, mur de tranquillisation, volume de stockage, orifice de 30 cm, déversoir de sécurité. L'eau monte à ${fr(HMAX, 2)} m : le déversoir, à ${fr(DEVERSOIR, 0)} m, n'est pas sollicité.`,
+  },
+  {
+    at: D.comparaison,
+    titre: "Deux scénarios, un même orage",
+    texte: `Sans ouvrage, la conduite de restitution DN 600 se met en charge et déborde d'environ ${fr(VOLUME_DEBORDE, 0)} m³. Avec l'ouvrage, la pointe passe de ${fr(PEAK_IN.q, 1)} à ${fr(PEAK_OUT_B.qout, 2)} m³/s, ${DECALAGE} minutes plus tard, et ${fr(VOLUME_STOCKE, 0)} m³ sont stockés.`,
+  },
+  {
+    at: D.retour,
+    titre: "Le système entier",
+    texte: "Bassin versant, collecteurs, ouvrage, exutoire. Chaque valeur de ce récit vient d'un calcul ; la géométrie du quartier est illustrative.",
+  },
+];
+
+export function DrainageStory() {
+  return (
+    <ScrollStory
+      label="Récit animé : anatomie d'un réseau pluvial urbain, de la surface à l'ouvrage de régulation"
+      steps={DRAIN_STEPS}
+      vhPerStep={95}
+      reducedAt={0.6}
+      scene={(p, o) => <DrainageScene progress={p} narrow={o.narrow} />}
+    />
+  );
 }

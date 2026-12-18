@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { ParallaxFigure } from "@/components/motion/ParallaxFigure";
+import { StageTrack } from "@/components/motion/StageTrack";
+import { TypeText } from "@/components/motion/TypeText";
 import { PageIntro, SectionHead, Status, TextLink } from "@/components/ui/primitives";
 
 export const metadata: Metadata = {
@@ -15,8 +17,8 @@ function Initiative({
   nom,
   domaine,
   statut,
-  photo,
-  credit,
+  visuel,
+  stade,
   children,
   questions,
   reverse,
@@ -25,8 +27,8 @@ function Initiative({
   nom: string;
   domaine: string;
   statut: string;
-  photo: { src: string; w: number; h: number; alt: string };
-  credit: React.ReactNode;
+  visuel: { base: string; alt: string };
+  stade: { atteint: number; enCours?: number[]; pause?: boolean };
   children: React.ReactNode;
   questions: string[];
   reverse?: boolean;
@@ -37,17 +39,20 @@ function Initiative({
         <div className="flex flex-wrap items-end justify-between gap-6 border-t border-ink pt-8">
           <div>
             <p className="text-small text-ink-3">{domaine}</p>
-            <h2 className="mt-2 text-h1 font-light tracking-[-0.03em]">{nom}</h2>
+            <TypeText as="h2" text={nom} className="mt-2 block text-h1 font-light tracking-[-0.03em]" />
           </div>
           <Status tone="pending">{statut}</Status>
         </div>
-        <div className={`grid-12 mt-12 gap-y-10 ${reverse ? "lg:[&>*:first-child]:order-2" : ""}`}>
-          <figure className="col-span-12 lg:col-span-6">
-            <Image src={photo.src} width={photo.w} height={photo.h} alt={photo.alt} sizes="(min-width: 1024px) 50vw, 100vw" className="h-auto w-full" />
-            <figcaption className="mt-3 text-caption text-ink-3">{credit}</figcaption>
-          </figure>
-          <div className="col-span-12 space-y-5 text-body text-ink-2 lg:col-span-5 lg:col-start-8">
+        <div className="grid-12 mt-12 gap-y-10">
+          {/* Le visuel reste en place pendant que le texte défile, et s'ouvre à l'entrée dans l'écran. */}
+          <div className={`col-span-12 lg:col-span-6 ${reverse ? "lg:col-start-7 lg:row-start-1" : ""}`}>
+            <div className="lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
+              <ParallaxFigure base={visuel.base} alt={visuel.alt} ratio="16/9" />
+            </div>
+          </div>
+          <div className={`col-span-12 space-y-5 text-body text-ink-2 lg:col-span-5 lg:row-start-1 ${reverse ? "lg:col-start-1" : "lg:col-start-8"}`}>
             {children}
+            <StageTrack atteint={stade.atteint} enCours={stade.enCours} pause={stade.pause} />
             <div className="border-t border-line pt-6">
               <h3 className="text-small text-ink-3">Questions ouvertes</h3>
               <ul className="mt-4 space-y-3">
@@ -94,20 +99,8 @@ export default function EnDeveloppementPage() {
         nom="Nenist"
         domaine="Supervision des réseaux de distribution d'eau"
         statut="Conception et spécification"
-        photo={{ src: "/photos/chateau-eau-kara.webp", w: 1800, h: 1350, alt: "Château d'eau d'un hôpital à Kara, au Togo." }}
-        credit={
-          <>
-            Château d&apos;eau à Kara, au Togo. Photographie de Tchamdjad,{" "}
-            <a className="underline underline-offset-2" href="https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_d%27eau_%C3%A0_kara_au_Togo.jpg" target="_blank" rel="noopener noreferrer">
-              Wikimedia Commons
-            </a>
-            , licence{" "}
-            <a className="underline underline-offset-2" href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">
-              CC BY-SA 4.0
-            </a>
-            , redimensionnée.
-          </>
-        }
+        visuel={{ base: "/developpement/nenist", alt: "Sculpture de verre et d'aluminium : un cube transparent relié à des nœuds par un réseau de fils, sur fond bleu nuit." }}
+        stade={{ atteint: 0, enCours: [1, 2] }}
         questions={[
           "Comment représenter un réseau, ses capteurs et ses interventions de façon que chaque donnée garde sa provenance ?",
           "Quelles mesures de terrain suffisent pour estimer l'état d'un réseau là où il n'y a pas de capteur ?",
@@ -134,20 +127,8 @@ export default function EnDeveloppementPage() {
         domaine="Valorisation énergétique de la biomasse"
         statut="En pause"
         reverse
-        photo={{ src: "/photos/briquettes-biomasse.webp", w: 1600, h: 1067, alt: "Briquettes de bois compressé issues de biomasse arbustive." }}
-        credit={
-          <>
-            Briquettes de biomasse compressée, Namibie. Photographie du projet Bush Control and Biomass Utilisation de la GIZ,{" "}
-            <a className="underline underline-offset-2" href="https://commons.wikimedia.org/wiki/File:Compressed_wood_briquettes_from_bush_biomass_Namibia.jpg" target="_blank" rel="noopener noreferrer">
-              Wikimedia Commons
-            </a>
-            , licence{" "}
-            <a className="underline underline-offset-2" href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">
-              CC BY-SA 4.0
-            </a>
-            , redimensionnée.
-          </>
-        }
+        visuel={{ base: "/developpement/igniscore", alt: "Sculpture de blocs de métal sombre et de rubans cuivrés, éclairée de l'intérieur." }}
+        stade={{ atteint: 0, pause: true }}
         questions={[
           "Quelles données de caractérisation des biomasses locales sont publiques et fiables ?",
           "Quelles installations de conversion, séchage, carbonisation ou méthanisation, méritent un outil de dimensionnement dédié ?",

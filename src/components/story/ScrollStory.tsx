@@ -25,6 +25,7 @@ export function ScrollStory({
   label,
   vhPerStep = 85,
   sceneSide = "right",
+  reducedAt = 0.999,
 }: {
   steps: StoryStep[];
   scene: (progress: number, opts: { narrow: boolean }) => ReactNode;
@@ -32,6 +33,8 @@ export function ScrollStory({
   label: string;
   vhPerStep?: number;
   sceneSide?: "left" | "right";
+  /** Réduction des animations : position, dans chaque étape (0 à 1), de l'état stable montré. */
+  reducedAt?: number;
 }) {
   const { ref, progress } = useScrollProgress<HTMLDivElement>("sticky");
   const narrow = useIsNarrow();
@@ -39,8 +42,18 @@ export function ScrollStory({
 
   const active = steps.reduce((acc, s, i) => (progress >= s.at - 0.001 ? i : acc), 0);
   // Réduction des animations : chaque étape montre l'état final de sa séquence.
-  const shown = reduced ? (steps[active + 1]?.at ?? 1) - 0.001 : progress;
+  const stepEnd = steps[active + 1]?.at ?? 1;
+  const shown = reduced ? steps[active].at + (stepEnd - steps[active].at) * reducedAt : progress;
   const night = tone === "night";
+
+  // Repère d'étapes : un clic sur un intitulé amène le défilement au début de l'étape.
+  const jump = (at: number) => {
+    const el = ref.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const span = r.height - window.innerHeight;
+    window.scrollTo({ top: window.scrollY + r.top + Math.min(0.999, at + 0.012) * span, behavior: reduced ? "auto" : "smooth" });
+  };
 
   return (
     <div
@@ -55,7 +68,7 @@ export function ScrollStory({
           {/* Scène */}
           <div
             className={cn(
-              "col-span-12 h-[46svh] md:h-full md:max-h-[640px] lg:col-span-7",
+              "col-span-12 h-[42svh] md:h-full md:max-h-[640px] lg:col-span-7",
               sceneSide === "right" ? "lg:col-start-6 lg:order-2" : "lg:order-1",
             )}
           >
@@ -80,7 +93,15 @@ export function ScrollStory({
                 <p className={cn("text-caption tabular-nums", night ? "text-night-ink-2" : "text-ink-3")}>
                   {String(i + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")}
                 </p>
-                <h3 className="mt-1 text-h4 font-normal">{s.titre}</h3>
+                <h3 className="mt-1 text-h4 font-normal">
+                  <button
+                    type="button"
+                    onClick={() => jump(s.at)}
+                    className={cn("text-left transition-colors", night ? "hover:text-cyan" : "hover:text-cyan-ink")}
+                  >
+                    {s.titre}
+                  </button>
+                </h3>
                 <div
                   className={cn(
                     "mt-2 text-small",

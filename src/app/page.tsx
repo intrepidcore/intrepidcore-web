@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { LoopSolver } from "@/components/diagrams/LoopSolver";
 import { FeatureCarousel } from "@/components/publications/FeatureCarousel";
 import { HeroMedia } from "@/components/hero/HeroMedia";
 import { IcesSeal } from "@/components/diagrams/IcesSeal";
 import { TypeText } from "@/components/motion/TypeText";
-import { ButtonLink, Screen, SectionHead, TextLink, ButtonPair } from "@/components/ui/primitives";
+import { ModuleCards } from "@/components/modules/ModuleCards";
+import { ButtonLink, CtaBlocks, Screen, SectionHead, TextLink, ButtonPair } from "@/components/ui/primitives";
 import { ARTICLES, formatDate } from "@/lib/publications";
 import { EXTERNAL } from "@/lib/site";
 
@@ -84,27 +84,18 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Le calcul, visible : un vrai calcul converge dans le navigateur. */}
-      <section className="pb-20 pt-4 md:pb-28">
-        <div className="shell grid-12 items-center gap-y-10">
-          <div className="col-span-12 lg:col-span-5">
-            <h2 data-reveal="title" className="text-h2 font-light tracking-[-0.02em] text-balance">
-              Un calcul converge, sous vos yeux.
-            </h2>
-            <p className="mt-6 max-w-[48ch] text-body text-ink-2">
-              Un réseau d&apos;eau à deux boucles, résolu par itérations jusqu&apos;à passer sous une tolérance fixée avant le calcul. C&apos;est le
-              principe que partagent nos moteurs : une erreur mesurée, une limite écrite à l&apos;avance, un résultat qui dit s&apos;il l&apos;a
-              atteinte.
-            </p>
-          </div>
-          <figure className="col-span-12 border border-line bg-paper-2 p-5 md:p-7 lg:col-span-6 lg:col-start-7">
-            <LoopSolver />
-            <figcaption className="mt-4 border-t border-line pt-4 text-caption text-ink-3">
-              Calcul exécuté dans votre navigateur : méthode de Hardy Cross sur la topologie publique à deux boucles d&apos;Alperovits et
-              Shamir. Illustration du principe, pas le moteur de LCPI.
-            </figcaption>
-          </figure>
+      {/* Les trois modules de LCPI : logo au repos, image au survol, une page par module. */}
+      <section className="pb-20 pt-4 md:pb-28" aria-labelledby="titre-modules">
+        <div className="shell flex flex-wrap items-end justify-between gap-6 pb-10 md:pb-14">
+          <h2 id="titre-modules" data-reveal="title" className="text-h2 font-light tracking-[-0.02em] text-balance">
+            Les modules de LCPI.
+          </h2>
+          <p className="max-w-[44ch] text-small text-ink-2">
+            Trois disciplines dans un même projet, chacune avec ses moteurs et son statut de preuve publié. Choisissez un module pour le
+            découvrir.
+          </p>
         </div>
+        <ModuleCards />
       </section>
 
       {/* Ce que nous construisons. */}
@@ -245,14 +236,13 @@ export default function Home() {
               structure. L&apos;équipe étudie chaque candidature et répond par courriel au plus tard le 26 décembre.
             </p>
           </div>
-          <ButtonPair className="col-span-12 lg:col-span-4 lg:col-start-9 lg:justify-self-end lg:grid-cols-1 xl:grid-cols-2">
-            <ButtonLink href={EXTERNAL.beta} external>
-              Déposer une candidature
-            </ButtonLink>
-            <ButtonLink href={EXTERNAL.betaConditions} variant="line" external>
-              Lire les conditions
-            </ButtonLink>
-          </ButtonPair>
+          <CtaBlocks
+            className="col-span-12"
+            items={[
+              { label: "Lire les conditions", href: EXTERNAL.betaConditions, external: true, note: "Périmètre, calendrier et engagements de la bêta" },
+              { label: "Déposer une candidature", href: EXTERNAL.beta, external: true, note: "Réponse par courriel au plus tard le 26 décembre" },
+            ]}
+          />
         </div>
       </section>
     </>

@@ -5,8 +5,7 @@ import "./globals.css";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { RevealObserver } from "@/components/site/RevealObserver";
-import { BootMark } from "@/components/brand/BootMark";
-import { NavLoader } from "@/components/brand/NavLoader";
+import { BootTransition, PageTransition } from "@/components/brand/PageTransition";
 import { ARTICLES, formatDate } from "@/lib/publications";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -45,8 +44,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <noscript>
           <style>{`[data-reveal]{opacity:1!important;transform:none!important}[data-reveal] .rule{transform:none!important}[data-typetext]>[aria-hidden]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
-        <BootMark />
-        <NavLoader />
+        <BootTransition />
+        <PageTransition />
         <Header latest={LATEST} />
         <main id="contenu" className="flex-1">
           {children}

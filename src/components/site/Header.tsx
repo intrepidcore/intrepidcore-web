@@ -19,9 +19,9 @@ const NAVIGATION: Entry[] = [
     href: "/produits/lcpi",
     note: "Logiciel de calcul et plateforme d'ingénierie",
     children: [
-      { label: "Eau potable", href: "/produits/lcpi#aep" },
-      { label: "Structure", href: "/produits/lcpi#structure" },
-      { label: "Assainissement", href: "/produits/lcpi#assainissement" },
+      { label: "LCPI AEP", href: "/produits/lcpi/aep" },
+      { label: "LCPI Structure", href: "/produits/lcpi/structure" },
+      { label: "LCPI Assainissement", href: "/produits/lcpi/assainissement" },
       { label: "Parcours d'un calcul", href: "/produits/lcpi#parcours" },
     ],
   },

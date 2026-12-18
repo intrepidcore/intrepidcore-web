@@ -19,7 +19,6 @@ export const DURATION = {
   /** Cycle du pictogramme pendant un chargement réel. */
   loader: 600,
   /** Délai avant d'afficher un chargement : en dessous, rien ne s'affiche. */
-  loaderDelay: 140,
 } as const;
 
 /** Courbes : sortie douce pour tout ce qui arrive, symétrique pour ce qui se transforme. */
