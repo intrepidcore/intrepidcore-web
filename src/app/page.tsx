@@ -1,309 +1,229 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { FadeIn } from "@/components/ui/FadeIn";
-import { StickyReveal } from "@/components/ui/StickyReveal";
-import { HorizontalScrollCarousel } from "@/components/ui/HorizontalScrollCarousel";
-import { HeroCarousel } from "@/components/ui/HeroCarousel";
-import { ProductTabs } from "@/components/ui/ProductTabs";
-import { ScientificTicker } from "@/components/ui/ScientificTicker";
-import { TestimonialsCarousel } from "@/components/ui/TestimonialsCarousel";
+import { LoopSolver } from "@/components/diagrams/LoopSolver";
+import { ArticleCard } from "@/components/publications/ArticleCard";
+import { ButtonLink, Screen, SectionHead, TextLink } from "@/components/ui/primitives";
+import { ARTICLES } from "@/lib/publications";
+import { EXTERNAL } from "@/lib/site";
 
-const productsData = [
+export const metadata: Metadata = {
+  title: { absolute: "IntrepidCore, logiciels de calcul pour l'ingénierie civile" },
+  alternates: { canonical: "/" },
+};
+
+const METHODE = [
   {
-    id: "lcpi",
-    name: "LCPI",
-    tag: "0.1 — Hydraulique & Structure",
-    image: "/lcpi_mockup_1781920015282.png",
-    href: "/produits/lcpi",
-    features: ["Solveur Hardy-Cross et BFS", "Dimensionnement hydraulique", "Conformité BAEL 91"],
-    description:
-      "Solveurs déterministes pour l'analyse structurelle et le dimensionnement des réseaux. Intégration native des algorithmes de résolution (Hardy-Cross, BFS) et conformité stricte aux normes internationales (BAEL 91).",
+    titre: "Le protocole s'écrit avant le code",
+    texte: "Ce qu'on mesure, contre quelle référence et avec quelle tolérance : tout est fixé avant de lancer la mesure, pour qu'un résultat ne puisse pas choisir son propre seuil.",
   },
   {
-    id: "atlas",
-    name: "Atlas",
-    tag: "0.2 — Intelligence Spatiale",
-    image: "/atlas_mockup_1781920004813.png",
-    href: "/produits/atlas",
-    features: ["Krigeage KED / RK", "Caractérisation RGA et VBS", "Données sur 56 600 km²"],
-    description:
-      "Cartographie prédictive et modélisation géostatistique. Analyse spatiale par krigeage (KED, RK) et caractérisation minéralogique (RGA, VBS) couvrant plus de 56 600 km² sur les bassins sédimentaires et zones géologiques prioritaires.",
+    titre: "Chaque capacité affronte une référence",
+    texte: "Une solution exacte, un cas publié et un logiciel de référence reconnu : EPANET pour les réseaux d'eau, CalculiX et code_aster pour les structures, Gmsh pour le maillage.",
   },
   {
-    id: "ignis",
-    name: "IgnisCore",
-    tag: "0.3 — Énergie & Thermochimie",
-    image: "/ignis_mockup_1781920024909.png",
-    href: "/produits/igniscore",
-    features: ["Moteur thermochimique BioCore", "Valorisation de la biomasse", "Dimensionnement énergétique"],
-    description:
-      "Modélisation des processus de valorisation de la biomasse. Le moteur BioCore anticipe le comportement thermochimique pour dimensionner les infrastructures énergétiques de demain.",
+    titre: "Les écarts et les échecs sont publiés",
+    texte: "Une capacité porte un statut écrit : implémentée, testée, qualifiée. Nos articles donnent les mesures, leurs dates et ce qui n'a pas marché.",
+  },
+  {
+    titre: "Le logiciel ne promet que ce qui est prouvé",
+    texte: "LCPI n'embarque une méthode qu'après sa démonstration par IntrepidLab, notre laboratoire. Un logiciel qui ne fait pas ce qu'on lui demande doit le dire.",
   },
 ];
-
-const heroImages = [
-  "/visuel/forage-nocturne.jpg",
-  "/visuel/barrage-hydraulique.jpg",
-  "/visuel/ingenieur-terrain.jpg",
-  "/visuel/reacteur-industriel.jpg",
-  "/visuel/structure-01.jpg",
-  "/visuel/equipe-mission.jpg",
-  "/visuel/structure-02.jpg",
-  "/visuel/structure-03.jpg",
-  "/visuel/terrain-vierge.jpg",
-];
-
-const standardsData = [
-  {
-    title: "Auditabilité Totale",
-    description:
-      "Chaque calcul expose ses formules, normes appliquées et hypothèses d'entrée. Une transparence absolue pour une validation inattaquable par les pairs.",
-    progress: 100,
-    metrics: ["Ed25519 + SHA3-256", "ISO-COMPLIANT"],
-    image: "/visuel/structure-01.jpg",
-  },
-  {
-    title: "Ancrage Local",
-    description:
-      "Intégration native des paramètres climatiques, géologiques et matériels de l'Afrique de l'Ouest. Nous ne transposons pas, nous modélisons la réalité locale.",
-    progress: 85,
-    metrics: ["GEO-DATA", "CLIMATOLOGY"],
-    image: "/visuel/structure-02.jpg",
-  },
-  {
-    title: "Rigueur Mathématique",
-    description:
-      "Nos modèles d'IA et de substitution sont systématiquement validés contre des solveurs déterministes. Le maillage de substitution garantit une exactitude infaillible, de la fondation à la superstructure.",
-    progress: 95,
-    metrics: ["PINN", "FEA-VERIFIED"],
-    image: "/visuel/structure-03.jpg",
-  },
-];
-
-function SocialIcon({ name }: { name: "linkedin" | "youtube" | "x" }) {
-  if (name === "linkedin") {
-    return (
-      <svg viewBox="0 0 24 24" aria-hidden="true" className="h-[18px] w-[18px]" fill="currentColor">
-        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM3.555 20.452h3.564V9H3.555v11.452z" />
-      </svg>
-    );
-  }
-
-  if (name === "youtube") {
-    return (
-      <svg viewBox="0 0 24 24" aria-hidden="true" className="h-[18px] w-[18px]" fill="currentColor">
-        <path d="M23.498 6.186a2.994 2.994 0 0 0-2.107-2.118C19.523 3.5 12 3.5 12 3.5s-7.523 0-9.391.568A2.994 2.994 0 0 0 .502 6.186C0 8.056 0 12 0 12s0 3.944.502 5.814a2.994 2.994 0 0 0 2.107 2.118C4.477 20.5 12 20.5 12 20.5s7.523 0 9.391-.568a2.994 2.994 0 0 0 2.107-2.118C24 15.944 24 12 24 12s0-3.944-.502-5.814z" />
-        <path d="m9.6 15.5 6.3-3.5-6.3-3.5v7z" fill="#000" />
-      </svg>
-    );
-  }
-
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-[18px] w-[18px]" fill="currentColor">
-      <path d="M18.901 1.153h3.68L14.54 10.83 24 22.847h-7.406l-5.8-7.585-6.63 7.585H.482l8.59-9.782L0 1.153h7.594l5.24 6.932 6.067-6.932zm-1.294 19.58h2.039L6.482 3.153h-2.19l13.315 17.58z" />
-    </svg>
-  );
-}
 
 export default function Home() {
+  const [featured, ...rest] = ARTICLES.filter((a) => a.reproduced);
   return (
-    <main className="min-h-screen bg-black text-white">
-
-      {/* ── CHANTIER 2 — SOUS-NAVIGATION STICKY ── */}
-      <ProductTabs />
-
-      {/* ── HERO ── */}
-      <section id="hero" className="relative min-h-screen flex items-center overflow-hidden bg-black">
-        <HeroCarousel images={heroImages} />
-        <div className="relative z-10 max-w-[1280px] mx-auto px-8 md:px-12 w-full pt-32 pb-20 md:pt-48 md:pb-40">
-          <FadeIn>
-            <p className="font-mono text-[9px] md:text-[10px] tracking-[0.4em] text-cyan uppercase mb-6">
-              Système d&apos;exploitation géotechnique et structurel
+    <>
+      {/* Ouverture : ce que nous faisons, et un calcul qui converge sous vos yeux. */}
+      <section className="pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+5rem)]">
+        <div className="shell grid-12 gap-y-12 pb-16 md:pb-24">
+          <h1 className="col-span-12 text-display font-light tracking-[-0.035em] text-balance lg:col-span-11">
+            Des logiciels de calcul que l&apos;on peut vérifier.
+          </h1>
+          <div className="col-span-12 lg:col-span-5 lg:pt-4">
+            <p className="max-w-[46ch] text-lede text-ink-2">
+              IntrepidCore conçoit à Lomé LCPI, un logiciel de calcul et une plateforme d&apos;ingénierie pour l&apos;eau potable,
+              l&apos;assainissement et les structures, et ICES, un standard ouvert qui permet de contrôler une note de calcul sans dépendre de la
+              parole de son auteur.
             </p>
-            <h1 className="text-6xl md:text-8xl lg:text-[120px] font-medium tracking-tighter leading-[0.88] text-white max-w-6xl text-balance">
-              Déployer l&apos;<span className="text-cyan">Intelligence</span> Physique.
-            </h1>
-          </FadeIn>
-          <FadeIn delay={0.3}>
-            <div className="pt-12 mt-8 border-t border-white/10 max-w-2xl">
-              <p className="text-base md:text-lg text-[#777] leading-relaxed">
-                IntrepidCore fusionne l&apos;analyse par éléments finis et les réseaux de neurones
-                informés par la physique. Un écosystème déterministe pour sécuriser la modélisation
-                hydraulique, l&apos;intelligence spatiale et l&apos;ingénierie civile complexe sur le continent.
-              </p>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <ButtonLink href="/produits/lcpi">Découvrir LCPI</ButtonLink>
+              <ButtonLink href={EXTERNAL.beta} variant="line" external>
+                Rejoindre la bêta
+              </ButtonLink>
             </div>
-          </FadeIn>
-        </div>
-
-      </section>
-
-      <ScientificTicker />
-
-      {/* ── HORIZONTAL SCROLL-JACKING ── */}
-      <div id="products">
-        <StickyReveal products={productsData} />
-      </div>
-
-      {/* ── STANDARD ICES ── */}
-      <div id="standards">
-        <HorizontalScrollCarousel
-          title="Le Standard ICES"
-          subtitle="Piliers du Standard"
-          items={standardsData}
-        />
-      </div>
-
-      {/* ── DOCTRINES OPÉRATIONNELLES ── */}
-      <section id="doctrines" className="py-28 md:py-40 px-8 md:px-12 bg-black text-white">
-        <div className="max-w-[1280px] mx-auto">
-          <FadeIn>
-            <p className="font-mono text-[9px] tracking-[0.35em] text-[#444] uppercase mb-4">
-              / Axiomes de l&apos;Architecture
-            </p>
-            <h2 className="text-4xl md:text-6xl font-medium tracking-tight mb-4">
-              Doctrines Opérationnelles
-            </h2>
-          </FadeIn>
-
-          <div className="grid md:grid-cols-3 gap-0 border-t border-[#1a1a1a] mt-10">
-            {[
-              {
-                img: "/visuel/terrain-vierge.jpg",
-                tag: "/ ARCHITECTURE",
-                tagColor: "text-cyan",
-                title: "Solveur Double",
-                text: "Un noyau déterministe (Hardy-Cross, Eurocode 2) couplé à un moteur stochastique par ensembles Monte Carlo, réduits par sélection de Wasserstein et arbitrés par NSGA-II. Chaque résultat probabiliste reste retraçable à un calcul déterministe de référence.",
-                border: "",
-              },
-              {
-                img: "/visuel/equipe-mission.jpg",
-                tag: "/ TRAÇABILITÉ",
-                tagColor: "text-atlas",
-                title: "Dossier Vérifiable",
-                text: "Chaque calcul conserve ses formules, ses normes appliquées et ses hypothèses d'entrée. Le format Fascicule 71 restitue les résultats stochastiques en langage normatif déterministe, lisible par les organismes de contrôle.",
-                border: "md:border-l md:border-[#1a1a1a]",
-              },
-              {
-                img: "/visuel/ingenieur-terrain.jpg",
-                tag: "/ DONNÉES",
-                tagColor: "text-ignis",
-                title: "Ancrage Terrain",
-                text: "573 sondages géoréférencés et 29 407 mailles prédictives remplacent les hypothèses génériques par des paramètres géotechniques mesurés en Afrique de l'Ouest. Les essais normatifs restent requis pour la validation finale des ouvrages.",
-                border: "md:border-l md:border-[#1a1a1a]",
-              },
-            ].map((d, i) => (
-              <FadeIn key={d.title} delay={i * 0.1} className={`py-12 ${i > 0 ? d.border : ""} ${i > 0 ? "md:pl-10" : ""}`}>
-                <div className="relative h-40 mb-8 overflow-hidden border border-[#282828] bg-[#0a0a0a]">
-                  <Image src={d.img} alt="" fill className="object-cover opacity-20 grayscale" />
-                </div>
-                <p className={`font-mono text-[9px] tracking-[0.3em] uppercase mb-4 ${d.tagColor}`}>{d.tag}</p>
-                <h3 className="text-base font-medium mb-3 text-white">{d.title}</h3>
-                <p className="text-sm leading-relaxed text-[#555]">{d.text}</p>
-              </FadeIn>
-            ))}
           </div>
+          <figure className="col-span-12 border border-line bg-paper-2 p-5 md:p-7 lg:col-span-6 lg:col-start-7">
+            <LoopSolver />
+            <figcaption className="mt-4 border-t border-line pt-4 text-caption text-ink-3">
+              Calcul exécuté dans votre navigateur : méthode de Hardy Cross sur la topologie publique à deux boucles d&apos;Alperovits et
+              Shamir. Illustration du principe, pas le moteur de LCPI.
+            </figcaption>
+          </figure>
         </div>
       </section>
 
-      {/* ── TÉMOIGNAGES ── */}
-      <TestimonialsCarousel />
-
-      {/* ── CTA ── */}
-      <section id="demo" className="py-32 md:py-48 px-8 md:px-12 bg-black text-white border-t border-[#111]">
-        <div className="max-w-[1280px] mx-auto text-center">
-          <FadeIn>
-            <p className="font-mono text-[9px] tracking-[0.4em] text-[#444] uppercase mb-6">
-              / Demander une démonstration
+      {/* Ce que nous construisons. */}
+      <section className="pb-20 md:pb-28">
+        <div className="shell">
+          <SectionHead title="Deux produits, une même exigence de preuve.">
+            <p>
+              LCPI calcule. ICES permet à n&apos;importe qui de vérifier, hors ligne et gratuitement, qu&apos;un résultat n&apos;a pas changé depuis sa
+              signature. Les deux reposent sur les méthodes que notre laboratoire, IntrepidLab, met au point et prouve.
             </p>
-            <h2 className="text-4xl md:text-7xl font-medium tracking-tight leading-[1.05] max-w-4xl mx-auto text-balance mb-10">
-              Construisons l&apos;infrastructure
-              <br />
-              <span className="text-[#333]">de demain.</span>
-            </h2>
-            <p className="text-base md:text-lg text-[#555] max-w-xl mx-auto mb-12 leading-relaxed">
-              Accédez à une démonstration personnalisée de notre écosystème et évaluez l&apos;impact
-              de nos solveurs sur vos projets d&apos;ingénierie civile.
-            </p>
-            <div className="flex flex-col md:flex-row gap-4 justify-center items-center">
-              <a href="mailto:eyaoutir@gmail.com" className="font-mono text-[10px] text-[#444] tracking-[0.2em] uppercase hover:text-white transition-colors">
-                Nous contacter →
-              </a>
-            </div>
-            <div className="mt-8 flex justify-center gap-3" aria-label="Réseaux sociaux">
-              {[
-                { label: "LinkedIn", name: "linkedin" as const },
-                { label: "YouTube", name: "youtube" as const },
-                { label: "X", name: "x" as const },
-              ].map((item) => (
-                <a
-                  key={item.name}
-                  href="#"
-                  aria-label={item.label}
-                  title={item.label}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#252525] text-[#777] transition-colors hover:border-[#555] hover:text-white"
-                >
-                  <SocialIcon name={item.name} />
-                </a>
-              ))}
-            </div>
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* ── MEGA-FOOTER ── */}
-      <footer className="bg-black text-white border-t border-[#111]">
-        <div className="max-w-[1280px] mx-auto px-8 md:px-12 py-14">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-10 pb-14 border-b border-[#111]">
-            <div className="col-span-2 md:col-span-3 lg:col-span-1">
-              <img src="/logos/logo-mark.svg" alt="intrepidcore" className="h-8 w-auto mb-6 brightness-0 invert opacity-40" />
-              <p className="text-sm text-[#444] leading-relaxed max-w-[200px]">
-                Moteur de calcul scientifique pour l&apos;ingénierie des infrastructures africaines.
-              </p>
-              <p className="font-mono text-[9px] text-[#2a2a2a] tracking-[0.2em] uppercase mt-4">Lomé, Togo</p>
-            </div>
-            {[
-              { title: "Plateformes", color: "text-cyan", links: [{ l: "LCPI v0.1", h: "/produits/lcpi" }, { l: "Atlas v0.2", h: "/produits/atlas" }, { l: "IgnisCore v0.3", h: "/produits/igniscore" }] },
-              { title: "Secteurs", color: "text-atlas", links: [{ l: "Génie Hydraulique", h: "#" }, { l: "Géotechnique", h: "#" }, { l: "Valorisation Biomasse", h: "#" }, { l: "Réseaux Incendie", h: "#" }, { l: "Fondations", h: "#" }] },
-              { title: "Technologies", color: "text-ignis", links: [{ l: "Modélisation FEA", h: "#" }, { l: "Réseaux PINN", h: "#" }, { l: "Krigeage KED/RK", h: "#" }, { l: "Moteur BioCore", h: "#" }, { l: "Ed25519 + SHA3-256", h: "#" }] },
-              { title: "Standards", color: "text-[#555]", links: [{ l: "BAEL 91", h: "#" }, { l: "Eurocodes", h: "#" }, { l: "EPS-001", h: "#" }, { l: "Conformité Sismique", h: "#" }, { l: "Standard ICES", h: "/produits/ices" }] },
-              { title: "Ressources", color: "text-[#555]", links: [{ l: "Documentation", h: "#" }, { l: "Paper Atlas", h: "#" }, { l: "À propos", h: "#" }, { l: "Contact", h: "mailto:eyaoutir@gmail.com" }, { l: "Mentions légales", h: "/mentions-legales" }, { l: "Politique de confidentialité", h: "/politique-confidentialite" }] },
-            ].map((col) => (
-              <div key={col.title}>
-                <h4 className={`font-mono text-[9px] tracking-[0.3em] uppercase mb-6 ${col.color}`}>{col.title}</h4>
-                <ul className="space-y-3.5 text-sm text-[#444]">
-                  {col.links.map((link) => (
-                    <li key={link.l}>
-                      {link.h.startsWith("mailto:") ? (
-                        <a href={link.h} className="hover:text-white transition-colors">{link.l}</a>
-                      ) : (
-                        <Link href={link.h} className="hover:text-white transition-colors">{link.l}</Link>
-                      )}
-                    </li>
-                  ))}
-                </ul>
+          </SectionHead>
+          <div className="grid-12 gap-y-10">
+            <Link href="/produits/lcpi" className="group col-span-12 lg:col-span-8">
+              <Screen
+                src="/lcpi/captures/structure-3d-deplacements.webp"
+                width={1920}
+                height={1032}
+                alt="LCPI, module Structure : vue 3D d'un complexe de tours d'essai avec la légende des déplacements nodaux."
+                sizes="(min-width: 1024px) 60vw, 100vw"
+              />
+              <div className="mt-6 flex items-baseline justify-between gap-6">
+                <h3 className="text-h3 font-light tracking-[-0.015em] transition-colors group-hover:text-cyan-ink">LCPI</h3>
+                <p className="text-small text-ink-3">Logiciel de Calcul et Plateforme d&apos;Ingénierie</p>
               </div>
-            ))}
-          </div>
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center pt-8 gap-4">
-            <p className="font-mono text-[9px] text-[#2a2a2a] uppercase tracking-[0.2em]">
-              &copy; {new Date().getFullYear()} IntrepidCore Technologies — Lomé, Togo
-            </p>
-            <div className="flex flex-wrap gap-5 font-mono text-[9px] text-[#2a2a2a] uppercase tracking-[0.2em]">
-              {[
-                { label: "Mentions légales", href: "/mentions-legales" },
-                { label: "Politique de confidentialité", href: "/politique-confidentialite" },
-                { label: "Contact", href: "mailto:eyaoutir@gmail.com" },
-              ].map((item) => (
-                item.href.startsWith("mailto:") ? (
-                  <a key={item.label} href={item.href} className="hover:text-white transition-colors">{item.label}</a>
-                ) : (
-                  <Link key={item.label} href={item.href} className="hover:text-white transition-colors">{item.label}</Link>
-                )
-              ))}
-            </div>
+              <p className="mt-3 max-w-[60ch] text-body text-ink-2">
+                Eau potable, assainissement et structures dans un même projet, avec des moteurs de calcul qualifiés capacité par capacité.
+              </p>
+            </Link>
+            <Link href="/produits/ices" className="group col-span-12 flex flex-col border border-line p-6 transition-colors hover:border-ink md:p-8 lg:col-span-4">
+              <div className="flex items-center gap-3 text-small text-ink-3">
+                <span>Calcul</span>
+                <span aria-hidden className="h-px flex-1 bg-line" />
+                <span>Sceau</span>
+                <span aria-hidden className="h-px flex-1 bg-line" />
+                <span>Vérification</span>
+              </div>
+              <h3 className="mt-auto pt-16 text-h3 font-light tracking-[-0.015em] transition-colors group-hover:text-cyan-ink">ICES</h3>
+              <p className="mt-3 text-body text-ink-2">
+                Un standard ouvert de preuve de calcul. Le sceau atteste l&apos;intégrité du dossier et son origine ; il ne prétend pas attester la
+                justesse physique du modèle.
+              </p>
+              <p className="mt-6 text-small text-ink-3">Vérificateur de référence public depuis le 5 novembre 2026.</p>
+            </Link>
           </div>
         </div>
-      </footer>
-    </main>
+      </section>
+
+      {/* Méthode : une séquence réelle, donc numérotée. */}
+      <section className="bg-paper-2 py-20 md:py-28">
+        <div className="shell">
+          <SectionHead title="Une méthode avant le code." id="methode">
+            <p>
+              Notre laboratoire, IntrepidLab, a lancé le 31 octobre 2026 deux programmes de recherche, l&apos;un sur les réseaux d&apos;eau,
+              l&apos;autre sur les structures, avec une règle commune.
+            </p>
+          </SectionHead>
+          <ol className="grid-12 gap-y-px">
+            {METHODE.map((m, i) => (
+              <li key={m.titre} data-reveal="lift" style={{ transitionDelay: `${i * 70}ms` }} className="col-span-12 border-t border-line-strong pt-6 sm:col-span-6 lg:col-span-3 lg:pr-6">
+                <span className="text-small text-ink-3 tabular-nums">Étape {i + 1}</span>
+                <h3 className="mt-3 text-h4 font-normal">{m.titre}</h3>
+                <p className="mt-3 pb-8 text-small text-ink-2">{m.texte}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* LCPI au travail : bande sombre, capture réelle, faits datés. */}
+      <section className="on-night bg-night py-20 text-night-ink md:py-28">
+        <div className="shell">
+          <SectionHead title="LCPI au travail, sur un modèle d'essai de plus de cent mètres." tone="night">
+            <p>
+              Le solveur de structures a terminé son développement le 13 décembre 2026. Douze types d&apos;analyse ont passé notre qualification
+              technique. Deux vérifications restent à faire avant que le laboratoire l&apos;approuve.
+            </p>
+          </SectionHead>
+          <div className="grid-12 gap-y-10">
+            <figure className="col-span-12 lg:col-span-8">
+              <div className="overflow-hidden border border-night-line">
+                <Image
+                  src="/lcpi/captures/structure-maillage.webp"
+                  width={1920}
+                  height={1032}
+                  sizes="(min-width: 1024px) 60vw, 100vw"
+                  alt="LCPI, module Structure : voiles et dalles maillés d'un complexe de tours, avec le panneau de politique de maillage."
+                  className="block h-auto w-full"
+                />
+              </div>
+              <figcaption className="mt-3 text-caption text-night-ink-2">
+                Maillage des voiles et des dalles du modèle d&apos;essai, avec le panneau qui indique le générateur utilisé et la politique de
+                qualité.
+              </figcaption>
+            </figure>
+            <dl className="col-span-12 space-y-8 lg:col-span-4">
+              {[
+                ["12", "types d'analyse qualifiés techniquement, contre 4 début novembre."],
+                ["151 / 162", "géométries de voiles où notre mailleur fait au moins aussi bien que Gmsh, l'arbitre de référence."],
+                ["0", "capacité approuvée à ce jour : les mesures doivent encore être refaites par une autre personne, sur une autre machine."],
+              ].map(([v, t]) => (
+                <div key={v} className="border-t border-night-line pt-5">
+                  <dt className="text-h2 font-light tabular-nums tracking-[-0.02em]">{v}</dt>
+                  <dd className="mt-2 text-small text-night-ink-2">{t}</dd>
+                </div>
+              ))}
+              <p className="text-caption text-night-ink-2">Mesures publiées les 16 et 17 décembre 2026, sur un poste de travail sous Windows.</p>
+            </dl>
+          </div>
+          <div className="mt-12">
+            <TextLink href="/produits/lcpi" className="text-cyan">
+              Voir comment LCPI est construit
+            </TextLink>
+          </div>
+        </div>
+      </section>
+
+      {/* Publications. */}
+      <section className="py-20 md:py-28">
+        <div className="shell">
+          <SectionHead title="Ce que nous publions.">
+            <p>
+              Nos articles racontent ce que le laboratoire a construit, mesuré et raté. Ils paraissent sur Medium et sur Substack, et sont repris
+              ici en entier.
+            </p>
+          </SectionHead>
+          <div className="grid-12 gap-y-12">
+            <div className="col-span-12 lg:col-span-7">{featured ? <ArticleCard a={featured} size="large" /> : null}</div>
+            <ul className="col-span-12 lg:col-span-4 lg:col-start-9">
+              {rest.slice(0, 4).map((a) => (
+                <li key={a.slug} className="border-t border-line py-6 first:border-t-0 first:pt-0 lg:first:border-t lg:first:pt-6">
+                  <ArticleCard a={a} />
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="mt-12 flex flex-wrap gap-x-8 gap-y-3">
+            <TextLink href="/publications">Toutes les publications</TextLink>
+            <TextLink href="/en-developpement">Nos initiatives en développement</TextLink>
+          </div>
+        </div>
+      </section>
+
+      {/* Bêta. */}
+      <section className="border-t border-line bg-paper-2 py-16 md:py-20">
+        <div className="shell grid-12 items-end gap-y-8">
+          <div className="col-span-12 lg:col-span-8">
+            <h2 className="text-h2 font-light tracking-[-0.02em] text-balance">Essayer LCPI V1 sur un vrai projet.</h2>
+            <p className="mt-5 max-w-[60ch] text-body text-ink-2">
+              Au plus 25 testeurs l&apos;utilisent du 28 décembre 2026 au 28 janvier 2027, sous Windows, en eau potable, en assainissement ou en
+              structure. L&apos;équipe étudie chaque candidature et répond par courriel au plus tard le 26 décembre.
+            </p>
+          </div>
+          <div className="col-span-12 flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
+            <ButtonLink href={EXTERNAL.beta} external>
+              Déposer une candidature
+            </ButtonLink>
+            <ButtonLink href={EXTERNAL.betaConditions} variant="line" external>
+              Lire les conditions
+            </ButtonLink>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

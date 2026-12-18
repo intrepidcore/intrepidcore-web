@@ -1,508 +1,398 @@
-"use client";
-
-import { useRef } from "react";
+import type { Metadata } from "next";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { FadeIn } from "@/components/ui/FadeIn";
-import { ModulesStickyList } from "@/components/ui/ModulesStickyList";
-import { DemoRequestButton } from "@/components/ui/DemoRequestModal";
+import { CalcPipeline } from "@/components/diagrams/CalcPipeline";
+import { ButtonLink, Screen, SectionHead, Status, TextLink } from "@/components/ui/primitives";
+import { SubNav } from "@/components/ui/SubNav";
+import { EXTERNAL } from "@/lib/site";
 
-const modules = [
-  {
-    tag: "/ 01", name: "AEP & Réseaux d'Eau Potable",
-    desc: "Hardy-Cross natif, optimisation multi-objectif NSGA-II (diamètres, pressions, coûts). Export EPANET INP. Vérification EN 805.",
-    specs: ["Hardy-Cross", "NSGA-II", "EN 805", "EPANET export"],
-    status: "Production", statusColor: "text-cyan",
-  },
-  {
-    tag: "/ 02", name: "Hydraulique Pluviale",
-    desc: "Débits de pointe par méthode rationnelle et Crupedix. Bassins versants, dalots, ponceaux, canaux à surface libre. Manning-Strickler.",
-    specs: ["Méthode rationnelle", "Crupedix", "Manning-Strickler", "TC Kirpich"],
-    status: "Production", statusColor: "text-cyan",
-  },
-  {
-    tag: "/ 03", name: "Béton Armé BAEL 91 & EC2",
-    desc: "Dimensionnement complet : poutres, dalles, poteaux, voiles, radiers, fondations isolées et filantes. Armatures calculées et dessinées.",
-    specs: ["BAEL 91", "EC2", "Radiers", "Fondations"],
-    status: "Production", statusColor: "text-cyan",
-  },
-  {
-    tag: "/ 04", name: "Charpente Métallique EC3",
-    desc: "Portiques industriels, charpentes légères, poutres composées. Flambement, déversement, résistance sections HEA/IPE/HEB.",
-    specs: ["EC3", "HEA/IPE/HEB", "Flambement", "Déversement"],
-    status: "Roadmap", statusColor: "text-[#444]",
-  },
-  {
-    tag: "/ 05", name: "Construction Bois EC5",
-    desc: "Charpentes, planchers, murs à ossature. Lamellé-collé, massif, CLT. Connexions mécaniques (boulons, pointes, connecteurs).",
-    specs: ["EC5", "Lamellé-collé", "CLT", "Connexions"],
-    status: "Roadmap", statusColor: "text-[#444]",
-  },
-  {
-    tag: "/ 06", name: "Éléments Finis FEniCS",
-    desc: "Analyse non-linéaire avancée, maillage adaptatif, portiques complexes, dalles 2D. Couplage PINN pour réduction de l'espace de calcul.",
-    specs: ["FEniCS", "Non-linéaire", "Maillage adaptatif", "PINN"],
-    status: "Roadmap", statusColor: "text-[#444]",
-  },
+export const metadata: Metadata = {
+  title: "LCPI, Logiciel de Calcul et Plateforme d'Ingénierie",
+  description:
+    "LCPI réunit l'eau potable, l'assainissement et les structures dans un même projet. Moteurs de calcul natifs, contrôle avant calcul, références tenues à part, statut de preuve publié pour chaque capacité.",
+  alternates: { canonical: "/produits/lcpi" },
+  openGraph: { images: [{ url: "/og/lcpi.png", width: 1200, height: 630, alt: "LCPI" }] },
+};
+
+const SECTIONS = [
+  { id: "vue-ensemble", label: "Vue d'ensemble" },
+  { id: "parcours", label: "Parcours d'un calcul" },
+  { id: "espace", label: "Espace de travail" },
+  { id: "modules", label: "Modules" },
+  { id: "verification", label: "Vérification" },
+  { id: "laboratoire", label: "Laboratoire" },
+  { id: "disponibilite", label: "Disponibilité" },
 ];
 
-const comparison = [
-  { feature: "Normes locales BAEL 91", lcpi: "✓ Natif", epanet: "—", autocad: "Partiel", robot: "Partiel" },
-  { feature: "Eurocode 2 (béton armé)", lcpi: "✓ Complet", epanet: "—", autocad: "✓", robot: "✓" },
-  { feature: "Optimisation NSGA-II", lcpi: "✓ Natif", epanet: "—", autocad: "—", robot: "—" },
-  { feature: "Rapport signé Ed25519", lcpi: "✓ Systématique", epanet: "—", autocad: "—", robot: "—" },
-  { feature: "Desktop offline", lcpi: "✓ Tauri v2", epanet: "✓", autocad: "✓", robot: "✓" },
-  { feature: "Assainissement SWMM (23 types d'objets)", lcpi: "✓ Natif", epanet: "—", autocad: "Partiel", robot: "—" },
-];
-
-const archTiers = [
-  { tier: "CLI", tech: "Typer · Python", desc: "Calculs en ligne de commande, scriptable, CI/CD compatible. Zéro dépendance graphique.", status: "Production", barW: "100%", accent: "bg-cyan", textAccent: "text-cyan", borderAccent: "border-cyan/40" },
-  { tier: "Desktop GUI", tech: "Tauri v2 · Rust + Python", desc: "Interface native offline, Windows/macOS/Linux. PostgreSQL embarqué.", status: "Développement", barW: "65%", accent: "bg-white/30", textAccent: "text-white/50", borderAccent: "border-white/15" },
-  { tier: "API REST", tech: "", desc: "Endpoints JSON, jobs asynchrones, intégration LCPI/Atlas/IgnisCore.", status: "Roadmap v2.5", barW: "30%", accent: "bg-white/15", textAccent: "text-white/25", borderAccent: "border-white/8" },
-  { tier: "SaaS Enterprise", tech: "", desc: "Vision à moyen terme, non engagée.", status: "Roadmap 2027", barW: "10%", accent: "bg-white/8", textAccent: "text-white/15", borderAccent: "border-white/5" },
-];
-
-export default function LCPIPage() {
-  const heroRef = useRef<HTMLElement>(null);
-
-  const { scrollYProgress: heroProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-
-  const titleOpacity = useTransform(heroProgress, [0, 0.55], [1, 0]);
-  const titleY = useTransform(heroProgress, [0, 0.55], [0, -70]);
-  const subtitleOpacity = useTransform(heroProgress, [0, 0.35], [1, 0]);
-  const subtitleY = useTransform(heroProgress, [0, 0.35], [0, -30]);
-  const indicatorOpacity = useTransform(heroProgress, [0, 0.2], [1, 0]);
-
+function ModuleHead({
+  logo,
+  name,
+  full,
+  status,
+  tone,
+}: {
+  logo: React.ReactNode;
+  name: string;
+  full: string;
+  status: string;
+  tone: "ok" | "neutral" | "pending";
+}) {
   return (
-    <main className="min-h-screen bg-black text-white">
-
-      {/* ── HERO — SCRUBBED — BLACK ── */}
-      <section
-        ref={heroRef}
-        className="relative min-h-screen flex flex-col justify-end pb-24 px-8 md:px-16 bg-black overflow-hidden"
-        style={{ scrollSnapAlign: "start" }}
-      >
-        {/* Chaos -> Ordre — toile de fond du Dossier Double */}
-        <div className="absolute inset-0 opacity-[0.42]" style={{
-          backgroundImage: "url(/illustrations/lcpi/lcpi_abstract_chaos_ordre.jpg)",
-          backgroundSize: "cover",
-          backgroundPosition: "center 40%",
-        }} />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/55" />
-
-        {/* Blueprint grid */}
-        <div className="absolute inset-0 opacity-[0.025]" style={{
-          backgroundImage: "linear-gradient(#00C4D4 1px, transparent 1px), linear-gradient(90deg, #00C4D4 1px, transparent 1px)",
-          backgroundSize: "80px 80px"
-        }} />
-
-        <div className="relative z-10 max-w-[1280px] mx-auto w-full pt-40">
-          {/* Badge */}
-          <motion.div style={{ opacity: subtitleOpacity, y: subtitleY }}>
-            <div className="flex items-center gap-4 mb-8">
-              <span className="font-mono text-[9px] tracking-[0.35em] text-cyan uppercase border border-cyan/30 px-3 py-1.5">Solveur Double · 3 modules en production</span>
-              <span className="font-mono text-[9px] tracking-[0.35em] text-white/30 uppercase">/ Plateformes</span>
-            </div>
-          </motion.div>
-
-          {/* SCRUBBED TITLE */}
-          <motion.h1
-            style={{ opacity: titleOpacity, y: titleY }}
-            className="text-[22vw] md:text-[18vw] font-medium tracking-tighter leading-none text-white"
-          >
-            LCPI
-          </motion.h1>
-
-          {/* Sub row */}
-          <motion.div style={{ opacity: subtitleOpacity, y: subtitleY }}>
-            <div className="flex flex-col md:flex-row md:items-end md:justify-between border-t border-white/10 pt-8 mt-4 gap-8">
-              <div className="max-w-xl">
-                <p className="text-xl text-white/50 leading-relaxed">La Calculatrice de l&apos;Ingénieur Civil</p>
-              </div>
-              <div className="flex gap-4 flex-wrap">
-                <DemoRequestButton product="lcpi" className="bg-cyan text-black px-8 py-3.5 font-mono text-[10px] tracking-[0.25em] uppercase hover:bg-cyan/90 transition-colors">Demander une démo</DemoRequestButton>
-                <a href="#modules" className="border border-white/20 px-8 py-3.5 font-mono text-[10px] tracking-[0.25em] uppercase hover:border-white transition-colors">Explorer →</a>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Scroll indicator */}
-          <motion.div style={{ opacity: indicatorOpacity }} className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3">
-            <span className="font-mono text-[9px] tracking-[0.35em] text-white/15 uppercase">Scroll to explore</span>
-            <motion.div
-              animate={{ y: [0, 8, 0] }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-              className="w-px h-10 bg-gradient-to-b from-white/20 to-transparent"
-            />
-          </motion.div>
+    <div className="flex flex-wrap items-end justify-between gap-6 border-t border-ink pt-8">
+      <div className="flex items-center gap-6">
+        <div className="grid h-20 w-28 shrink-0 place-items-center">{logo}</div>
+        <div>
+          <h3 className="text-h2 font-light tracking-[-0.02em]">{name}</h3>
+          <p className="mt-1 text-small text-ink-3">{full}</p>
         </div>
-      </section>
+      </div>
+      <Status tone={tone}>{status}</Status>
+    </div>
+  );
+}
 
-      {/* ── STATS — WHITE ── */}
-      <section className="py-20 px-8 md:px-16 bg-white border-t border-[#e5e5e5]">
-        <div className="max-w-[1280px] mx-auto grid grid-cols-2 md:grid-cols-4">
-          {[
-            { val: "6", label: "Modules de calcul (3 en production)", tag: "/ COUVERTURE" },
-            { val: "3", label: "Domaines d'ingénierie actifs", tag: "/ DOMAINES" },
-            { val: "10×", label: "Moins cher qu'une suite hydraulique complète", tag: "/ ÉCONOMIE" },
-            { val: "100%", label: "Auditable Ed25519", tag: "/ STANDARD ICES" },
-          ].map((s, i) => (
-            <FadeIn key={s.tag} delay={i * 0.06} className={`py-8 md:py-0 px-0 md:px-10 ${i > 0 ? "border-t md:border-t-0 md:border-l border-[#e5e5e5]" : ""}`}>
-              <p className="font-mono text-[9px] tracking-[0.35em] text-cyan uppercase mb-3">{s.tag}</p>
-              <p className="text-5xl md:text-6xl font-medium tracking-tighter text-black leading-none mb-2">{s.val}</p>
-              <p className="text-xs text-[#555] mt-2">{s.label}</p>
-            </FadeIn>
-          ))}
-        </div>
-      </section>
-
-      {/* ── SOLVEUR DOUBLE — SCHÉMA D'ARCHITECTURE — BLACK ── */}
-      <section className="relative py-28 md:py-36 px-8 md:px-16 bg-black border-t border-white/5 overflow-hidden">
-        <div className="absolute inset-0 opacity-[0.32]" style={{
-          backgroundImage: "url(/illustrations/lcpi/lcpi_abstract_stochastique_02.jpg)",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }} />
-        <div className="absolute inset-0 bg-black/30" />
-        <div className="relative max-w-[1280px] mx-auto">
-          <FadeIn>
-            <p className="font-mono text-[9px] tracking-[0.35em] text-white/30 uppercase mb-4">/ Architecture du Solveur</p>
-            <h2 className="text-4xl md:text-5xl font-medium tracking-tight mb-4">Un noyau, deux logiques.<br /><span className="text-white/25">Jamais l&apos;une sans l&apos;autre.</span></h2>
-            <p className="text-base text-white/40 max-w-xl mb-14 leading-relaxed">Le noyau déterministe (Hardy-Cross, Eurocode 2) vérifie ce que le moteur stochastique explore. Aucun résultat ne sort du solveur sans passer par cette double lecture.</p>
-          </FadeIn>
-          <FadeIn delay={0.1}>
-            <Image
-              src="/illustrations/lcpi/lcpi_architecture_solveur_double.png"
-              alt="Architecture du solveur double LCPI, plateformes isométriques : entrées réseau et scénarios, noyau déterministe et moteur stochastique, sorties signées"
-              width={1563}
-              height={2256}
-              className="w-full h-auto max-w-xl mx-auto"
-            />
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* ── MODULES — STICKY ASYMÉTRIQUE — WHITE ── */}
-      <ModulesStickyList />
-
-      {/* ── PREUVES DE CALCUL — BLACK ── */}
-      <section className="relative py-28 md:py-36 px-8 md:px-16 bg-black border-t border-white/5 overflow-hidden">
-        <div className="absolute inset-0 opacity-[0.30]" style={{
-          backgroundImage: "url(/illustrations/lcpi/lcpi_abstract_stochastique_01.jpg)",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }} />
-        <div className="absolute inset-0 bg-black/35" />
-        <div className="relative max-w-[1280px] mx-auto">
-          <FadeIn>
-            <p className="font-mono text-[9px] tracking-[0.35em] text-white/30 uppercase mb-4">/ Preuves de Calcul</p>
-            <h2 className="text-4xl md:text-5xl font-medium tracking-tight mb-8">Le mécanisme, pas la promesse.</h2>
-          </FadeIn>
-          <FadeIn delay={0.04}>
-            <div className="border border-white/10 p-6 mb-10">
-              <Image
-                src="/illustrations/lcpi/lcpi_workflow_dossier_double.png"
-                alt="Chaîne Dossier Double, plateformes isométriques en séquence : solveur stochastique, fractile P95, traduction Fascicule 71, PDF signé Ed25519"
-                width={1939} height={870} className="w-full h-auto mb-5"
-              />
-              <p className="font-mono text-[9px] tracking-[0.25em] text-cyan uppercase mb-2">Dossier Double</p>
-              <p className="text-sm text-white/40 leading-relaxed max-w-2xl">Le résultat stochastique n&apos;est jamais livré tel quel : il est ramené à un fractile conservateur, traduit en langage normatif Fascicule 71, puis signé. Les trois preuves ci-dessous documentent chaque maillon.</p>
-            </div>
-          </FadeIn>
-          <div className="grid md:grid-cols-2 gap-10 mb-10">
-            <FadeIn delay={0.06}>
-              <div className="border border-white/10 p-6">
-                <Image
-                  src="/illustrations/lcpi/lcpi_fractiles_p10_p50_p90.png"
-                  alt="Bande de fractiles P10/P50/P90 de la pression au nœud critique sur 24h, mécanisme Dossier Double"
-                  width={1703} height={919} className="w-full h-auto mb-5"
-                />
-                <p className="font-mono text-[9px] tracking-[0.25em] text-cyan uppercase mb-2">Module 01 · AEP</p>
-                <p className="text-sm text-white/40 leading-relaxed">Chaque scénario Monte Carlo produit une bande d&apos;incertitude, pas une valeur unique. Le P95 conservateur est ce qui alimente le rapport Fascicule 71.</p>
-              </div>
-            </FadeIn>
-            <FadeIn delay={0.1}>
-              <div className="border border-white/10 p-6">
-                <Image
-                  src="/illustrations/lcpi/lcpi_convergence_hardy_cross.png"
-                  alt="Convergence du résidu de pression Hardy-Cross sur 8 itérations, échelle logarithmique"
-                  width={1491} height={920} className="w-full h-auto mb-5"
-                />
-                <p className="font-mono text-[9px] tracking-[0.25em] text-cyan uppercase mb-2">Module 01 · Noyau déterministe</p>
-                <p className="text-sm text-white/40 leading-relaxed">Hardy-Cross converge sous la tolérance en 8 itérations. C&apos;est ce noyau, bit-exact, qui vérifie chaque sortie du moteur stochastique.</p>
-              </div>
-            </FadeIn>
-          </div>
-          <FadeIn delay={0.12}>
-            <div className="border border-[#e5e5e5] bg-white p-6">
-              <Image
-                src="/illustrations/lcpi/lcpi_pareto_nsga2_light.png"
-                alt="Front de Pareto NSGA-II, coût réseau contre fiabilité hydraulique, configurations dominées en gris"
-                width={1520} height={1080} className="w-full h-auto mb-5 max-w-2xl mx-auto"
-              />
-              <p className="font-mono text-[9px] tracking-[0.25em] text-cyan uppercase mb-2">Module 01 · Optimisation NSGA-II</p>
-              <p className="text-sm text-[#555] leading-relaxed max-w-xl">L&apos;optimiseur explore l&apos;espace des configurations réseau et retient le front non dominé — coût et fiabilité, jamais l&apos;un sans l&apos;autre. La ligne du tableau comparatif ci-dessous en découle directement.</p>
-            </div>
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* ── COMPARAISON — WHITE ── */}
-      <section className="py-28 md:py-36 px-8 md:px-16 bg-white border-t border-[#e5e5e5]">
-        <div className="max-w-[1280px] mx-auto">
-          <FadeIn>
-            <p className="font-mono text-[9px] tracking-[0.35em] text-cyan uppercase mb-4">/ Comparaison Marché</p>
-            <h2 className="text-4xl md:text-5xl font-medium tracking-tight text-black mb-4">LCPI vs. l&apos;existant.</h2>
-            <p className="text-base text-[#555] max-w-xl mb-14 leading-relaxed">Les alternatives coûtent 2 000–3 500 $/an et n&apos;ont jamais entendu parler du BAEL 91. Voici pourquoi les bureaux d&apos;études africains changent.</p>
-          </FadeIn>
-          <FadeIn delay={0.1}>
-            <div className="border border-[#e5e5e5] overflow-x-auto">
-              <table className="w-full min-w-[680px]">
-                <thead>
-                  <tr className="border-b border-[#e5e5e5] bg-[#fafafa]">
-                    <th className="text-left px-6 py-4 font-mono text-[9px] tracking-[0.25em] text-[#999] uppercase">Fonctionnalité</th>
-                    <th className="text-left px-6 py-4 font-mono text-[9px] tracking-[0.25em] text-cyan uppercase bg-cyan/5">LCPI</th>
-                    <th className="text-left px-6 py-4 font-mono text-[9px] tracking-[0.25em] text-[#999] uppercase">EPANET</th>
-                    <th className="text-left px-6 py-4 font-mono text-[9px] tracking-[0.25em] text-[#999] uppercase">AutoCAD Civil</th>
-                    <th className="text-left px-6 py-4 font-mono text-[9px] tracking-[0.25em] text-[#999] uppercase">Robot Structural</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {comparison.map((row, i) => (
-                    <tr key={row.feature} className={`border-b border-[#f0f0f0] ${i % 2 === 0 ? "bg-[#f8f8f8]" : "bg-[#fafafa]"}`}>
-                      <td className="px-6 py-4 text-sm text-black font-medium">{row.feature}</td>
-                      <td className="px-6 py-4 text-sm text-cyan font-medium bg-cyan/[0.03]">{row.lcpi}</td>
-                      <td className="px-6 py-4 text-sm text-[#999]">{row.epanet}</td>
-                      <td className="px-6 py-4 text-sm text-[#999]">{row.autocad}</td>
-                      <td className="px-6 py-4 text-sm text-[#999]">{row.robot}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* ── ARCHITECTURE — STICKY ASYMÉTRIQUE — BLACK ── */}
-      <section className="py-28 md:py-36 px-8 md:px-16 bg-black border-t border-white/5">
-        <div className="max-w-[1280px] mx-auto">
-          <div className="flex flex-col md:flex-row gap-16 md:gap-24 items-start">
-
-            {/* LEFT — STICKY */}
-            <div className="w-full md:w-[38%] md:sticky md:top-[120px]">
-              <FadeIn>
-                <p className="font-mono text-[9px] tracking-[0.35em] text-white/30 uppercase mb-4">/ Architecture</p>
-                <h2 className="text-4xl md:text-5xl font-medium tracking-tight mb-6">
-                  Du CLI au SaaS.<br />
-                  <span className="text-white/25">À votre rythme.</span>
-                </h2>
-                <p className="text-sm text-white/35 leading-relaxed mb-10">
-                  LCPI est disponible en 4 niveaux d&apos;intégration. Adoptez le niveau qui correspond à votre workflow actuel, migrez vers le suivant sans friction.
-                </p>
-                {/* Maturité globale */}
-                <div className="space-y-3">
-                  <p className="font-mono text-[9px] tracking-[0.25em] text-white/20 uppercase">Maturité globale</p>
-                  {archTiers.map((t) => (
-                    <div key={t.tier} className="flex items-center gap-3">
-                      <span className={`font-mono text-[9px] w-24 flex-shrink-0 ${t.textAccent}`}>{t.tier}</span>
-                      <div className="flex-1 h-px bg-white/5 relative overflow-hidden">
-                        <motion.div
-                          className={`absolute left-0 top-0 h-full ${t.accent}`}
-                          initial={{ width: "0%" }}
-                          whileInView={{ width: t.barW }}
-                          viewport={{ once: true }}
-                          transition={{ duration: 1.5, ease: "easeOut", delay: 0.1 }}
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </FadeIn>
-            </div>
-
-            {/* RIGHT — SCROLLING */}
-            <div className="flex-1 space-y-0">
-              {archTiers.map((t, i) => (
-                <FadeIn key={t.tier} delay={i * 0.08}>
-                  <div className={`border-l-2 ${t.borderAccent} pl-8 py-8 ${i < archTiers.length - 1 ? "border-b border-white/5 mb-0" : ""}`}>
-                    <div className="flex items-start justify-between gap-4 mb-4">
-                      <div>
-                        <div className="flex items-center gap-3 mb-1">
-                          <span className={`text-lg font-medium ${t.textAccent}`}>{t.tier}</span>
-                          <span className="font-mono text-[9px] text-white/20 tracking-[0.2em] uppercase border border-white/10 px-2 py-0.5">{t.status}</span>
-                        </div>
-                        {t.tech && <p className="font-mono text-[9px] text-white/20 tracking-wide">{t.tech}</p>}
-                      </div>
-                      {/* Scrubbed bar */}
-                      <div className="hidden md:block w-20 h-px bg-white/5 mt-3 relative overflow-hidden">
-                        <motion.div
-                          className={`absolute left-0 top-0 h-full ${t.accent}`}
-                          initial={{ width: "0%" }}
-                          whileInView={{ width: t.barW }}
-                          viewport={{ once: true }}
-                          transition={{ duration: 1.2, ease: "easeOut" }}
-                        />
-                      </div>
-                    </div>
-                    <p className="text-sm text-white/35 leading-relaxed mb-6">{t.desc}</p>
-                    {i === 0 && (
-                      <div className="grid sm:grid-cols-2 gap-5 items-start">
-                        <div className="bg-black border border-white/10 p-5 font-mono text-[10px]">
-                          <div className="flex items-center gap-2 mb-4 pb-3 border-b border-white/10">
-                            <div className="w-2 h-2 rounded-full bg-white/10" />
-                            <div className="w-2 h-2 rounded-full bg-white/10" />
-                            <div className="w-2 h-2 rounded-full bg-cyan/60" />
-                            <span className="ml-2 text-white/25 text-[9px] tracking-wider">lcpi — terminal</span>
-                          </div>
-                          <div className="space-y-1.5 leading-relaxed">
-                            <p><span className="text-white/30">$</span> <span className="text-cyan">lcpi</span> <span className="text-white">beton run</span> <span className="text-white/30">--section poteau-rectangulaire --norme bael91</span></p>
-                            <p className="mt-2 text-white/10">────────────────────────────</p>
-                            <p><span className="text-cyan">✓</span> <span className="text-white">Poteau 30×30cm</span> <span className="text-white/30">· fc28=25MPa · Fe500</span></p>
-                            <p><span className="text-cyan">✓</span> <span className="text-white">Nu=420kN · Mu=18kN.m</span></p>
-                            <p><span className="text-cyan">✓</span> <span className="text-white">As=8.04cm²</span> <span className="text-white/30">→ 4HA16 + 4HA14</span></p>
-                            <p><span className="text-cyan">✓</span> <span className="text-white">Note signée</span> <span className="text-white/30">Ed25519 → note_calcul_20260620.pdf</span></p>
-                            <p className="mt-2 text-white/20">Durée totale : <span className="text-white">2.8s</span></p>
-                          </div>
-                        </div>
-                        <div className="border border-white/10 p-3 bg-black">
-                          <Image
-                            src="/illustrations/lcpi/lcpi_coupe_ec2_beton_arme.png"
-                            alt="Coupe technique du poteau 30×30 armé, 4HA16 et 4HA14, cadres HA8/20cm, EC2 ELU/ELS"
-                            width={1047} height={1034} className="w-full h-auto"
-                          />
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </FadeIn>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── WORKFLOW — WHITE ── */}
-      <section className="py-28 md:py-36 px-8 md:px-16 bg-white border-t border-[#e5e5e5]">
-        <div className="max-w-[1280px] mx-auto">
-          <FadeIn>
-            <p className="font-mono text-[9px] tracking-[0.35em] text-cyan uppercase mb-4">/ Workflow BAEL 91</p>
-            <h2 className="text-4xl md:text-5xl font-medium tracking-tight text-black mb-4">De la donnée à la note.<br /><span className="text-[#999]">En 3 commandes.</span></h2>
-            <p className="text-base text-[#555] max-w-xl mb-14 leading-relaxed">LCPI automatise le chemin complet : entrée des données → calcul normalisé → génération du rapport signé. Chaque étape est traçable et reproductible.</p>
-          </FadeIn>
-          <div className="grid md:grid-cols-3 gap-px bg-[#e5e5e5]">
-            {[
-              { step: "01", title: "Entrée des paramètres", desc: "Géométrie, charges, matériaux, norme applicable. CLI en mode interactif ou fichier JSON projet.", code: "lcpi beton init\n--section radier\n--fc28 25 --fe 500" },
-              { step: "02", title: "Calcul & Optimisation", desc: "Vérification ELU/ELS, optimisation des sections d'acier, validation ferraillage, rapport intermédiaire JSON.", code: "lcpi beton run\n--check ELU ELS\n--optimize True" },
-              { step: "03", title: "Note de calcul signée", desc: "PDF généré, paginé, avec toutes les formules, hypothèses et la signature Ed25519 en pied de page.", code: "lcpi beton export\n--format pdf docx\n--sign ed25519" },
-            ].map((w) => (
-              <FadeIn key={w.step}>
-                <div className="bg-white p-8 md:p-10 h-full">
-                  <div className="flex items-center gap-3 mb-6">
-                    <span className="font-mono text-[9px] tracking-[0.3em] text-[#ccc] uppercase">{w.step}</span>
-                  </div>
-                  <h3 className="text-base font-medium text-black mb-3">{w.title}</h3>
-                  <p className="text-sm text-[#555] leading-relaxed mb-6">{w.desc}</p>
-                  <div className="bg-black p-4 font-mono text-[10px] text-white/60 leading-loose whitespace-pre">{w.code}</div>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── STANDARD ICES — BLACK ── */}
-      <section className="relative py-28 md:py-36 px-8 md:px-16 bg-black border-t border-white/5 overflow-hidden">
-        <div className="absolute inset-0 opacity-[0.36]" style={{
-          backgroundImage: "url(/illustrations/lcpi/lcpi_abstract_scellement.jpg)",
-          backgroundSize: "cover",
-          backgroundPosition: "center 30%",
-        }} />
-        <div className="absolute inset-0 bg-black/35" />
-        <div className="relative max-w-[1280px] mx-auto">
-          <FadeIn>
-            <p className="font-mono text-[9px] tracking-[0.35em] text-white/30 uppercase mb-4">/ Standard ICES</p>
-            <h2 className="text-4xl md:text-5xl font-medium tracking-tight mb-14">Chaque calcul est signé.<br /><span className="text-white/25">Chaque norme est tracée.</span></h2>
-          </FadeIn>
-          <div className="grid md:grid-cols-3 gap-px bg-white/5">
-            {[
-              { icon: "ED25519", title: "Auditabilité Cryptographique", desc: "Chaque rapport porte une signature Ed25519 horodatée. Toute modification post-génération est détectable.", tag: "Ed25519 + SHA3-256" },
-              { icon: "REG", title: "FallbackRegistry", desc: "Si un paramètre local est absent, LCPI applique automatiquement la valeur normative de référence et le signale explicitement dans le rapport. Zéro zone grise.", tag: "EPS-001" },
-              { icon: "VAL", title: "Validation Comportementale", desc: "Le protocole EPS-001 vérifie que les modules produisent des résultats cohérents sur des cas tests standardisés à chaque mise à jour. Pas de régression silencieuse.", tag: "BAEL 91 · EC2" },
-            ].map((item) => (
-              <FadeIn key={item.title}>
-                <div className="bg-black p-8 md:p-10 h-full">
-                  <div className="font-mono text-[9px] tracking-[0.3em] text-cyan uppercase border border-cyan/20 px-2.5 py-1 inline-block mb-6">{item.icon}</div>
-                  <h3 className="text-base font-medium text-white mb-4">{item.title}</h3>
-                  <p className="text-sm text-white/35 leading-relaxed mb-6">{item.desc}</p>
-                  <span className="font-mono text-[9px] tracking-wider text-white/20 uppercase border border-white/10 px-2.5 py-1">{item.tag}</span>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── INTÉGRATION ÉCOSYSTÈME — WHITE ── */}
-      <section className="py-24 px-8 md:px-16 bg-white border-t border-[#e5e5e5]">
-        <div className="max-w-[1280px] mx-auto">
-          <FadeIn>
-            <p className="font-mono text-[9px] tracking-[0.35em] text-[#999] uppercase mb-4">/ Intégration Écosystème</p>
-            <h2 className="text-3xl md:text-4xl font-medium tracking-tight text-black mb-12">LCPI ne travaille pas seul.</h2>
-          </FadeIn>
-          <div className="grid md:grid-cols-2 gap-6">
-            {[
-              { from: "Atlas", to: "LCPI", borderCol: "border-[#40916C]/40", fromCol: "text-[#40916C]", title: "Atlas → Fondations LCPI", desc: "VBS, IP, WL, WP, capacité portante et classe RGA transmis directement au module Fondations. Fini le copier-coller entre logiciels.", tags: ["SPT_N", "Capacité portante", "Cohésion φ", "RGA class"] },
-              { from: "LCPI", to: "IgnisCore", borderCol: "border-[#E85D04]/40", fromCol: "text-cyan", title: "LCPI → Structures IgnisCore", desc: "LCPI dimensionne les radiers, poteaux et charpentes des unités biomasse (séchoirs, carbonisateurs, digesteurs) à partir des plans IgnisCore.", tags: ["Radiers", "Charpentes industrielles", "AEP biomasse"] },
-            ].map((link) => (
-              <FadeIn key={link.title}>
-                <div className={`border ${link.borderCol} p-8 md:p-10 h-full`}>
-                  <div className="flex items-center gap-3 mb-6">
-                    <span className={`font-mono text-[10px] tracking-[0.25em] ${link.fromCol} uppercase`}>{link.from}</span>
-                    <span className="text-[#ccc]">→</span>
-                    <span className="font-mono text-[10px] tracking-[0.25em] text-black uppercase">{link.to}</span>
-                  </div>
-                  <h3 className="text-base font-medium text-black mb-3">{link.title}</h3>
-                  <p className="text-sm text-[#555] leading-relaxed mb-6">{link.desc}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {link.tags.map((t) => (
-                      <span key={t} className="font-mono text-[9px] text-[#999] border border-[#e5e5e5] px-2.5 py-1 uppercase tracking-wide">{t}</span>
-                    ))}
-                  </div>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── CTA — WHITE ── */}
-      <section id="demo" className="relative py-40 px-8 md:px-16 bg-white border-t border-[#e5e5e5] text-center overflow-hidden">
-        <div className="absolute inset-0 opacity-[0.34]" style={{
-          backgroundImage: "url(/illustrations/lcpi/lcpi_abstract_deterministe_01.jpg)",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }} />
-        <div className="absolute inset-0 bg-white/50" />
-        <div className="relative max-w-[1280px] mx-auto">
-          <FadeIn>
-            <p className="font-mono text-[9px] tracking-[0.4em] text-[#999] uppercase mb-6">/ Démarrer avec LCPI</p>
-            <h2 className="text-4xl md:text-7xl font-medium tracking-tight leading-[1.05] max-w-3xl mx-auto mb-10 text-black text-balance">
-              Vos calculs méritent<br /><span className="text-cyan">d&apos;être traçables.</span>
-            </h2>
-            <p className="text-base text-[#555] max-w-lg mx-auto mb-12 leading-relaxed">
-              Rejoignez les bureaux d&apos;études qui ont choisi la rigueur déterministe et l&apos;auditabilité totale pour leurs projets d&apos;infrastructure.
+export default function LcpiPage() {
+  return (
+    <>
+      <section className="pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+5rem)]">
+        <div className="shell grid-12 gap-y-10 pb-14 md:pb-20">
+          <div className="col-span-12 lg:col-span-5">
+            <p className="text-small text-ink-3">Logiciel de Calcul et Plateforme d&apos;Ingénierie</p>
+            <h1 className="mt-4 text-display font-light tracking-[-0.04em]">LCPI</h1>
+            <p className="mt-8 text-lede text-ink-2">
+              L&apos;eau potable, l&apos;assainissement et les structures dans un même projet, calculés par nos propres moteurs, avec pour chaque
+              résultat la capacité qui l&apos;a produit et jusqu&apos;où elle a été vérifiée.
             </p>
-            <div className="flex flex-col md:flex-row gap-4 justify-center">
-              <DemoRequestButton product="lcpi" className="bg-cyan text-black px-10 py-4 font-mono text-[10px] tracking-[0.3em] uppercase hover:bg-cyan/90 transition-colors">Demander une démo</DemoRequestButton>
-              <a href="/" className="border border-black/20 text-black px-10 py-4 font-mono text-[10px] tracking-[0.3em] uppercase hover:border-black transition-colors">← Retour à l&apos;accueil</a>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <ButtonLink href={EXTERNAL.beta} external>
+                Rejoindre la bêta de LCPI V1
+              </ButtonLink>
+              <ButtonLink href="#parcours" variant="line">
+                Voir le parcours d&apos;un calcul
+              </ButtonLink>
             </div>
-          </FadeIn>
+            <div className="mt-12 flex items-center gap-8 border-t border-line pt-6">
+              <Image src="/lcpi/modules/aep-symbole.svg" alt="Logo du module AEP" width={64} height={64} className="h-12 w-auto" />
+              <Image src="/lcpi/modules/structure-embleme.webp" alt="Emblème du module Structure" width={900} height={352} className="h-10 w-auto" />
+              <Image
+                src="/lcpi/modules/assainissement-embleme.webp"
+                alt="Emblème du module Assainissement"
+                width={900}
+                height={572}
+                className="h-12 w-auto"
+              />
+            </div>
+          </div>
+          <div className="col-span-12 lg:col-span-7">
+            <Screen
+              src="/lcpi/captures/structure-3d-deplacements.webp"
+              width={1920}
+              height={1032}
+              priority
+              sizes="(min-width: 1024px) 56vw, 100vw"
+              alt="LCPI, module Structure : vue 3D d'un complexe de tours d'essai, légende des déplacements nodaux et propriétés du projet."
+              caption="Module Structure, complexe de tours d'essai : 2 902 nœuds, 5 874 barres, 1 794 panneaux, norme BAEL 91 révisé 99. Le bandeau signale que le résultat affiché est périmé, car le modèle a changé depuis le calcul."
+            />
+          </div>
         </div>
       </section>
-    </main>
+
+      <SubNav items={SECTIONS} label="Sections de la page LCPI" />
+
+      <section id="vue-ensemble" className="py-20 md:py-28">
+        <div className="shell">
+          <SectionHead title="Un projet, trois disciplines.">
+            <p>
+              Un réseau d&apos;eau potable, un réseau d&apos;assainissement et la structure d&apos;un bâtiment se modélisent dans le même projet.
+              LCPI fonctionne en local, sur le poste de l&apos;ingénieur, et chaque module garde ses propres moteurs et ses propres règles de
+              vérification.
+            </p>
+          </SectionHead>
+          <div className="grid-12 gap-y-10">
+            <div className="col-span-12 lg:col-span-7">
+              <Screen
+                src="/lcpi/captures/accueil-modules.webp"
+                width={1920}
+                height={1009}
+                alt="Écran d'accueil de LCPI : création d'un projet, modèles de démarrage AEP, Assainissement et Béton armé, modules annoncés en construction métallique et bois."
+                caption="Écran d'accueil de l'application, capture du 11 novembre 2026. Chaque modèle de démarrage crée un projet et active son module ; l'état de chaque module y est affiché."
+              />
+            </div>
+            <dl className="col-span-12 grid grid-cols-1 gap-px self-start bg-line sm:grid-cols-2 lg:col-span-4 lg:col-start-9 lg:grid-cols-1">
+              {[
+                ["Eau potable", "Réseaux maillés, optimisation des diamètres et prise en compte de l'incertitude des entrées."],
+                ["Assainissement", "Réseaux d'eaux usées gravitaires, sur un modèle de type SWMM."],
+                ["Structures", "Ossatures, dalles, voiles et fondations par éléments finis, dimensionnement réglementaire."],
+              ].map(([k, v]) => (
+                <div key={k} className="bg-paper p-6">
+                  <dt className="text-h4 font-normal">{k}</dt>
+                  <dd className="mt-2 text-small text-ink-2">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section id="parcours" className="bg-paper-2 py-20 md:py-28">
+        <div className="shell">
+          <SectionHead title="Du modèle au résultat, sans boîte noire.">
+            <p>
+              Un résultat n&apos;a de valeur que par la vérification qui le porte. Voici le chemin que suit un calcul dans LCPI, tel que nous le
+              décrivons dans nos publications.
+            </p>
+          </SectionHead>
+          <CalcPipeline />
+        </div>
+      </section>
+
+      <section id="espace" className="py-20 md:py-28">
+        <div className="shell">
+          <SectionHead title="Un espace de travail d'ingénieur.">
+            <p>
+              Le ruban suit l&apos;ordre d&apos;une étude : projet, modèle, données, charges, scénarios, calcul, résultats, dimensionnement et
+              livrables. Les vues plan, élévation et 3D partagent la même sélection que l&apos;explorateur et le tableau des objets.
+            </p>
+          </SectionHead>
+          <div className="grid-12 gap-y-12">
+            <Screen
+              className="col-span-12 lg:col-span-8"
+              src="/lcpi/captures/structure-dimensionnement.webp"
+              width={1920}
+              height={1032}
+              alt="LCPI, studio de dimensionnement : vue 3D de poutres et poteaux, panneau des études surfaciques."
+              caption="Studio de dimensionnement : les panneaux du modèle sont listés avec leur rôle (voile, dalle) et leur formulation (coque, plaque)."
+            />
+            <div className="col-span-12 space-y-12 lg:col-span-4">
+              <Screen
+                src="/lcpi/captures/graphe-projet.webp"
+                width={1920}
+                height={1032}
+                sizes="(min-width: 1024px) 30vw, 100vw"
+                alt="LCPI, graphe du projet : plan d'un niveau et tableau des sections."
+                caption="Le graphe du projet relie chaque objet à ce dont il dépend, pour mesurer l'impact d'une modification."
+              />
+              <Screen
+                src="/lcpi/captures/structure-charges.webp"
+                width={863}
+                height={582}
+                sizes="(min-width: 1024px) 30vw, 100vw"
+                alt="LCPI, vue 3D des charges appliquées sur le modèle d'essai, en kilonewtons."
+                caption="Charges appliquées, affichées en kilonewtons sur la vue 3D, avec la légende des déplacements nodaux."
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="modules" className="bg-paper-2 py-20 md:py-28">
+        <div className="shell">
+          <SectionHead title="Trois modules, trois niveaux de preuve.">
+            <p>
+              Le statut de chaque module est celui que nous avons publié. Aucune capacité n&apos;est encore approuvée par le laboratoire : nous
+              écrivons « qualifiée techniquement » quand une capacité a passé notre qualification, et rien de plus.
+            </p>
+          </SectionHead>
+
+          <div className="space-y-24">
+            {/* Structure */}
+            <article>
+              <ModuleHead
+                logo={<Image src="/lcpi/modules/structure-embleme.webp" alt="" width={900} height={352} className="h-auto w-full" />}
+                name="Structure"
+                full="Solveur de structures par éléments finis, écrit en Rust"
+                status="Douze types d'analyse qualifiés techniquement, 17 décembre 2026"
+                tone="ok"
+              />
+              <div className="grid-12 mt-10 gap-y-10">
+                <div className="col-span-12 space-y-5 text-body text-ink-2 lg:col-span-5">
+                  <p>
+                    Le solveur calcule des ossatures de barres, des dalles et des voiles, des massifs de fondation en trois dimensions, des
+                    structures qui tournent beaucoup avant de céder, l&apos;acier et le sol qui plastifient, et deux pièces qui se touchent sans se
+                    traverser.
+                  </p>
+                  <p>
+                    Il découpe lui-même les voiles en éléments avec notre propre mailleur, et répartit les très gros modèles en morceaux calculés
+                    en parallèle. Sur un complexe de 462 voiles, notre mailleur a produit le maillage en 8,5 secondes, contre 46 secondes pour
+                    Gmsh.
+                  </p>
+                  <p className="border-l-2 border-line-strong pl-4 text-small">
+                    Ce qui manque avant l&apos;approbation : refaire les mesures sur une autre machine, par une autre personne, et faire tourner
+                    toute la qualification sur notre chaîne de tests automatique. Le calcul d&apos;une fondation en sol frottant surestime encore la
+                    charge de ruine de 40 %.
+                  </p>
+                  <TextLink href="/publications/notre-solveur-de-structures-a-fini">Lire le bilan du programme de structures</TextLink>
+                </div>
+                <div className="col-span-12 grid gap-8 lg:col-span-7">
+                  <Screen
+                    src="/lcpi/captures/structure-maillage-qualite.webp"
+                    width={1920}
+                    height={1032}
+                    sizes="(min-width: 1024px) 56vw, 100vw"
+                    alt="LCPI, panneau de qualité du maillage d'un complexe de tours."
+                    caption="Qualité du maillage : la politique de qualité est fixée avant la génération, et l'application dit ce qui a réellement servi."
+                  />
+                  <Screen
+                    src="/lcpi/captures/structure-scenarios.webp"
+                    width={1920}
+                    height={1032}
+                    sizes="(min-width: 1024px) 56vw, 100vw"
+                    alt="LCPI, studio des scénarios : treillis métallique en vue rapprochée, propriétés d'une poutre H300 soudée en acier S235."
+                    caption="Studio des scénarios, vue rapprochée d'un treillis : section H300 soudée, acier S235, source du matériau indiquée."
+                  />
+                </div>
+              </div>
+            </article>
+
+            {/* AEP */}
+            <article>
+              <ModuleHead
+                logo={<Image src="/lcpi/modules/aep-symbole.svg" alt="" width={64} height={64} className="h-16 w-auto" />}
+                name="AEP"
+                full="Alimentation en eau potable"
+                status="Capacités implémentées et testées, aucune encore qualifiée"
+                tone="neutral"
+              />
+              <div className="grid-12 mt-10 gap-y-10">
+                <div className="col-span-12 space-y-5 text-body text-ink-2 lg:col-span-5">
+                  <p>
+                    Le moteur hydraulique repose sur la méthode du gradient global publiée par Todini et Pilati en 1988. Son optimiseur, HEO,
+                    l&apos;associe à l&apos;algorithme génétique NSGA-II pour juger chaque plan de réseau sur son coût et son déficit de pression,
+                    en tenant compte de l&apos;incertitude des entrées.
+                  </p>
+                  <p>
+                    Autour de l&apos;optimisation, le module traite la calibration sur des mesures, l&apos;estimation de l&apos;état sans capteur, la
+                    détection de fuites, le placement des capteurs, l&apos;alimentation intermittente avec ses cuves privées et l&apos;équité entre
+                    abonnés.
+                  </p>
+                  <p className="border-l-2 border-line-strong pl-4 text-small">
+                    Nous comparons notre calcul à EPANET sur des réseaux publics. Sur L-Town, l&apos;écart de charge reste sous le millimètre en
+                    moyenne, mais la localisation des fuites a échoué : nous l&apos;avons publié.
+                  </p>
+                  <TextLink href="/publications/trois-defauts-deux-reseaux-publics">Lire l&apos;histoire de HEO</TextLink>
+                </div>
+                <div className="col-span-12 lg:col-span-7">
+                  <Screen
+                    src="/lcpi/captures/aep-reseau.webp"
+                    width={1920}
+                    height={1009}
+                    sizes="(min-width: 1024px) 56vw, 100vw"
+                    alt="LCPI, saisie d'un réseau d'eau potable sur un plan : jonctions et conduites posées."
+                    caption="Saisie d'un réseau sur plan : jonctions et conduites posées une à une, avec leurs propriétés."
+                  />
+                </div>
+              </div>
+            </article>
+
+            {/* Assainissement */}
+            <article>
+              <ModuleHead
+                logo={<Image src="/lcpi/modules/assainissement-embleme.webp" alt="" width={900} height={572} className="h-auto w-full" />}
+                name="Assainissement"
+                full="Réseaux d'eaux usées gravitaires"
+                status="Marqué expérimental dans l'application"
+                tone="pending"
+              />
+              <div className="grid-12 mt-10 gap-y-6">
+                <p className="col-span-12 text-body text-ink-2 lg:col-span-6">
+                  Le module modélise des réseaux gravitaires sur un modèle de type SWMM, avec un assistant dédié qui crée le projet. Nous
+                  n&apos;avons encore publié aucune mesure de qualification pour ce module : il entre dans la bêta comme tel.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="verification" className="py-20 md:py-28">
+        <div className="shell">
+          <SectionHead title="Un logiciel qui dit ce qu'il ne sait pas faire.">
+            <p>
+              Avant chaque calcul, le diagnostic sépare ce qui bloque de ce qui avertit. Quand aucun moteur qualifié ne couvre une étude, LCPI le
+              dit au lieu de rendre un résultat qui aurait l&apos;air normal.
+            </p>
+          </SectionHead>
+          <div className="grid-12 gap-y-10">
+            <Screen
+              className="col-span-12 lg:col-span-8"
+              src="/lcpi/captures/diagnostic-problemes.webp"
+              width={1920}
+              height={1032}
+              alt="LCPI, diagnostic de l'analyse : deux points bloquants (solveur, compatibilité) et un avertissement de maillage."
+              caption="Diagnostic de l'analyse sur un plan de niveau : « Aucun solveur qualifié ne couvre cette étude » apparaît comme point bloquant, et 1 794 panneaux sans maillage sont signalés."
+            />
+            <ul className="col-span-12 space-y-8 lg:col-span-4">
+              {[
+                ["Un juge présent, pas seulement prévu", "Une comparaison ne compte que si le calcul de référence a produit un résultat et que l'écart a été mesuré sous la tolérance. Il en manque une : le contrôle passe au rouge."],
+                ["Une empreinte pour chaque résultat", "L'empreinte du fichier d'entrée est notée avec chaque résultat, pour qu'une mesure puisse être rejouée sur la même donnée."],
+                ["Un maillage certifié ou marqué", "Hors du domaine éprouvé, sans Gmsh pour arbitrer, le maillage natif est conservé et marqué comme non certifié."],
+              ].map(([t, d]) => (
+                <li key={t} className="border-t border-line pt-5">
+                  <h3 className="text-h4 font-normal">{t}</h3>
+                  <p className="mt-2 text-small text-ink-2">{d}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="laboratoire" className="on-night bg-night py-20 text-night-ink md:py-28">
+        <div className="shell">
+          <SectionHead title="Derrière LCPI, un laboratoire." tone="night">
+            <p>
+              IntrepidLab met au point les méthodes de calcul et les prouve ; LCPI ne les embarque qu&apos;ensuite. Deux programmes ont été lancés
+              le 31 octobre 2026 : Intrepid Hydraulic Intelligence pour les réseaux d&apos;eau, Intrepid Structural Mechanics pour les structures.
+            </p>
+          </SectionHead>
+          <div className="grid-12 gap-y-10">
+            {[
+              ["Fiabilité hydraulique", "Spécifiée, implémentation à faire", "Apprentissage actif et modèle de substitution pour estimer une probabilité de défaillance avec peu de calculs exacts.", "/publications/cent-mille-calculs-pour-une-seule"],
+              ["Coupures d'électricité", "Programme de recherche, non intégré à LCPI", "Dimensionner réservoirs et pompes pour des réseaux alimentés par intermittence.", "/publications/quand-lelectricite-se-coupe-votre"],
+              ["Maillage natif", "En production, Gmsh comme arbitre", "Une borne de validité écrite avant la mesure, et le meilleur des deux maillages conservé hors de la borne.", "/publications/remplacer-un-mailleur-de-reference"],
+            ].map(([t, s, d, href]) => (
+              <a key={t} href={href} className="group col-span-12 border-t border-night-line pt-6 md:col-span-4">
+                <p className="text-caption text-night-ink-2">{s}</p>
+                <h3 className="mt-3 text-h3 font-light tracking-[-0.015em] transition-colors group-hover:text-cyan">{t}</h3>
+                <p className="mt-3 text-small text-night-ink-2">{d}</p>
+                <span className="mt-5 inline-block text-small text-cyan underline underline-offset-4">Lire l&apos;article</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="disponibilite" className="py-20 md:py-28">
+        <div className="shell grid-12 gap-y-10">
+          <div className="col-span-12 lg:col-span-6">
+            <h2 className="text-h2 font-light tracking-[-0.02em] text-balance">LCPI V1 entre en bêta le 28 décembre 2026.</h2>
+            <p className="mt-6 text-body text-ink-2">
+              Au plus 25 testeurs l&apos;utilisent jusqu&apos;au 28 janvier 2027, sous Windows, sur un projet réel ou d&apos;école en eau potable,
+              en assainissement ou en structure. Chaque candidature est étudiée ; la réponse arrive par courriel au plus tard le 26 décembre.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <ButtonLink href={EXTERNAL.beta} external>
+                Déposer une candidature
+              </ButtonLink>
+              <ButtonLink href="/produits/ices" variant="line">
+                Découvrir ICES
+              </ButtonLink>
+            </div>
+          </div>
+          <dl className="col-span-12 grid grid-cols-2 gap-px self-start bg-line lg:col-span-5 lg:col-start-8">
+            {[
+              ["Testeurs", "25 au plus"],
+              ["Période", "28 déc. 2026 au 28 janv. 2027"],
+              ["Système", "Windows"],
+              ["Réponse", "au plus tard le 26 décembre"],
+            ].map(([k, v]) => (
+              <div key={k} className="bg-paper p-5">
+                <dt className="text-caption text-ink-3">{k}</dt>
+                <dd className="mt-2 text-body">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+    </>
   );
 }

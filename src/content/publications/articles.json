@@ -1,0 +1,1352 @@
+[
+ {
+  "slug": "notre-solveur-de-structures-a-fini",
+  "source": "substack",
+  "title": "Notre solveur de structures a fini son développement, et je n'écris pas encore « approuvé »",
+  "subtitle": "Ce que le programme Intrepid Structural Mechanics a construit en six semaines, trois moments où le calcul nous a trompés, et les deux vérifications qui manquent avant l'approbation.",
+  "date": "2026-12-17",
+  "url": "https://sergetabedjato.substack.com/p/notre-solveur-de-structures-a-fini",
+  "author": "serge TABE DJATO",
+  "category": "Structures",
+  "readingMinutes": 6,
+  "reproduced": true,
+  "note": "",
+  "cover": "/publications/notre-solveur-de-structures-a-fini/image-01.webp",
+  "blocks": [
+   {
+    "type": "figure",
+    "src": "/publications/notre-solveur-de-structures-a-fini/image-01.webp",
+    "width": 1600,
+    "height": 1131,
+    "alt": "",
+    "caption": "",
+    "origin": "https://substack-post-media.s3.amazonaws.com/public/images/13a6f20f-b051-4634-b94d-573d9eb13f68_3274x2314.png"
+   },
+   {
+    "type": "p",
+    "html": "Bonjour,"
+   },
+   {
+    "type": "p",
+    "html": "Le jour où notre solveur a rendu un résultat parfaitement normal sur un modèle faux, j’ai compris ce que je voulais vraiment de ce programme. Je vous raconte cela plus bas. D’abord, le contexte, pour ceux qui nous lisent pour la première fois."
+   },
+   {
+    "type": "h2",
+    "text": "Qui nous sommes, et ce que fait le laboratoire"
+   },
+   {
+    "type": "p",
+    "html": "IntrepidCore construit à Lomé LCPI, un logiciel de calcul pour les ingénieurs qui dimensionnent des réseaux d’eau potable, des bâtiments et de l’assainissement. Derrière LCPI, il y a IntrepidLab, notre laboratoire de recherche. Il met au point les méthodes de calcul et les prouve, et LCPI ne les embarque qu’ensuite. Le logiciel n’a pas le droit de promettre plus que ce que le laboratoire a démontré."
+   },
+   {
+    "type": "p",
+    "html": "Le 31 octobre, IntrepidLab a lancé Intrepid Structural Mechanics, le programme qui construit notre moteur d’éléments finis pour les structures. Ce moteur reçoit la description d’un bâtiment, ses poteaux, ses poutres, ses voiles, ses dalles et ses charges, et il rend les déplacements et les efforts dans chaque pièce. La règle du programme tient en une phrase. Chaque capacité se compare à une solution exacte, à un cas publié et à un logiciel de référence, avec une tolérance écrite avant de lancer la mesure."
+   },
+   {
+    "type": "h2",
+    "text": "Ce que le moteur sait faire aujourd’hui"
+   },
+   {
+    "type": "p",
+    "html": "Le développement s’est terminé le 13 décembre. Début novembre, le moteur calculait des ossatures de barres et des dalles en élasticité, avec quatre types d’analyse prouvés. Aujourd’hui, douze types d’analyse ont passé notre qualification technique. Parmi les ajouts, il y a des pièces massives en trois dimensions, comme un massif de fondation. Il y a aussi les structures qui tournent beaucoup avant de céder, l’acier et le sol qui plastifient, et deux pièces qui se touchent sans se traverser. Le moteur découpe lui-même les voiles en éléments avec notre propre mailleur, et il répartit les très gros modèles en morceaux calculés en parallèle."
+   },
+   {
+    "type": "p",
+    "html": "Les références contre lesquelles nous comparons sont publiques. Il y a d’abord les cas d’essai de NAFEMS, un organisme international qui publie des problèmes dont la solution est connue. Il y a ensuite deux logiciels libres reconnus, CalculiX et code_aster. Un exemple pour fixer les idées. Sur un poteau posé sur une dalle, notre calcul donne un effort de contact de 49 997,165 newtons, et CalculiX de 49 997,239."
+   },
+   {
+    "type": "p",
+    "html": "Voilà pour le résultat. Ce qui m’a le plus appris, ce sont les fois où le calcul nous a trompés."
+   },
+   {
+    "type": "h2",
+    "text": "Le jour où notre logiciel s’est tu"
+   },
+   {
+    "type": "p",
+    "html": "Nous comparions notre calcul à CalculiX sur une console en volume, volontairement déformée pour éprouver les éléments. CalculiX a rendu des flèches de cent millions à un milliard de mètres. C’est absurde, et c’est voulu. Le logiciel criait que quelque chose n’allait pas. Le nôtre a rendu un résultat qui avait l’air parfaitement normal."
+   },
+   {
+    "type": "p",
+    "html": "La cause était dans le modèle. La déformation avait réduit la face d’encastrement à une ligne, et la console pouvait tourner librement autour. Le système n’avait plus de solution unique, et notre résolution passait le seuil d’arrondi sans rien signaler. Le chiffre rendu ne voulait rien dire, et rien ne le disait."
+   },
+   {
+    "type": "p",
+    "html": "Nous avons ajouté un contrôle avant tout calcul. Le moteur vérifie maintenant que les appuis bloquent bien les six mouvements possibles d’un corps rigide. S’ils ne le font pas, il refuse de calculer et nomme la raison. Un logiciel de calcul qui refuse en expliquant pourquoi vaut mieux qu’un logiciel qui rend un chiffre faux avec assurance."
+   },
+   {
+    "type": "h2",
+    "text": "L’immeuble qui bougeait de plus de cinq mètres"
+   },
+   {
+    "type": "p",
+    "html": "Sur notre complexe de tours d’essai, plus de cent mètres de haut, le premier calcul donnait 5,65 mètres de déplacement en tête. Le calcul était juste. Le modèle ne contenait pas les voiles, ces murs en béton qui raidissent un bâtiment, parce qu’ils n’étaient pas encore reliés au calcul. Une fois les voiles intégrés, le déplacement est tombé à 0,149 mètre."
+   },
+   {
+    "type": "p",
+    "html": "Comparé à CalculiX sur le même modèle et les mêmes charges, l’écart médian est ensuite de 0,02 % du plus grand déplacement, et 99 % des nœuds restent sous 0,44 %. Pour y arriver, nous avons écarté trois fausses pistes une par une avant de trouver la vraie cause d’un écart en torsion sur une des tours. Je le dis parce que c’est le vrai visage d’une vérification d’ingénieur. On se trompe de piste, on mesure, on recommence."
+   },
+   {
+    "type": "h2",
+    "text": "Le tableau de bord vert qui comptait les tentatives"
+   },
+   {
+    "type": "p",
+    "html": "Le troisième moment est le plus inconfortable. Notre système de contrôle marquait une comparaison comme faite dès que le logiciel de référence était présent sur la machine, avant même qu’il ait calculé quoi que ce soit. Le tableau était vert. Il comptait des tentatives, pas des réussites."
+   },
+   {
+    "type": "p",
+    "html": "Nous l’avons découvert parce qu’un bilan était trop beau. Sur nos 162 géométries de voiles, le rapport annonçait un accord parfait entre notre mailleur et Gmsh, le mailleur libre de référence. En vérifiant, nous avons vu que Gmsh n’avait jamais tourné. Il était introuvable à cause d’un chemin de fichier mal écrit."
+   },
+   {
+    "type": "p",
+    "html": "Depuis, une comparaison ne compte que si le calcul de référence a produit un résultat et que l’écart a été mesuré sous la tolérance. Nous exigeons un nombre fixé de comparaisons tenues, et il manque une seule, le contrôle passe au rouge. Un résultat parfait est le plus suspect de tous. Quand tout passe d’un coup, je vérifie maintenant d’abord que le juge était bien là."
+   },
+   {
+    "type": "h2",
+    "text": "Ce qui n’est pas encore au niveau"
+   },
+   {
+    "type": "p",
+    "html": "Tout n’est pas au même niveau, et nous l’écrivons dans nos documents comme ici. Sur une fondation en sol frottant, notre calcul en éléments hexaédriques surestime encore la charge de ruine de 40 %. Notre mailleur reste moins bon que Gmsh sur 11 géométries sur 162, en particulier sur des voiles percés de fenêtres. Gmsh contrôle donc chaque maillage qui sort du domaine où le nôtre a fait ses preuves. Et nos mesures ont été prises sur un seul poste de travail, sous Windows."
+   },
+   {
+    "type": "h2",
+    "text": "Pourquoi je n’écris pas encore « approuvé »"
+   },
+   {
+    "type": "p",
+    "html": "Terminer le développement ne suffit pas pour dire que le laboratoire approuve ce moteur. Il reste deux vérifications."
+   },
+   {
+    "type": "p",
+    "html": "La première, une autre personne doit refaire nos mesures de qualification sur une autre machine que la mienne. Tant qu’un seul poste et une seule main ont produit les chiffres, une dépendance cachée peut nous échapper. En rejouant tout sur une copie neuve de notre code, nous en avons d’ailleurs trouvé trois, toutes corrigées. Une copie neuve sur la même machine n’est pourtant pas une machine indépendante."
+   },
+   {
+    "type": "p",
+    "html": "La seconde, toute la qualification doit tourner jusqu’au bout sur notre chaîne de tests automatique, sans intervention. Elle n’a pas encore abouti."
+   },
+   {
+    "type": "p",
+    "html": "Quand ces deux étapes seront faites, je vous le dirai. D’ici là, nous parlons de capacités qualifiées techniquement, pas approuvées."
+   },
+   {
+    "type": "h2",
+    "text": "Ce que cela change pour un ingénieur"
+   },
+   {
+    "type": "p",
+    "html": "Une fois ces étapes franchies, ce moteur permettra de calculer un bâtiment courant, mais aussi un massif de fondation, une pièce d’acier qui plastifie ou un appui qui se soulève, sans aucun logiciel tiers pour calculer. Il permettra aussi de savoir, pour chaque résultat, quelle capacité l’a produit et jusqu’où cette capacité a été vérifiée. C’est ce dernier point qui compte le plus pour moi. Un résultat de calcul vaut ce que vaut la vérification qui le porte."
+   },
+   {
+    "type": "p",
+    "html": "Si vous avez déjà été trompé par un résultat qui avait l’air normal, répondez à ce courriel et racontez-le-moi. Je lis tout."
+   },
+   {
+    "type": "p",
+    "html": "Serge TABE DJATO<br>CEO Lead Vision et Architecture, IntrepidCore"
+   }
+  ]
+ },
+ {
+  "slug": "remplacer-un-mailleur-de-reference",
+  "source": "medium",
+  "title": "Remplacer un mailleur de référence exige de ne jamais faire moins bien, cas par cas",
+  "subtitle": "Comment le mailleur natif du solveur de structures d’IntrepidLab est entré en production, avec une borne de validité écrite avant la mesure et Gmsh comme arbitre",
+  "date": "2026-12-16",
+  "url": "https://medium.com/@serge.tdjato/remplacer-un-mailleur-de-r%C3%A9f%C3%A9rence-exige-de-ne-jamais-faire-moins-bien-cas-par-cas-63a400cf842f",
+  "author": "serge TABE DJATO",
+  "category": "Structures",
+  "readingMinutes": 7,
+  "reproduced": true,
+  "note": "",
+  "cover": "/publications/remplacer-un-mailleur-de-reference/image-01.webp",
+  "blocks": [
+   {
+    "type": "figure",
+    "src": "/publications/remplacer-un-mailleur-de-reference/image-01.webp",
+    "width": 1600,
+    "height": 1131,
+    "alt": "",
+    "caption": "",
+    "origin": "https://cdn-images-1.medium.com/max/2000/1*XNPXIjed0UbT6ekEtOa9Pw.png"
+   },
+   {
+    "type": "p",
+    "html": "Un calcul de structure par éléments finis commence par une opération que l’ingénieur ne voit presque jamais. Le logiciel découpe chaque voile et chaque dalle en petits éléments, triangles ou quadrangles, sur lesquels il pose ensuite les équations. La qualité de ce découpage, le maillage, conditionne celle du résultat. Un élément trop aplati ou trop tordu dégrade la précision locale, et parfois la stabilité du calcul entier."
+   },
+   {
+    "type": "p",
+    "html": "IntrepidCore développe à Lomé LCPI, un logiciel de calcul pour les réseaux d’eau potable et les structures. Son laboratoire, IntrepidLab, met au point les méthodes de calcul du logiciel et les prouve avant qu’elles n’y entrent. Le 31 octobre 2026, il a lancé le programme Intrepid Structural Mechanics, consacré au solveur de structures. L’un de ses objectifs était un mailleur écrit par nos soins. Jusque-là, le découpage des voiles passait par Gmsh, un mailleur libre reconnu, appelé comme programme séparé [1]."
+   },
+   {
+    "type": "p",
+    "html": "Cet article décrit comment ce mailleur natif a été jugé, pourquoi « meilleur en moyenne » n’a pas suffi à le mettre en production, et quelle règle nous avons finalement retenue."
+   },
+   {
+    "type": "h2",
+    "text": "Pourquoi un mailleur natif"
+   },
+   {
+    "type": "p",
+    "html": "Gmsh est un excellent outil, diffusé sous une licence libre à fort effet de réciprocité. Nous avons choisi de ne livrer dans l’installation standard de LCPI aucun des moteurs tiers qui servent de référence au laboratoire. Ils restent disponibles à part, comme outils de contrôle. Le calcul de l’ingénieur ne devait donc dépendre d’aucun programme extérieur, y compris pour le maillage. Cette décision posait une exigence simple. Le mailleur natif devait faire au moins aussi bien que Gmsh sur les géométries que nos utilisateurs rencontrent."
+   },
+   {
+    "type": "h2",
+    "text": "Le corpus et les critères"
+   },
+   {
+    "type": "p",
+    "html": "Le corpus de jugement compte 162 géométries de surface, dont 33 synthétiques, construites pour isoler des difficultés connues, et 129 voiles tirés de modèles de bâtiments réels. Chaque géométrie a été maillée par les deux outils avec la même taille cible."
+   },
+   {
+    "type": "p",
+    "html": "Chaque maillage est jugé sur trois mesures de qualité des éléments, le jacobien minimal (proche de 1 pour un élément régulier, négatif pour un élément retourné), l’angle minimal et le rapport d’aspect maximal. Une politique de qualité, fixée avant les essais, classe chaque maillage en conforme, en avertissement ou en échec."
+   },
+   {
+    "type": "p",
+    "html": "Au premier bilan complet, les deux outils maillent 100 % des géométries. Les verdicts sont les suivants."
+   },
+   {
+    "type": "list",
+    "ordered": false,
+    "items": [
+     "Mailleur natif, 160 maillages conformes, 1 en avertissement, 1 en échec.",
+     "Gmsh, 38 conformes, 112 en avertissement, 12 en échec."
+    ]
+   },
+   {
+    "type": "p",
+    "html": "Les médianes vont dans le même sens. Le jacobien minimal médian est de 0,954 pour le natif contre 0,687 pour Gmsh, l’angle minimal médian de 90,0° contre 31,0°, le rapport d’aspect maximal médian de 1,55 contre 2,15. Une part de cet écart tient à la nature des éléments. Le natif produit surtout des quadrangles, que la politique de qualité juge plus favorablement que les triangles."
+   },
+   {
+    "type": "h2",
+    "text": "Meilleur en moyenne ne suffit pas"
+   },
+   {
+    "type": "p",
+    "html": "À ce stade, il aurait été tentant de conclure. Le natif est meilleur sur presque toutes les statistiques globales. Mais notre critère de remplacement, écrit avant la mesure, ne portait pas sur des moyennes. Il exigeait que, pour chaque géométrie, le maillage natif soit équivalent ou meilleur que celui de Gmsh."
+   },
+   {
+    "type": "p",
+    "html": "Jugé cas par cas, le natif est au moins équivalent sur 151 géométries sur 162. Sur les onze autres, Gmsh fait mieux. Ce sont pour l’essentiel de longs voiles bas et des voiles percés d’ouvertures proches des bords. Remplacer Gmsh partout aurait donc dégradé onze cas réels, même si la moyenne s’améliorait."
+   },
+   {
+    "type": "p",
+    "html": "Le parcours vers ce chiffre n’a pas été linéaire. Une version intermédiaire atteignait 156 géométries, puis est retombée à 147 après l’adoption d’une règle de découpe inspirée de Gmsh, reprise sans en comprendre la raison. Le premier bilan comptait aussi seize éléments « retournés » qui n’en étaient pas. L’arrondi de la mesure à cinq décimales près du mètre les faisait paraître négatifs."
+   },
+   {
+    "type": "h2",
+    "text": "Une borne de validité écrite avant la mesure"
+   },
+   {
+    "type": "p",
+    "html": "Plutôt que d’abaisser le critère, nous avons cherché à nommer le domaine où le natif est sûr de ne pas faire moins bien. Cette borne de validité devait se calculer sur le maillage natif seul, sans lancer Gmsh. Celle que nous avons retenue tient en deux conditions. Le maillage est entièrement en quadrangles, et son jacobien moyen est d’au moins 0,95."
+   },
+   {
+    "type": "p",
+    "html": "Sur le corpus principal, 121 maillages tombent dans la borne, et tous sont au moins équivalents à Gmsh. Les 41 autres sortent de la borne et sont traités autrement, comme décrit plus bas."
+   },
+   {
+    "type": "p",
+    "html": "Une borne ajustée sur le corpus qui a servi à la construire ne prouve rien sur des cas nouveaux. Nous l’avons donc éprouvée sur des tirages de voiles jamais vus. Sur un premier tirage de 40 voiles, 7 tombent dans la borne et les 7 sont équivalents. L’exercice a aussi réfuté une version antérieure de la borne, qui admettait un élancement d’élément jusqu’à 2,4. Un tirage neuf a produit un cas à 2,37 que Gmsh maillait mieux, et la borne est passée à 2,0. Sur l’ensemble des corpus de confirmation, soit 322 géométries, aucun maillage situé dans la borne n’est moins bon que celui de Gmsh."
+   },
+   {
+    "type": "h2",
+    "text": "Gmsh comme arbitre"
+   },
+   {
+    "type": "p",
+    "html": "Reste ce qui sort de la borne. La règle de production, arrêtée le 13 décembre 2026, est la suivante. Un maillage natif situé dans la borne est rendu tel quel. Hors de la borne, Gmsh maille la même géométrie, les deux maillages sont jugés, le meilleur est conservé, et chaque cas où le natif perd est consigné sur le poste de l’ingénieur. Quand Gmsh n’est pas installé, le maillage natif est conservé et marqué comme non certifié."
+   },
+   {
+    "type": "p",
+    "html": "Nous résumons cette règle par une formule. Le concurrent travaille comme arbitre, le temps d’apprendre à s’en passer. Le contrôle ne coûte que là où il apprend quelque chose. Dans une version précédente de la règle, où Gmsh contrôlait chaque maillage, ce contrôle ajoutait 132 ms en médiane et 659 ms au plus par géométrie."
+   },
+   {
+    "type": "h2",
+    "text": "Effet sur un calcul de bâtiment"
+   },
+   {
+    "type": "p",
+    "html": "Le critère de qualité porte sur les éléments. L’ingénieur, lui, s’intéresse aux déplacements et aux efforts. Nous avons donc comparé les deux mailleurs sur un complexe de tours d’essai de 462 voiles, calculé de bout en bout."
+   },
+   {
+    "type": "p",
+    "html": "Le natif remaille les 462 voiles en 8,5 s, sans échec, contre 46 s pour Gmsh. Sur les 2 903 nœuds communs, l’écart de déplacement entre les deux calculs est de 0,002 % en médiane, et de 0,059 % au plus, rapporté au plus grand déplacement du modèle. Le calcul couplé complet, maillage compris, prend 48,6 s avec le mailleur natif et 81,9 s avec Gmsh. Deux exécutions successives du mailleur natif rendent un maillage identique au bit près, ce que nous n’avons pas observé avec Gmsh (écart de l’ordre de 2·10⁻¹³ entre deux exécutions)."
+   },
+   {
+    "type": "p",
+    "html": "Cette comparaison a aussi produit une fausse alerte instructive. Entre deux séries de calculs, le déplacement d’une passerelle du modèle est passé de 0,910 m à 0,875 m, pour les deux mailleurs à la fois. Le défaut ne venait d’aucun des deux. Le fichier source du modèle avait été modifié entre deux copies. Nous notons depuis l’empreinte du fichier d’entrée avec chaque résultat."
+   },
+   {
+    "type": "h2",
+    "text": "Ce que le mailleur natif ne couvre pas encore, et ce qui protège le calcul"
+   },
+   {
+    "type": "p",
+    "html": "Nous publions ces limites pour une raison simple. Un ingénieur ne peut se fier à un outil que s’il sait où il s’arrête. Aucune d’elles ne laisse un maillage douteux arriver dans un calcul sans contrôle ni signalement."
+   },
+   {
+    "type": "list",
+    "ordered": false,
+    "items": [
+     "Seul, le mailleur natif reste derrière Gmsh sur 11 géométries de surface sur 162. Ces géométries sortent de la borne de validité. Gmsh les maille aussi, le meilleur des deux maillages est conservé, et le cas est consigné sur le poste de l’ingénieur.",
+     "La plupart des voiles percés de fenêtres sortent encore de la borne. Selon les tirages, entre 1 voile sur 28 et 6 voiles sur 34 y entrent, et notre objectif d’y faire entrer la grande majorité n’est pas atteint. Ces voiles passent par l’arbitrage de Gmsh. Quand Gmsh n’est pas installé, le maillage natif est conservé et marqué comme non certifié, pour que l’ingénieur le sache.",
+     "Le maillage de volume natif ne produit que des tétraèdres, sur des facettes planes, sans parois courbes ni hexaèdres. C’est son périmètre actuel, et nous l’écrivons comme tel.",
+     "Les mesures ont été faites sur un seul poste de travail, sous Windows, entre le 4 et le 13 décembre 2026. Un autre ingénieur de l’équipe doit les refaire sur une autre machine avant que nous parlions d’approbation."
+    ]
+   },
+   {
+    "type": "p",
+    "html": "La borne elle-même a été corrigée en chemin. Un tirage de voiles jamais vus a produit un cas que Gmsh maillait mieux, et l’élancement admis est passé de 2,4 à 2,0. C’est ainsi que nous traitons une erreur, en la mesurant, en la corrigeant et en l’écrivant."
+   },
+   {
+    "type": "h2",
+    "text": "Conclusion"
+   },
+   {
+    "type": "p",
+    "html": "Un composant de calcul n’entre en production que s’il ne fait jamais moins bien que celui qu’il remplace, géométrie par géométrie, et pas seulement en moyenne. Quand cette garantie n’existe que sur une partie du domaine, la bonne réponse consiste à nommer cette partie, à l’éprouver sur des cas nouveaux et à confier le reste à l’outil de référence. C’est moins spectaculaire qu’un remplacement total. C’est ce qui permet à l’ingénieur de savoir, pour chaque maillage, s’il a été contrôlé."
+   },
+   {
+    "type": "h2",
+    "text": "Disponibilité des données"
+   },
+   {
+    "type": "p",
+    "html": "Les mesures citées ont été faites par l’auteur pendant le développement, du 4 au 13 décembre 2026, sur un poste de travail sous Windows. Le corpus de géométries et les résultats détaillés ne sont pas publiés à ce jour."
+   },
+   {
+    "type": "h2",
+    "text": "Références"
+   },
+   {
+    "type": "p",
+    "html": "[1] C. Geuzaine et J.-F. Remacle, « Gmsh: a 3-D finite element mesh generator with built-in pre- and post-processing facilities », <em>International Journal for Numerical Methods in Engineering</em>, vol. 79, n° 11, p. 1309–1331, 2009."
+   }
+  ]
+ },
+ {
+  "slug": "pourquoi-le-plus-petit-de-nos-modeles",
+  "source": "substack",
+  "title": "Pourquoi le plus petit de nos modèles avait le plus gros fichier, l'histoire du solveur de structures d'IntrepidLab",
+  "subtitle": "D'où vient le solveur de structures d'IntrepidLab, ce qu'il doit faire, comment un modèle d'essai trop petit nous a caché un défaut, et où il en est aujourd'hui.",
+  "date": "2026-12-10",
+  "url": "https://sergetabedjato.substack.com/p/pourquoi-le-plus-petit-de-nos-modeles",
+  "author": "serge TABE DJATO",
+  "category": "Structures",
+  "readingMinutes": 6,
+  "reproduced": true,
+  "note": "",
+  "cover": "/publications/pourquoi-le-plus-petit-de-nos-modeles/image-01.webp",
+  "blocks": [
+   {
+    "type": "p",
+    "html": "Bonjour,"
+   },
+   {
+    "type": "p",
+    "html": "Le plus petit de nos deux modèles de structure avait un fichier de projet soixante-quatorze fois plus lourd que le plus grand. C’est ce que montrait notre rapport de mesure de septembre 2026, et c’est ce qui nous a obligés à regarder de près ce que LCPI charge quand on ouvre un projet."
+   },
+   {
+    "type": "p",
+    "html": "Pour que ce soit clair, je reprends depuis le début."
+   },
+   {
+    "type": "figure",
+    "src": "/publications/pourquoi-le-plus-petit-de-nos-modeles/image-01.webp",
+    "width": 1600,
+    "height": 1131,
+    "alt": "",
+    "caption": "",
+    "origin": "https://substack-post-media.s3.amazonaws.com/public/images/22213d13-5a9c-4e1e-9a7f-d9078d47150e_3274x2314.png"
+   },
+   {
+    "type": "h2",
+    "text": "Qui nous sommes, et ce que fait le laboratoire"
+   },
+   {
+    "type": "p",
+    "html": "IntrepidCore construit LCPI, un logiciel de calcul pour les ingénieurs qui dimensionnent des réseaux d’eau, des bâtiments et de l’assainissement. Derrière LCPI, il y a IntrepidLab, notre laboratoire de recherche. Il produit la science et la prouve, et LCPI l’embarque dans le produit. Le logiciel n’a pas le droit de promettre plus que ce que le laboratoire a démontré."
+   },
+   {
+    "type": "p",
+    "html": "Le 31 octobre, IntrepidLab a lancé deux programmes. Le premier concerne les réseaux d’eau. Le second s’appelle <em>Intrepid Structural Mechanics</em>. C’est le solveur de structures de LCPI. La règle commune est que le protocole, c’est-à-dire ce qu’on mesure, contre quoi et avec quelle tolérance, s’écrit avant le code."
+   },
+   {
+    "type": "h2",
+    "text": "Ce qu’est un solveur de structures, et pourquoi le nôtre"
+   },
+   {
+    "type": "p",
+    "html": "On décrit à un solveur de structures un bâtiment avec ses poteaux, ses poutres, ses dalles et ses charges. Il rend les déplacements et les efforts dans chaque pièce. C’est le cœur d’un logiciel de calcul de bâtiments."
+   },
+   {
+    "type": "p",
+    "html": "Le nôtre s’appelle <strong>LCPI Structural Solver</strong>, et il est écrit en Rust. Il n’a pas de sigle court comme HEO, il porte le nom du programme de recherche, Intrepid Structural Mechanics. Dans le code, il compte déjà un solveur de barres en trois dimensions, un noyau d’éléments finis, des éléments de coque pour les dalles, le couplage entre les poutres et les dalles, la descente de charges, le dimensionnement et une optimisation qui réutilise le même algorithme génétique que HEO, NSGA-II. Il propose aujourd’hui la statique linéaire, le modal, le second ordre et le flambement linéaire, avec leurs limites écrites."
+   },
+   {
+    "type": "p",
+    "html": "Des logiciels libres reconnus font ce travail, comme <em>CalculiX</em>. Pourquoi en construire un ? Nous avons fixé la réponse dès le départ. Nous voulons un moteur indépendant, dont chaque capacité a un domaine de validité écrit, un protocole de qualification rédigé avant le code, et une preuve qu’un tiers peut rejouer. Quand nous dirons qu’une capacité est qualifiée, un ingénieur pourra refaire la mesure. Les logiciels libres restent nos oracles, et nous comparons notre calcul au leur."
+   },
+   {
+    "type": "p",
+    "html": "Fin septembre, nous avons documenté ce solveur de bout en bout, la formulation, les charges, le maillage, la résolution, le dimensionnement, et pour chaque capacité son état de preuve."
+   },
+   {
+    "type": "h2",
+    "text": "Ce que nous voulons demain"
+   },
+   {
+    "type": "p",
+    "html": "Ce que nous faisons déjà, c’est mesurer et dire où en est chaque capacité. Voici ce que nous voulons ajouter, dans l’ordre de nos priorités."
+   },
+   {
+    "type": "list",
+    "ordered": true,
+    "items": [
+     "Un mailleur natif, c’est-à-dire notre propre programme pour découper une dalle en petits éléments, aujourd’hui assuré par une grille rectangulaire et par Gmsh lancé à part, avec une décision prévue le 15 décembre.",
+     "Des éléments volumiques.",
+     "Les grandes rotations.",
+     "La vérification du dimensionnement de chaque candidat d’une optimisation, que nous ne faisons pas encore."
+    ]
+   },
+   {
+    "type": "p",
+    "html": "Aucun de ces quatre points n’est implémenté à ce jour, à part le mailleur rectangulaire."
+   },
+   {
+    "type": "h2",
+    "text": "Pourquoi le modèle de recette ne voyait rien"
+   },
+   {
+    "type": "p",
+    "html": "Voici les deux modèles. Notre modèle de recette est un R+9, c’est-à-dire un rez-de-chaussée et neuf étages, avec 111 nœuds, 234 barres et 46 panneaux. Son fichier de projet pèse 132,9 mégaoctets. Notre tour d’essai est un R+19, sur 21 niveaux, avec 630 nœuds, 1 580 barres et 400 panneaux, donc environ six fois plus grande. Son fichier pèse 1,8 mégaoctet."
+   },
+   {
+    "type": "p",
+    "html": "À la taille du R+9, tout allait, et c’est bien pour cela qu’il ne nous disait rien. L’écart de poids, lui, était déjà un signal. En décomposant le fichier, nous avons trouvé que <strong>quatorze lignes</strong>, les enregistrements des calculs de dimensionnement, pèsent 122,3 mégaoctets, et que les quelque 5 800 autres lignes tiennent dans environ 11. Chaque ouverture à froid relisait ces quatorze lignes en entier. Le remède, charger ces calculs à la demande, touche un type que tous les modules partagent, et il n’est pas fait."
+   },
+   {
+    "type": "p",
+    "html": "Pour voir plus loin, nous avons construit la tour d’essai. Elle n’a aucune valeur d’étude, son fichier le dit dans son nom, elle existe pour mesurer. Sa première génération ne s’est jamais terminée, une requête est restée bloquée plus de quarante-cinq minutes."
+   },
+   {
+    "type": "p",
+    "html": "Sur cette tour, ouvrir le projet prenait 23 899 millisecondes la première fois, puis 23 745 la seconde. Presque pareil. Si la lecture du disque était en cause, la seconde ouverture irait bien plus vite, puisque le fichier est déjà lu. Elle n’allait pas plus vite, donc le coût était dans le calcul. <em>Mesurer deux fois suffit à distinguer un coût d’entrées-sorties d’un coût de calcul.</em>"
+   },
+   {
+    "type": "h2",
+    "text": "Quatre défauts du même genre"
+   },
+   {
+    "type": "list",
+    "ordered": true,
+    "items": [
+     "Un contrôle de croisement des barres cherchait chaque nœud en parcourant toute la liste, à l’intérieur d’une boucle sur les paires de barres. Environ 3 millions de recherches par édition sur le R+9, environ 786 millions sur la tour.",
+     "À chaque barre créée, le modeleur contrôlait le modèle entier, puis jetait tout ce qui ne touchait pas la barre nouvelle, soit environ 1,2 milliard de tests pour une réponse qui n’en demandait que 1,5 million.",
+     "Le noyau faisait quatre recherches par paire de barres.",
+     "La suite de contrôles tournait deux fois à chaque ouverture, alors que le modèle n’avait pas bougé entre les deux."
+    ]
+   },
+   {
+    "type": "p",
+    "html": "Les corrections apportent un index des nœuds construit une fois, un contrôle limité à la barre nouvelle, un verdict déduit des constats déjà obtenus. Un test vérifie que chaque nouvelle fonction rend le même résultat que l’ancienne. Les 600 poteaux sont désormais générés en 3,7 secondes au lieu de 45,8, 980 poutres en 25,9 secondes au lieu de 579,9, et l’ouverture de la tour prend <strong>1 304 millisecondes</strong> au lieu de 23 899. Ces mesures datent de septembre et ont été prises sur une compilation de développement, non optimisée."
+   },
+   {
+    "type": "p",
+    "html": "Notre objectif était de 100 millisecondes. Il n’est pas tenu. Le contrôle des croisements examine des paires, il est quadratique par nature, et le tenir demande un index spatial que nous n’avons pas improvisé."
+   },
+   {
+    "type": "p",
+    "html": "Ce qu’il faut en retenir, c’est qu’un modèle de recette trop petit cache un coût quadratique, et que seule une tour construite exprès l’a fait apparaître. Un test de non-régression garde désormais la correction de l’index des nœuds."
+   },
+   {
+    "type": "h2",
+    "text": "Une anomalie qui ressemble à un repli silencieux"
+   },
+   {
+    "type": "p",
+    "html": "Pendant la même passe, un autre défaut est apparu. La commande de création de projet accepte un paramètre de profil normatif, ici l’Eurocode 2, et n’installe rien. Le projet naît sans profil normatif et sans matériau. Le paramètre est reçu, ignoré, et rien ne le signale."
+   },
+   {
+    "type": "quote",
+    "html": "Un logiciel qui ne fait pas ce qu’on lui demande doit le dire."
+   },
+   {
+    "type": "h2",
+    "text": "Où en est le solveur"
+   },
+   {
+    "type": "p",
+    "html": "Voici l’état réel à la date de notre état des lieux, le 26 septembre. Il dit, pour chaque capacité, si elle est implémentée, testée, qualifiée, expérimentale, partielle ou prévue. Le flambement linéaire s’écartait de 0,27 % de CalculiX sur une colonne. Pour le modal, un écart de 7 à 9 % a été relevé, un chiffre que nous n’avons pas rejoué. Aucune capacité n’était approuvée par IntrepidLab, faute de signature humaine et de reproduction par un tiers. Certaines lignes étaient marquées partielles, dont les relâchements de barre, vidés à l’ouverture d’un projet, avec une correction planifiée début novembre. Le code a avancé depuis cette date, et ces lignes seront remesurées avant d’affirmer quoi que ce soit. Quant au mailleur, un programme vise à remplacer Gmsh, un mailleur libre, par un mailleur natif, avec une décision prévue le 15 décembre."
+   },
+   {
+    "type": "p",
+    "html": "Voilà ce que j’avais à vous dire. Si vos propres outils ralentissent à partir d’une certaine taille de modèle, dites-le-moi en répondant à ce courriel, je lis tout."
+   },
+   {
+    "type": "p",
+    "html": "<strong>Serge TABE DJATO</strong><br>CEO Lead Vision et Architecture, IntrepidCoreBonjour,"
+   }
+  ]
+ },
+ {
+  "slug": "trois-defauts-deux-reseaux-publics",
+  "source": "substack",
+  "title": "Trois défauts, deux réseaux publics et un échec, l'histoire de HEO, le moteur d'optimisation d'IntrepidLab",
+  "subtitle": "D'où vient HEO, l'optimiseur de réseaux d'eau d'IntrepidLab, ce qu'il doit faire, et ce que deux réseaux publics nous ont appris, échec compris.",
+  "date": "2026-12-02",
+  "url": "https://sergetabedjato.substack.com/p/trois-defauts-deux-reseaux-publics",
+  "author": "serge TABE DJATO",
+  "category": "Hydraulique",
+  "readingMinutes": 5,
+  "reproduced": true,
+  "note": "",
+  "cover": "/publications/trois-defauts-deux-reseaux-publics/image-01.webp",
+  "blocks": [
+   {
+    "type": "p",
+    "html": "Bonjour,"
+   },
+   {
+    "type": "p",
+    "html": "Cinq pompes déclarées fermées débitaient 176,79 litres par seconde dans notre calcul. Le réseau d’essai C-Town ne demande au total que 154,8 litres par seconde, et le logiciel de référence EPANET, lisant le même fichier, gardait bien ces pompes arrêtées."
+   },
+   {
+    "type": "h2",
+    "text": "Qui nous sommes"
+   },
+   {
+    "type": "p",
+    "html": "IntrepidCore construit LCPI, notre Logiciel de Calcul et Plateforme d’Ingénierie, destiné aux ingénieurs qui dimensionnent des réseaux d’eau, de l’assainissement et des bâtiments. IntrepidLab, notre laboratoire de recherche, prépare et vérifie les méthodes que le logiciel reprend. Le logiciel ne doit rien promettre au-delà de ce que le laboratoire a démontré."
+   },
+   {
+    "type": "p",
+    "html": "Le 31 octobre, IntrepidLab a lancé deux programmes de recherche, avec une règle commune. La mesure, la référence et la tolérance sont écrites avant le code."
+   },
+   {
+    "type": "h2",
+    "text": "Un moteur pour les réseaux d’eau"
+   },
+   {
+    "type": "p",
+    "html": "Le premier programme s’appelle Intrepid Hydraulic Intelligence. Il construit le moteur hydraulique de LCPI et un optimiseur appelé HEO, pour Hydraulic Evolutionary Optimizer."
+   },
+   {
+    "type": "p",
+    "html": "Le besoin est concret. Dimensionner un réseau oblige à choisir des diamètres, un volume de réservoir et des pompes, et les combinaisons se comptent en milliards. Les réseaux que nous visons ne sont pas toujours alimentés en continu, les capteurs y sont rares et le courant se coupe. Un calcul qui l’ignore peut donner un résultat présentable et faux."
+   },
+   {
+    "type": "p",
+    "html": "HEO associe un solveur hydraulique, l’algorithme de gradient global publié par Todini et Pilati en 1988, à un algorithme génétique, NSGA-II, publié par Deb et ses collègues en 2002. Celui-ci fait évoluer une population de plans de réseau. Chaque plan est jugé sur son coût et sur son déficit de pression, et l’algorithme conserve les compromis qu’aucun autre plan ne bat sur les deux à la fois. L’incertitude sur les entrées est prise en compte par des tirages."
+   },
+   {
+    "type": "p",
+    "html": "Sur un petit réseau d’essai, nous avons calculé les 4 096 conceptions possibles pour connaître les meilleurs compromis exacts, au nombre de 41. Sur 10 essais, l’algorithme en retrouve 78 % en moyenne et 56 % au minimum, en n’évaluant que 16 % des conceptions. Cette mesure vient de notre implémentation de référence."
+   },
+   {
+    "type": "figure",
+    "src": "/publications/trois-defauts-deux-reseaux-publics/image-01.webp",
+    "width": 1600,
+    "height": 1131,
+    "alt": "",
+    "caption": "",
+    "origin": "https://substack-post-media.s3.amazonaws.com/public/images/9661ae9e-110c-4ed1-92c8-54eae5c4e5d6_3274x2314.png"
+   },
+   {
+    "type": "p",
+    "html": "HEO en est à sa deuxième génération. La première date du 6 octobre, les versions 2.0 et 2.1 des 6 et 7 octobre, et la 2.2 a été écrite en novembre. Autour de l’optimisation, il traite aussi la calibration d’un modèle sur des mesures, l’estimation de l’état là où il n’y a pas de capteur, la détection de fuites, le placement des capteurs, l’alimentation intermittente avec ses cuves privées, l’équité entre abonnés, les règles de commande, les défaillances et le suivi en ligne. Ces capacités sont implémentées et testées, certaines avec des échecs documentés, et aucune n’est encore qualifiée."
+   },
+   {
+    "type": "h2",
+    "text": "Comment savoir si le calcul est juste ?"
+   },
+   {
+    "type": "p",
+    "html": "Nous le comparons à EPANET, le logiciel gratuit de l’agence américaine de protection de l’environnement, une référence reconnue. Les 17 et 18 septembre, la comparaison a porté sur C-Town, un réseau public issu d’un concours scientifique de calibration organisé en 2012. Elle a révélé trois défauts chez nous."
+   },
+   {
+    "type": "p",
+    "html": "La vanne de régulation de débit était traitée comme une égalité, alors qu’elle ne fixe qu’un plafond. Pour une consigne de 200 litres par seconde, EPANET n’y fait passer que 104,55 litres par seconde et la laisse ouverte, le réseau n’ayant besoin de rien de plus. Notre calcul forçait 95,45 litres par seconde en plus."
+   },
+   {
+    "type": "p",
+    "html": "Nos pompes et nos vannes n’avaient pas d’état initial. Rien n’indiquait à une pompe qu’elle devait rester arrêtée. Ce sont les 176,79 litres par seconde du début."
+   },
+   {
+    "type": "p",
+    "html": "Une pompe fermée était représentée par une très forte résistance, de coefficient 10⁹. L’équation 10⁹ q² = ΔH garde pourtant une solution quelle que soit la charge. Sur la pompe PU7, avec 59,74 mètres à franchir, elle donnait 0,24 litre par seconde, alors que sa charge à débit nul est de 120 mètres. Une pompe fermée sort désormais du calcul, avec un débit nul."
+   },
+   {
+    "type": "p",
+    "html": "Avec les trois défauts, l’écart moyen de charge avec EPANET était de 3,854 mètres et l’écart maximal de 17,068 mètres, après 946 itérations. La correction de la vanne et des états initiaux a ramené ces valeurs à 0,304 mètre, 3,010 mètres et 199 itérations. L’exclusion des pompes fermées les a ramenées à 0,023 mètre, 0,272 mètre et 76 itérations. L’écart maximal restait au-dessus des 0,05 mètre que nous visons. Ces mesures datent de septembre, le noyau a changé depuis et la comparaison sur C-Town est à refaire."
+   },
+   {
+    "type": "figure",
+    "src": "/publications/trois-defauts-deux-reseaux-publics/image-02.webp",
+    "width": 1600,
+    "height": 1131,
+    "alt": "",
+    "caption": "",
+    "origin": "https://substack-post-media.s3.amazonaws.com/public/images/e1ebc1cd-272e-4e60-8ed5-921e8d71cf51_3274x2314.png"
+   },
+   {
+    "type": "h2",
+    "text": "L-Town, et un échec"
+   },
+   {
+    "type": "p",
+    "html": "L-Town est un autre réseau public, issu d’un concours de détection de fuites, avec 782 jonctions, 905 conduites, 23 fuites connues et deux ans de pressions. Nos seuils de localisation étaient écrits avant le code de l’essai."
+   },
+   {
+    "type": "p",
+    "html": "Avant toute localisation, la comparaison de pression a montré qu’un nœud pouvait porter trois catégories de demande et que nous n’en lisions qu’une. Après correction, l’écart moyen avec EPANET est de 0,96 millimètre sur 289 pas de temps, et l’écart maximal de 2,87 millimètres."
+   },
+   {
+    "type": "p",
+    "html": "La localisation, elle, a échoué. Aucune des 23 fuites de 2019 n’a été retrouvée à 300 mètres près. La zone désignée couvrait en moyenne 93,7 % des conduites pour une cible de 25 %. Notre protocole ne pénalisait pas la taille de cette zone, un défaut que nous avons constaté après coup. Une analyse faite ensuite, sans valeur de qualification, suggère que le signal de nuit d’une fuite nouvelle est du même ordre que le bruit des capteurs, 0,10 mètre."
+   },
+   {
+    "type": "h2",
+    "text": "Les mêmes chiffres sur tous les systèmes"
+   },
+   {
+    "type": "p",
+    "html": "Nous avons aussi voulu savoir si le calcul donnait les mêmes chiffres sous Windows, macOS et Linux. Il ne les donnait pas. Les fonctions mathématiques fournies par chaque système ne s’accordent pas au dernier chiffre. Pour la tangente, sur 50 000 valeurs, celle de macOS s’écarte d’une bibliothèque de référence 20 694 fois, celle de Linux 1 706 fois."
+   },
+   {
+    "type": "p",
+    "html": "Nous avons remplacé 448 appels répartis dans 23 modules par cette bibliothèque unique. Les 36 contrôles d’identité donnent maintenant des résultats identiques au bit près sur macOS et sur les deux chaînes de compilation de Windows. Sur les réseaux à pompes, seuls les derniers bits ont changé."
+   },
+   {
+    "type": "figure",
+    "src": "/publications/trois-defauts-deux-reseaux-publics/image-03.webp",
+    "width": 1600,
+    "height": 1131,
+    "alt": "",
+    "caption": "",
+    "origin": "https://substack-post-media.s3.amazonaws.com/public/images/4d6783ae-c6ae-40f3-b8d4-ca52b81f9d74_3274x2314.png"
+   },
+   {
+    "type": "h2",
+    "text": "Où nous en sommes"
+   },
+   {
+    "type": "p",
+    "html": "La revue de qualification de la version 2.2, le 5 novembre, ne déclare aucune capacité qualifiée, et ces mesures n'ont pas encore été reproduites par une autre personne."
+   },
+   {
+    "type": "p",
+    "html": "La comparaison avec EPANET doit porter sur six réseaux, Net1, Net2, Net3, C-Town, L-Town et Net6. Deux jeux de seuils avaient été écrits, avec un écart maximal admis de 0,05 mètre pour l’un et de 0,01 mètre pour l’autre. Nous avons proposé de retenir le premier et de garder le second comme objectif. La proposition n’est pas encore signée, et elle a été faite alors que Net3 était déjà mesuré, à 0,0194 mètre, ce qui l’avantage. Net3 et L-Town restent sous les seuils proposés, ce qui ne vaut pas encore déclaration de parité. C-Town, Net1, Net2 et Net6 sont à mesurer."
+   },
+   {
+    "type": "p",
+    "html": "Si vous comparez votre logiciel de calcul à une référence, répondez à ce courriel en me disant laquelle, et ce que vous faites quand l’écart vous gêne. Je lis tout."
+   },
+   {
+    "type": "p",
+    "html": "Serge TABE DJATO"
+   },
+   {
+    "type": "p",
+    "html": "CEO Lead Vision et Architecture, IntrepidCore"
+   }
+  ]
+ },
+ {
+  "slug": "quand-lelectricite-se-coupe-votre",
+  "source": "substack",
+  "title": "Quand l'électricité se coupe, votre réseau d'eau s'abîme deux fois",
+  "subtitle": "À l'arrêt des pompes, puis au retour du courant, les conduites encaissent des variations de pression que le dimensionnement doit prévoir.",
+  "date": "2026-11-28",
+  "url": "https://sergetabedjato.substack.com/p/quand-lelectricite-se-coupe-votre",
+  "author": "serge TABE DJATO",
+  "category": "Hydraulique",
+  "readingMinutes": 4,
+  "reproduced": true,
+  "note": "",
+  "cover": "/publications/quand-lelectricite-se-coupe-votre/image-01.webp",
+  "blocks": [
+   {
+    "type": "p",
+    "html": "Bonjour,"
+   },
+   {
+    "type": "p",
+    "html": "Le 29 janvier 2023, le réservoir de Grootfontein, à Tshwane, en Afrique du Sud, n’était plus rempli qu’à <strong>2,8 %</strong> et peinait à remonter."
+   },
+   {
+    "type": "p",
+    "html": "Le même jour, Johannesburg Water signalait qu’une panne d’électricité à la station de pompage d’Eikenhof avait fait baisser plusieurs réservoirs de Rand Water, le fournisseur d’eau en gros. Ceux de Brixton et de Crosby étaient à un niveau critique. Aux coupures d’électricité s’ajoutait la forte consommation d’une vague de chaleur."
+   },
+   {
+    "type": "p",
+    "html": "En Ouganda, à Arua, une pénurie d’électricité a obligé la société d’eau à faire tourner son propre groupe électrogène. En 2012, l’énergie lui revenait alors à <strong>0,24 dollar par mètre cube</strong>, selon une donnée de la NWSC citée par la Banque mondiale."
+   },
+   {
+    "type": "quote",
+    "html": "Un réseau d’eau alimenté par pompage dépend aussi du réseau électrique."
+   },
+   {
+    "type": "p",
+    "html": "La coupure agit aussi sur les conduites elles-mêmes."
+   },
+   {
+    "type": "h2",
+    "text": "À l’arrêt des pompes, le coup de bélier"
+   },
+   {
+    "type": "p",
+    "html": "Une pompe s’arrête en quelques secondes. L’eau dans la conduite possède une vitesse, donc une inertie. Elle continue sur sa lancée, ralentit, puis peut repartir dans l’autre sens. Dans la conduite de refoulement, la pression chute d’abord, puis remonte quand l’eau revient. Cette onde de pression est le <strong>coup de bélier</strong>."
+   },
+   {
+    "type": "p",
+    "html": "La relation de Joukowsky en donne l’ordre de grandeur."
+   },
+   {
+    "type": "p",
+    "html": "<em>ΔH = a × ΔV / g</em>"
+   },
+   {
+    "type": "p",
+    "html": "Ici, a est la vitesse de l’onde dans la conduite, ΔV la variation de vitesse de l’eau et g l’accélération de la pesanteur. Dans une conduite métallique, l’onde se déplace à environ 1 000 m/s. Une variation de vitesse de 1 m/s correspond alors à environ <strong>100 mètres de colonne d’eau</strong>, soit près de 10 bars."
+   },
+   {
+    "type": "figure",
+    "src": "/publications/quand-lelectricite-se-coupe-votre/image-01.webp",
+    "width": 1600,
+    "height": 1131,
+    "alt": "",
+    "caption": "",
+    "origin": "https://substack-post-media.s3.amazonaws.com/public/images/233b6578-5116-4b9e-9ad8-fdc95191b6a3_3274x2314.png"
+   },
+   {
+    "type": "p",
+    "html": "C’est une borne haute, atteinte pour une variation très rapide. Dans un réseau réel, la valeur dépend du temps d’arrêt, de la conduite, des équipements et de la façon dont le réseau absorbe l’onde. Les ventouses, les réservoirs d’air et les volants d’inertie servent à la réduire."
+   },
+   {
+    "type": "p",
+    "html": "La dépression a ses propres effets. Si la pression descend assez bas, l’eau atteint sa pression de vapeur et des poches de vapeur se forment. Quand elles s’effondrent, elles peuvent produire de nouvelles surpressions. Une conduite ancienne, affaiblie par la corrosion ou par des cycles répétés de pression, rompt plus facilement qu’une conduite neuve. Certains dégâts n’apparaissent qu’au retour du courant."
+   },
+   {
+    "type": "h2",
+    "text": "Quand la coupure dure, le réservoir se vide"
+   },
+   {
+    "type": "p",
+    "html": "La capacité du réservoir fixe le temps pendant lequel le réseau alimente les abonnés sans pompage. Quand l’eau manque, les points hauts et les secteurs éloignés sont souvent les premiers à perdre la pression."
+   },
+   {
+    "type": "p",
+    "html": "Puis vient la remise en service. La pompe doit remplir le réservoir et remettre les conduites en charge, alors que la demande peut être plus forte que d’habitude, parce que chacun refait ses réserves. Dans un réseau qui coupe souvent, ce cycle se répète."
+   },
+   {
+    "type": "list",
+    "ordered": true,
+    "items": [
+     "Le réservoir baisse et la pression disparaît sur certains secteurs.",
+     "Les conduites se vident en partie et de l’air peut y entrer.",
+     "Le pompage reprend, la demande monte et le réseau se recharge.",
+     "Une nouvelle coupure relance le cycle."
+    ]
+   },
+   {
+    "type": "p",
+    "html": "Un dimensionnement pensé pour un service continu ne décrit pas ce comportement."
+   },
+   {
+    "type": "h2",
+    "text": "Réservoir ou pompe"
+   },
+   {
+    "type": "p",
+    "html": "Le <strong>réservoir</strong> stocke l’eau qui permet de tenir pendant la coupure. La <strong>pompe</strong> remet rapidement le système en charge. Quand les coupures sont courtes, une pompe plus puissante peut réduire le besoin de stockage. Quand elles sont longues et fréquentes, augmenter la puissance ne suffit plus et il faut davantage de stockage."
+   },
+   {
+    "type": "p",
+    "html": "Le choix dépend de la prochaine coupure, dont on ne connaît à l’avance ni la durée, ni la fréquence, ni le moment. Dimensionner pour la coupure moyenne sous-estime les événements longs. Dimensionner pour la pire coupure imaginable donne un réservoir que le budget ne permettra pas de construire."
+   },
+   {
+    "type": "p",
+    "html": "Entre les deux se placent les méthodes d’optimisation sous incertitude, notamment la <strong>programmation stochastique à deux étapes</strong>. Avant de connaître la prochaine coupure, on choisit ce qui ne pourra plus être changé facilement, comme le volume du réservoir ou la puissance installée. Une fois la coupure connue, on optimise l’exploitation. Le dimensionnement cherche alors un compromis entre le coût de construction, le coût d’exploitation et le niveau de service à garantir."
+   },
+   {
+    "type": "h2",
+    "text": "Avant l’algorithme, les données"
+   },
+   {
+    "type": "p",
+    "html": "Il faut d’abord connaître les coupures. Pour chaque station, on cherche idéalement leurs dates, leurs durées, leurs causes quand elles sont connues, les niveaux des réservoirs et les pressions pendant et après les événements. Quand ces données n’existent pas sous une forme exploitable, le premier travail est de les collecter et de les nettoyer. Sans elles, les paramètres des coupures restent des hypothèses, et le résultat de l’optimisation porte la même incertitude."
+   },
+   {
+    "type": "h2",
+    "text": "Où nous en sommes"
+   },
+   {
+    "type": "p",
+    "html": "C’est le cadre que nous étudions à <strong>IntrepidLab</strong>, pour dimensionner ensemble les réservoirs et les pompes sous incertitude. Ce travail n’est pas encore intégré à LCPI, notre Logiciel de Calcul et Plateforme d’Ingénierie. Nous ne publions pas encore de résultat chiffré. Nous voulons d’abord tester l’approche sur un réseau de référence, puis sur des données réelles de coupures, et publier les résultats avec leurs hypothèses et leurs conditions de calcul."
+   },
+   {
+    "type": "p",
+    "html": "L’article complet, avec les références, est paru sur Medium."
+   },
+   {
+    "type": "p",
+    "html": "<a href=\"https://medium.com/@serge.tdjato/le-nexus-eau-%C3%A9nergie-en-afrique-exige-une-conception-hydraulique-robuste-%C3%A0-lintermittence-de-8a08a99ebd5b\" rel=\"noopener noreferrer\" target=\"_blank\">Lire l’article complet sur Medium</a>"
+   },
+   {
+    "type": "p",
+    "html": "Cette publication en est la version racontée."
+   },
+   {
+    "type": "p",
+    "html": "Si vous conservez un historique de coupures et de niveaux de réservoirs, indiquez-nous en répondant à ce courriel sous quelle forme ces données sont enregistrées. Les formats réellement utilisés par les opérateurs orientent la suite de nos travaux."
+   },
+   {
+    "type": "p",
+    "html": "<strong>Serge TABE DJATO</strong><br>CEO Lead Vision et Architecture, IntrepidCore"
+   }
+  ]
+ },
+ {
+  "slug": "nexus-eau-energie-intermittence",
+  "source": "medium",
+  "title": "Le nexus eau-énergie en Afrique exige une conception hydraulique robuste à l’intermittence de l’alimentation électrique",
+  "subtitle": "",
+  "date": "2026-11-26",
+  "url": "https://medium.com/@serge.tdjato/le-nexus-eau-%C3%A9nergie-en-afrique-exige-une-conception-hydraulique-robuste-%C3%A0-lintermittence-de-8a08a99ebd5b",
+  "author": "serge TABE DJATO",
+  "category": "Hydraulique",
+  "readingMinutes": 6,
+  "reproduced": true,
+  "note": "",
+  "cover": "/publications/nexus-eau-energie-intermittence/image-01.webp",
+  "blocks": [
+   {
+    "type": "p",
+    "html": "Si votre réseau d’eau potable est alimenté par pompage, une coupure d’électricité arrête la pompe, et les conséquences se jouent à trois niveaux. À l’arrêt, l’eau en mouvement dans la conduite produit un coup de bélier. Si la coupure dure, le réservoir se vide. Enfin, le volume du réservoir et la puissance de la pompe se choisissent sans connaître d’avance la durée ni la fréquence des coupures, ce qui en fait un arbitrage de coût."
+   },
+   {
+    "type": "h2",
+    "text": "Des cas documentés en Afrique"
+   },
+   {
+    "type": "p",
+    "html": "Ces effets ne sont pas théoriques. Le 29 janvier 2023, d’après Johannesburg Water, une panne d’électricité à la station de pompage d’Eikenhof, qui alimente les réservoirs de Rand Water, a réduit les niveaux de plusieurs réservoirs de Johannesburg. Ceux de Brixton et de Crosby étaient décrits comme critiquement bas. Plus au nord, à Tshwane, le réservoir de Garsfontein est descendu à 23 % faute d’approvisionnement de nuit par Rand Water, et celui de Grootfontein, à <strong>2,8 % de sa capacité</strong>, peinait à remonter (Sikhakhane, 2023). La baisse de niveau des réservoirs réduit la pression dans le réseau de distribution, et les quartiers les plus hauts reçoivent moins d’eau, voire aucune."
+   },
+   {
+    "type": "p",
+    "html": "Un autre cas vient d’Ouganda. À Arua, une pénurie d’électricité a contraint la société nationale d’eau (NWSC) à utiliser son propre groupe électrogène, avec un coût d’énergie de <strong>0,24 dollar par mètre cube</strong> en 2012, et une interruption du pompage lorsque le carburant manquait (NWSC, 2012, cité dans une publication de la Banque mondiale sur les villes africaines)."
+   },
+   {
+    "type": "p",
+    "html": "Ces deux cas décrivent le même mécanisme, l’épuisement du stockage et le déplacement du coût vers l’exploitation. Ils ne fournissent pas de statistique générale sur les coupures en Afrique, et cet article n’en avance pas."
+   },
+   {
+    "type": "h2",
+    "text": "Le coup de bélier à l’arrêt de la pompe"
+   },
+   {
+    "type": "p",
+    "html": "Une station de pompage qui s’arrête perd sa charge en quelques secondes. L’eau, qui circulait dans la conduite de refoulement, continue sur sa lancée puis ralentit et s’inverse. Ce phénomène transitoire se nomme le <em>coup de bélier</em>."
+   },
+   {
+    "type": "p",
+    "html": "La surpression ou la dépression qui en résulte se calcule à l’ordre de grandeur par la formule de <em>Joukowsky</em>, selon laquelle la variation de charge est égale à la célérité de l’onde multipliée par la variation de vitesse, divisée par l’accélération de la pesanteur. Dans une conduite métallique, la célérité est de l’ordre de mille mètres par seconde. Un arrêt qui fait varier la vitesse de un mètre par seconde produit alors une variation de charge de l’ordre de cent mètres de colonne d’eau, soit une dizaine de bars. Ce calcul est une borne haute, valable pour une variation instantanée. Les organes de protection (ventouses, réservoirs d’air, volants d’inertie) en limitent l’amplitude."
+   },
+   {
+    "type": "p",
+    "html": "Une dépression suffisante fait descendre la pression sous la pression de vapeur de l’eau. Des poches de vapeur se forment, puis s’effondrent à la remise en service et accentuent la surpression. Une conduite ancienne, dont la résistance a diminué avec la corrosion, rompt plus facilement qu’une conduite neuve. Les surpressions répétées fatiguent les joints et les conduites, et les fuites qui en résultent s’ajoutent à l’eau non facturée."
+   },
+   {
+    "type": "h2",
+    "text": "L’épuisement du réservoir et la remise en service"
+   },
+   {
+    "type": "p",
+    "html": "Si la coupure dure, le réservoir de tête se vide. Sa capacité de stockage fixe le temps pendant lequel la desserte se maintient sans énergie. Au-delà, les abonnés les plus hauts ou les plus éloignés perdent la pression, puis l’eau."
+   },
+   {
+    "type": "p",
+    "html": "À la remise en service, la pompe doit remplir le réservoir et les conduites vidées, tout en servant une demande plus forte que d’habitude, puisque les abonnés remplissent à leur tour les réservoirs domestiques qu’ils ont vidés pendant la coupure. Le dimensionnement de la pompe détermine la durée de ce rétablissement."
+   },
+   {
+    "type": "p",
+    "html": "Si les coupures sont fréquentes, l’eau arrive par périodes. Dans cette <em>distribution intermittente</em>, les conduites se vident et de l’air y entre, les abonnés prélèvent plus vite que leur besoin et les points hauts se remplissent en dernier. Un critère de dimensionnement conçu pour un service continu ne représente pas ces effets."
+   },
+   {
+    "type": "h2",
+    "text": "Un arbitrage de coût entre deux équipements"
+   },
+   {
+    "type": "p",
+    "html": "Deux équipements assurent la continuité de service. Le <strong>réservoir</strong> stocke l’eau et pèse sur le coût de construction. La <strong>pompe</strong> de forte puissance remplit vite et pèse sur le coût d’équipement et sur la facture d’énergie."
+   },
+   {
+    "type": "p",
+    "html": "Les deux choix sont liés. Avec une pompe de forte puissance, un réservoir plus petit suffit si les coupures sont courtes. Avec des coupures longues et fréquentes, le stockage devient déterminant. Le choix optimal dépend de la durée et de la fréquence des coupures, qui sont incertaines."
+   },
+   {
+    "type": "figure",
+    "src": "/publications/nexus-eau-energie-intermittence/image-01.webp",
+    "width": 1080,
+    "height": 1350,
+    "alt": "",
+    "caption": "",
+    "origin": "https://cdn-images-1.medium.com/max/2000/1*dJx9lOJ6V3jf48cdCtD4oA.png"
+   },
+   {
+    "type": "h2",
+    "text": "La formulation comme programmation stochastique à deux étapes"
+   },
+   {
+    "type": "p",
+    "html": "La programmation stochastique à deux étapes, exposée par Birge et Louveaux, formalise ce type de décision. La première étape regroupe les décisions prises avant de connaître l’aléa, c’est-à-dire le volume du réservoir et la puissance de la pompe. La seconde étape regroupe les décisions d’exploitation prises une fois l’aléa connu, comme le rythme de remplissage, la répartition de l’eau disponible. Chaque scénario de coupure donne un coût de seconde étape, et la décision de première étape minimise la somme du coût d’investissement et de l’espérance du coût d’exploitation, sous une contrainte de service selon laquelle la desserte doit être maintenue avec une probabilité fixée."
+   },
+   {
+    "type": "quote",
+    "html": "<em>Dimensionner pour la coupure moyenne sous-estime les coupures longues. Dimensionner pour la pire coupure imaginable donne un réservoir démesuré par rapport au risque. Pondérer les scénarios par leur probabilité évite l’un et l’autre.</em>"
+   },
+   {
+    "type": "h2",
+    "text": "Décrire l’aléa électrique"
+   },
+   {
+    "type": "p",
+    "html": "La formulation exige un modèle de l’aléa électrique, qui décrit la fréquence des coupures, leur durée et l’alternance entre fonctionnement et panne."
+   },
+   {
+    "type": "p",
+    "html": "La fréquence des coupures peut varier dans l’année, avec la saison et la charge du réseau électrique. Un <em>processus de Poisson non homogène</em>, dont le taux dépend du temps, représente cette variation."
+   },
+   {
+    "type": "p",
+    "html": "La durée de chaque coupure suit une loi de probabilité. Si cette loi a une queue lourde, ce que les enregistrements doivent vérifier, des coupures très longues, rares mais pas négligeables, pèsent sur le dimensionnement bien plus que ne le suggérerait une loi à queue légère."
+   },
+   {
+    "type": "p",
+    "html": "L’alternance entre fonctionnement et panne se modélise par un <em>processus de renouvellement alterné</em>, dans lequel les durées de fonctionnement et de panne suivent deux lois distinctes."
+   },
+   {
+    "type": "h2",
+    "text": "Les données nécessaires"
+   },
+   {
+    "type": "p",
+    "html": "Ces modèles se calent sur des enregistrements. Il faut, pour chaque station de pompage, l’historique des coupures avec leur date, leur durée et leur cause quand elle est connue. Il faut aussi l’historique des niveaux dans les réservoirs et des pressions au réseau pendant et après ces coupures."
+   },
+   {
+    "type": "p",
+    "html": "Quand l’opérateur ne conserve pas ces enregistrements de façon exploitable, le premier livrable d’une étude de ce type est la collecte et le nettoyage des données, avant toute optimisation. Sans cette étape, les paramètres des lois d’aléa sont des hypothèses, et le résultat porte la même incertitude."
+   },
+   {
+    "type": "h2",
+    "text": "Où en est ce travail chez IntrepidCore"
+   },
+   {
+    "type": "p",
+    "html": "Ce cadre fait l’objet d’un programme de recherche à IntrepidLab sur le dimensionnement conjoint des réservoirs et des pompes. Il n’est pas intégré à LCPI (Logiciel de Calcul et Plateforme d’Ingénierie) à ce jour. Aucun résultat chiffré n’est publié ici. Un résultat sur un réseau de référence et sur des données de coupures réelles sera publié avec ses conditions quand il existera."
+   },
+   {
+    "type": "h2",
+    "text": "Références"
+   },
+   {
+    "type": "list",
+    "ordered": false,
+    "items": [
+     "Wylie E. B., Streeter V. L., avec Suo L., 1993. <em>Fluid Transients in Systems</em>. Prentice Hall.",
+     "Birge J. R., Louveaux F., 1997 (2e éd. 2011). <em>Introduction to Stochastic Programming</em>. Springer.",
+     "Vairavamoorthy K., Gorantiwar S. D., Mohan S., 2007. Intermittent water supply under water scarcity situations. <em>Water International</em>, 32(1), 121–132.",
+     "Ilaya-Ayza A. E., Martins-Alves C., Campbell-Gonzalez E., Izquierdo J., 2017. Implementation of DMAs in intermittent water supply networks based on equity criteria. <em>Water</em>, 9(11), 851.",
+     "Sikhakhane N., 2023. Gauteng under « severe strain » as power cuts hit water supply systems. <em>Daily Maverick</em>, 29 janvier 2023.",
+     "National Water and Sewerage Corporation (Ouganda), 2012, cité dans une publication de la Banque mondiale sur les villes africaines (ISBN 978–0–8213–9721–3)."
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "cent-mille-calculs-pour-une-seule",
+  "source": "substack",
+  "title": "Cent mille calculs pour une seule probabilité, et comment en éviter presque tous",
+  "subtitle": "Estimer une probabilité de défaillance faible demande des centaines de milliers de calculs. Voici comment en éviter la plupart, et ce que cela ne garantit pas.",
+  "date": "2026-11-26",
+  "url": "https://sergetabedjato.substack.com/p/cent-mille-calculs-pour-une-seule",
+  "author": "serge TABE DJATO",
+  "category": "Fiabilité",
+  "readingMinutes": 4,
+  "reproduced": true,
+  "note": "",
+  "cover": "/publications/cent-mille-calculs-pour-une-seule/image-01.webp",
+  "blocks": [
+   {
+    "type": "p",
+    "html": "Bonjour,"
+   },
+   {
+    "type": "p",
+    "html": "Je commence par un chiffre, <strong>34</strong>. C’est le nombre de calculs exacts qu’il m’a fallu, sur un réseau d’essai, pour retrouver une probabilité de défaillance que 50 000 calculs donnent. J’y reviens à la fin, avec ses limites. D’abord, pourquoi la question se pose. Pour savoir si la pression de votre réseau tombe sous le seuil de service une fois sur mille, avec une incertitude de 10 %, il faut environ <strong>100 000 simulations</strong>. Pour une fois sur dix mille, environ un million."
+   },
+   {
+    "type": "p",
+    "html": "Un million de calculs, ce n’est qu’une affaire de machine ? Peut-être. Regardons ce que ça coûte. Si un calcul de réseau sur vingt-quatre heures prend une seconde, cent mille calculs représentent près de vingt-huit heures. Et on ne les paie pas qu’une fois."
+   },
+   {
+    "type": "h2",
+    "text": "Le vrai problème, c’est l’optimisation"
+   },
+   {
+    "type": "p",
+    "html": "Quand vous dimensionnez un réseau, vous ne calculez pas une fois. Vous cherchez les diamètres, les volumes de réservoirs, les puissances de pompes qui donnent le meilleur compromis entre coût et fiabilité. Un algorithme comme <em>NSGA-II</em> fait évoluer une population de solutions candidates, et il doit évaluer chacune à chaque génération."
+   },
+   {
+    "type": "p",
+    "html": "Faisons le compte. Cent candidats sur deux cents générations font vingt mille évaluations. Si chacune demande cent mille simulations, on atteint <strong>deux milliards de calculs hydrauliques</strong>, soit plus de soixante ans de machine à une seconde par calcul. Voilà. Hors de portée d’une seule machine."
+   },
+   {
+    "type": "h2",
+    "text": "Comment éviter presque tous ces calculs"
+   },
+   {
+    "type": "p",
+    "html": "L’idée est de ne pas calculer exactement chaque tirage, mais d’apprendre à les prédire. On entraîne un modèle de substitution sur un nombre limité de calculs exacts. J’utilise ici la régression par processus gaussien, le <em>Kriging</em>. Elle a un avantage rare, car elle ne se contente pas de prédire, elle dit aussi à quel point elle est sûre d’elle."
+   },
+   {
+    "type": "p",
+    "html": "Ensuite, une observation change tout."
+   },
+   {
+    "type": "quote",
+    "html": "Pour estimer une probabilité de défaillance, l’erreur du modèle ne compte que près de la frontière entre bon fonctionnement et défaillance."
+   },
+   {
+    "type": "p",
+    "html": "Un tirage très loin du seuil est bien classé même avec une prédiction approximative. Un tirage collé au seuil peut basculer à la moindre erreur."
+   },
+   {
+    "type": "p",
+    "html": "Alors pourquoi entraîner le modèle partout avec la même densité ? On gaspille des calculs là où rien ne se joue. C’est le principe de l’<strong>apprentissage actif</strong>, formulé par Echard, Gayton et Lemaire en 2011 sous le nom <em>AK-MCS</em>. À chaque tour, le modèle désigne le tirage dont il doute le plus, près de la frontière ; on le calcule exactement, on l’ajoute, et on recommence. On s’arrête quand le plus incertain des tirages est classé avec une probabilité d’erreur de l’ordre de 2 %."
+   },
+   {
+    "type": "h2",
+    "text": "Là où je freine"
+   },
+   {
+    "type": "p",
+    "html": "Je ne vais pas vous vendre un miracle. Les auteurs montrent de bons résultats sur des problèmes de fiabilité de structures. Cela ne se transpose pas automatiquement à un réseau d’eau, et pour trois raisons."
+   },
+   {
+    "type": "list",
+    "ordered": true,
+    "items": [
+     "<strong>La dimension.</strong> Un réseau réel a des centaines de nœuds, donc des centaines de demandes incertaines. Le Kriging se dégrade quand les variables d’entrée se multiplient. Il faut d’abord réduire la dimension.",
+     "<strong>Les changements de régime.</strong> Une pompe qui s’arrête, une demande qui dépend de la pression, et la réponse du réseau fait des sauts qu’un processus gaussien lisse mal.",
+     "<strong>La rareté.</strong> Les probabilités qu’on cherche à garantir sont faibles. Pour 0,001, un millier de candidats en contient en moyenne un seul, et aucun dans plus d’un cas sur trois. Il faut alors déplacer l’échantillonnage vers la zone de défaillance."
+    ]
+   },
+   {
+    "type": "p",
+    "html": "Et puis un modèle de substitution se contrôle. Je vois deux vérifications proportionnées. Comparer la probabilité estimée à celle d’une simulation directe sur un cas réduit, où la simulation directe reste faisable. Et recalculer exactement un échantillon pris au hasard parmi les tirages classés par le modèle, pas seulement ceux près de la frontière, pour mesurer la fréquence de mauvais classement. Si elle est élevée, l’estimation tombe, quel que soit le critère d’arrêt."
+   },
+   {
+    "type": "figure",
+    "src": "/publications/cent-mille-calculs-pour-une-seule/image-01.webp",
+    "width": 1600,
+    "height": 900,
+    "alt": "",
+    "caption": "",
+    "origin": "https://substack-post-media.s3.amazonaws.com/public/images/4377df6f-b9e9-41c9-ad04-1cdb26974feb_1600x900.png"
+   },
+   {
+    "type": "h2",
+    "text": "Où nous en sommes"
+   },
+   {
+    "type": "p",
+    "html": "Cette conception est spécifiée pour LCPI (Logiciel de Calcul et Plateforme d’Ingénierie), dans la recherche menée à IntrepidLab sur l’optimisation sous incertitude. Son implémentation dans le produit reste à faire, et nous ne publions aucun gain de temps."
+   },
+   {
+    "type": "p",
+    "html": "J’ai pourtant fait une première mesure, sur un prototype de recherche. Le réseau est le réseau à deux boucles d’Alperovits et Shamir, un réseau d’essai public, avec trois grandeurs incertaines, la demande, la rugosité des conduites et la charge du réservoir. J’ai tiré 50 000 scénarios et calculé chacun exactement, ce qui prend 54 secondes sur ce petit réseau, si bien que la probabilité de défaillance de référence est connue. Puis j’ai laissé l’apprentissage actif la retrouver."
+   },
+   {
+    "type": "list",
+    "ordered": false,
+    "items": [
+     "Pour une pression minimale sous <strong>12 mètres</strong>, il a fallu 34 calculs exacts au lieu de 50 000, 2,796 % des deux côtés, aucun tirage mal classé.",
+     "Sous <strong>15 mètres</strong>, 39 calculs donnent 4,376 % contre 4,378 %.",
+     "Sous <strong>20 mètres</strong>, 102 calculs donnent 9,300 % contre 9,312 %, avec dix tirages mal classés."
+    ]
+   },
+   {
+    "type": "p",
+    "html": "Vous voyez maintenant ce que cela ne prouve pas, avec trois variables seulement, une réponse lisse et un solveur d’essai qui calcule en six dixièmes de milliseconde. Les trois difficultés ci-dessus, la dimension, les changements de régime et la rareté, ne sont pas testées. Le gain se compte en appels au solveur, pas en secondes. Aucune capacité n’est qualifiée."
+   },
+   {
+    "type": "p",
+    "html": "La version complète, avec les références et les formules, est <a href=\"https://medium.com/@serge.tdjato/lapprentissage-actif-limite-le-nombre-de-simulations-n%C3%A9cessaires-%C3%A0-l-%C3%A9valuation-de-la-fiabilit%C3%A9-d4ad3faf185e\" rel=\"noopener noreferrer\" target=\"_blank\">l’article du 6 novembre sur Medium</a>. Celui-ci est la version racontée."
+   },
+   {
+    "type": "p",
+    "html": "Si vous avez essayé une méthode voisine sur un réseau réel, ou si vous voyez une faiblesse dans mon raisonnement, répondez à ce courriel, je lis tout. <em>Le prochain numéro, le 27 novembre, parle de ce qui arrive à un réseau d’eau quand l’électricité se coupe.</em>"
+   },
+   {
+    "type": "p",
+    "html": "<strong>Serge TABE DJATO</strong>"
+   },
+   {
+    "type": "p",
+    "html": "CEO Lead Vision et Architecture, IntrepidCore"
+   }
+  ]
+ },
+ {
+  "slug": "apprentissage-actif-fiabilite-hydraulique",
+  "source": "medium",
+  "title": "L’apprentissage actif limite le nombre de simulations nécessaires à l’évaluation de la fiabilité hydraulique",
+  "subtitle": "",
+  "date": "2026-11-06",
+  "url": "https://medium.com/@serge.tdjato/lapprentissage-actif-limite-le-nombre-de-simulations-n%C3%A9cessaires-%C3%A0-l-%C3%A9valuation-de-la-fiabilit%C3%A9-d4ad3faf185e",
+  "author": "serge TABE DJATO",
+  "category": "Fiabilité",
+  "readingMinutes": 5,
+  "reproduced": true,
+  "note": "",
+  "cover": null,
+  "blocks": [
+   {
+    "type": "p",
+    "html": "Vous voulez savoir avec quelle probabilité la pression reste au-dessus du seuil de service chez tous vos abonnés. Un réseau d’eau est fiable lorsque cette probabilité est élevée, et l’estimer demande de simuler le réseau sous de nombreuses réalisations de la demande, de la rugosité des conduites et de l’état des pompes. Le coût de ces simulations décide de ce qui est faisable. Cet article décrit comment l’apprentissage actif réduit ce coût, ce qu’il garantit et ce qu’il ne garantit pas."
+   },
+   {
+    "type": "h2",
+    "text": "Ce que coûte la méthode directe"
+   },
+   {
+    "type": "p",
+    "html": "La méthode directe est la simulation de Monte-Carlo. On tire N jeux d’entrées, on calcule le réseau pour chacun, et la probabilité de défaillance est la fraction de tirages où la pression tombe sous le seuil."
+   },
+   {
+    "type": "p",
+    "html": "La précision dépend de la probabilité cherchée. Pour une probabilité de défaillance p, le coefficient de variation de l’estimation vaut approximativement racine((1 − p) / (N · p)). Pour viser un coefficient de variation de 10 % sur une probabilité de 0,001, il faut un peu moins de 100 000 tirages. Pour 0,0001, il en faut environ un million."
+   },
+   {
+    "type": "p",
+    "html": "Un calcul hydraulique d’un réseau de taille moyenne sur vingt-quatre heures prend de quelques dixièmes de seconde à quelques secondes. Cent mille calculs représentent donc des heures de machine. Ce coût se paie une fois pour évaluer un réseau. Il se paie des milliers de fois quand l’évaluation sert de fonction objectif à un algorithme d’optimisation."
+   },
+   {
+    "type": "h2",
+    "text": "Pourquoi l’optimisation aggrave le problème"
+   },
+   {
+    "type": "p",
+    "html": "Dimensionner un réseau revient à choisir des diamètres, des volumes de réservoirs, des puissances de pompes. L’algorithme NSGA-II, décrit par Deb et ses coauteurs en 2002, fait évoluer une population de solutions candidates et retient celles qui forment le meilleur compromis entre objectifs, typiquement le coût et la fiabilité. À chaque génération, chaque candidat doit être évalué."
+   },
+   {
+    "type": "p",
+    "html": "Avec une population de cent candidats et deux cents générations, cela fait vingt mille évaluations. Si chacune exige cent mille simulations, le total dépasse deux milliards de calculs hydrauliques. L’approche directe est hors de portée pour un réseau réel."
+   },
+   {
+    "type": "h2",
+    "text": "Remplacer le solveur par un modèle de substitution"
+   },
+   {
+    "type": "p",
+    "html": "Un modèle de substitution approxime la réponse du solveur à partir d’un nombre limité de calculs exacts. La régression par processus gaussien, aussi nommée Kriging, est un choix courant. Elle présente un avantage particulier : en plus d’une prédiction, elle fournit une variance, c’est-à-dire une mesure de la confiance du modèle en sa propre prédiction à chaque point."
+   },
+   {
+    "type": "p",
+    "html": "Le noyau de covariance fixe la régularité supposée de la réponse. Le noyau de Matérn d’ordre 5/2 suppose une fonction deux fois dérivable, ce qui convient à une pression nodale qui varie de façon lisse avec la demande."
+   },
+   {
+    "type": "p",
+    "html": "Entraîné sur quelques centaines de calculs exacts, le modèle prédit ensuite la pression en un point en une fraction de milliseconde. Le coût d’un tirage chute de plusieurs ordres de grandeur."
+   },
+   {
+    "type": "h2",
+    "text": "Le risque d’une approximation mal placée"
+   },
+   {
+    "type": "p",
+    "html": "Un modèle de substitution se trompe, et il se trompe davantage là où il manque d’exemples. Pour estimer une probabilité de défaillance, l’erreur ne compte que près de la limite entre le fonctionnement correct et la défaillance. Un tirage dont la pression prédite est très éloignée du seuil, d’un côté ou de l’autre, est classé correctement même si la prédiction est approximative. Un tirage proche du seuil peut être mal classé par une petite erreur."
+   },
+   {
+    "type": "p",
+    "html": "Entraîner le modèle partout avec la même densité gaspille des calculs dans les zones sans enjeu. Il vaut mieux concentrer les calculs exacts près de la limite."
+   },
+   {
+    "type": "h2",
+    "text": "L’apprentissage actif"
+   },
+   {
+    "type": "p",
+    "html": "L’apprentissage actif automatise cette concentration. Echard, Gayton et Lemaire l’ont formulé en 2011 pour la fiabilité structurale, sous le nom AK-MCS. Le principe tient en quatre étapes."
+   },
+   {
+    "type": "list",
+    "ordered": true,
+    "items": [
+     "On génère un grand ensemble de tirages candidats, sans les calculer.",
+     "On entraîne un premier modèle de Kriging sur un petit nombre de tirages calculés exactement.",
+     "Pour chaque tirage candidat, on calcule la fonction U, égale à la valeur absolue de la prédiction divisée par l’écart-type de la prédiction, où la prédiction est exprimée comme l’écart entre la pression et le seuil. Une valeur faible de U signale un tirage proche de la limite, ou mal connu, ou les deux.",
+     "On calcule exactement le tirage de plus faible U, on l’ajoute aux données d’entraînement, et on recommence jusqu’à ce que le plus faible U dépasse 2. Cette valeur correspond à une probabilité de mauvais classement de l’ordre de 2 % pour le tirage le plus incertain, selon l’hypothèse gaussienne du modèle."
+    ]
+   },
+   {
+    "type": "p",
+    "html": "La probabilité de défaillance se déduit alors de la classification de l’ensemble complet des tirages par le modèle, sans qu’il ait fallu calculer exactement chacun."
+   },
+   {
+    "type": "h2",
+    "text": "Ce que l’on peut attendre, et ce que l’on ne peut pas affirmer"
+   },
+   {
+    "type": "p",
+    "html": "Les auteurs de la méthode rapportent une estimation précise de la probabilité de défaillance avec peu d’évaluations de la fonction de performance, sur des exemples de forte non-linéarité, de grande dimension et à domaine de défaillance non convexe. Ces résultats portent sur des problèmes de fiabilité structurale. Ils ne se transposent pas automatiquement à un réseau d’eau, pour trois raisons."
+   },
+   {
+    "type": "p",
+    "html": "La dimension d’abord. Un réseau réel a des centaines de nœuds, donc des centaines de demandes incertaines. La régression par processus gaussien se dégrade quand le nombre de variables d’entrée augmente. Une réduction de dimension préalable, par exemple une décomposition en composantes principales des demandes corrélées, est généralement nécessaire."
+   },
+   {
+    "type": "p",
+    "html": "La discontinuité ensuite. Dans un réseau à demande dépendant de la pression, ou avec des pompes qui s’arrêtent, la réponse comporte des changements de régime. Un processus gaussien lisse les représente mal."
+   },
+   {
+    "type": "p",
+    "html": "La rareté enfin. Les probabilités de défaillance qui intéressent un bailleur sont faibles. Un ensemble de candidats qui n’en contient qu’un millier ne contient pas de tirages de défaillance. Les méthodes d’échantillonnage préférentiel combinent alors l’apprentissage actif avec une distribution de tirage déplacée vers la zone de défaillance."
+   },
+   {
+    "type": "h2",
+    "text": "Le contrôle de qualité"
+   },
+   {
+    "type": "p",
+    "html": "Un modèle de substitution se contrôle. Deux vérifications sont proportionnées au risque. La première compare la probabilité estimée à celle d’une simulation directe sur un cas de taille réduite, où la simulation directe reste faisable. La seconde recalcule exactement un échantillon de tirages classés par le modèle, choisi au hasard dans la population et non près de la limite, et mesure la fréquence de mauvais classement. Un taux élevé invalide l’estimation, quel que soit le critère d’arrêt."
+   },
+   {
+    "type": "h2",
+    "text": "Où en est ce travail chez IntrepidCore"
+   },
+   {
+    "type": "p",
+    "html": "Cette conception est spécifiée pour LCPI (Logiciel de Calcul et Plateforme d’Ingénierie), dans le cadre de la recherche menée à IntrepidLab sur l’optimisation sous incertitude. Son implémentation reste à faire. Aucun gain de temps de calcul mesuré n’est publié à ce jour, et cet article n’en annonce pas. Un résultat chiffré sur un réseau de référence public, avec la comparaison à la simulation directe, sera publié avec ses conditions quand il existera."
+   },
+   {
+    "type": "h2",
+    "text": "Références"
+   },
+   {
+    "type": "list",
+    "ordered": false,
+    "items": [
+     "Echard B., Gayton N., Lemaire M., 2011. AK-MCS: an active learning reliability method combining Kriging and Monte Carlo simulation. Structural Safety, 33(2), 145–154. DOI 10.1016/j.strusafe.2011.01.002.",
+     "Deb K., Pratap A., Agarwal S., Meyarivan T., 2002. A fast and elitist multiobjective genetic algorithm: NSGA-II. IEEE Transactions on Evolutionary Computation, 6(2), 182–197.",
+     "Rasmussen C. E., Williams C. K. I., 2006. Gaussian Processes for Machine Learning. MIT Press."
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "trois-questions-a-poser-avant-de",
+  "source": "substack",
+  "title": "Trois questions à poser avant de vous fier à une note de calcul",
+  "subtitle": "Premier numéro. Une méthode que vous pouvez appliquer dès demain, avec ou sans nos outils.",
+  "date": "2026-11-06",
+  "url": "https://sergetabedjato.substack.com/p/trois-questions-a-poser-avant-de",
+  "author": "serge TABE DJATO",
+  "category": "Vérification",
+  "readingMinutes": 2,
+  "reproduced": true,
+  "note": "",
+  "cover": "/publications/trois-questions-a-poser-avant-de/image-01.webp",
+  "blocks": [
+   {
+    "type": "p",
+    "html": "Vous recevez ce premier numéro parce que vous lisez, signez, financez ou vérifiez des calculs d’ingénierie : réseaux d’eau potable, structures, assainissement. Cette lettre s’adresse à vous, et elle part de ce que vous rencontrez sur votre bureau."
+   },
+   {
+    "type": "p",
+    "html": "IntrepidCore est une jeune équipe d’ingénieurs. Nous construisons LCPI (Logiciel de Calcul et Plateforme d’Ingénierie) et ICES, un standard de preuve public qui permet de vérifier un calcul d’ingénierie sans dépendre de la parole de son auteur. Ici, nous publions ce que nous avons établi, ce qui reste à faire, et les méthodes que vous pouvez appliquer sans nos outils."
+   },
+   {
+    "type": "p",
+    "html": "Pour ce premier numéro, voici trois questions à poser à toute note de calcul qui arrive chez vous."
+   },
+   {
+    "type": "p",
+    "html": "<strong>1. Pouvez-vous la rejouer ?</strong>"
+   },
+   {
+    "type": "p",
+    "html": "Avec les mêmes données d’entrée et la même version du logiciel, retrouvez-vous les mêmes résultats ? Si vous n’avez pas le fichier d’entrée, vous lisez un résultat que vous ne pouvez pas contrôler. Demandez le fichier, pas seulement le rapport."
+   },
+   {
+    "type": "p",
+    "html": "<strong>2. Savez-vous d’où viennent les données ?</strong>"
+   },
+   {
+    "type": "p",
+    "html": "Une altitude saisie à zéro, un diamètre recopié d’un ancien plan, un catalogue de profilés sans source : chacun fausse la conclusion, et le rapport ne le signale pas. Le calcul a convergé, les courbes sont régulières, le résultat a l’apparence d’un résultat valide. Demandez la source de chaque donnée qui pèse sur la conclusion, et demandez ce que le logiciel fait quand une donnée manque."
+   },
+   {
+    "type": "p",
+    "html": "<strong>3. Le document a-t-il changé depuis sa signature ?</strong>"
+   },
+   {
+    "type": "p",
+    "html": "Un tableur ou un PDF se modifie sans laisser de trace. Entre le moment où l’ingénieur signe et celui où vous lisez, rien ne vous prouve que le fichier est resté identique. Un sceau cryptographique apporte cette preuve : n’importe qui peut le contrôler, hors ligne, avec un outil public. C’est le rôle d’ICES. Son vérificateur de référence est public depuis le 5 novembre, dans une première version bornée : elle s’utilise en ligne de commande, sans interface graphique, et son horodatage reprend la date déclarée par l’émetteur."
+   },
+   {
+    "type": "p",
+    "html": "Ces trois questions établissent si vous avez de quoi vérifier le calcul. Le verdict sur sa justesse vient ensuite, et il reste un travail d’ingénieur. Un sceau valide atteste l’intégrité du dossier et son origine. Il n’atteste pas que le modèle hydraulique est physiquement correct."
+   },
+   {
+    "type": "p",
+    "html": "<strong>Ce que vous recevrez</strong>"
+   },
+   {
+    "type": "p",
+    "html": "Un numéro à chaque publication majeure : des articles de fond sur l’hydraulique, le calcul sous incertitude et la vérification, les états d’avancement de nos outils avec leurs limites, et les méthodes que nous testons. Le prochain numéro paraît lundi 9 novembre : il explique comment limiter le nombre de simulations nécessaires pour estimer la fiabilité d’un réseau."
+   },
+   {
+    "type": "p",
+    "html": "<strong>Une question pour vous</strong>"
+   },
+   {
+    "type": "p",
+    "html": "Quelle question posez-vous à une note de calcul, et qui ne figure pas dans cette liste ? Répondez à ce courriel. Je lis chaque réponse, et les meilleures alimenteront un prochain numéro."
+   },
+   {
+    "type": "p",
+    "html": "Serge TABE DJATO<br>CEO Lead Vision et Architecture, IntrepidCore"
+   },
+   {
+    "type": "figure",
+    "src": "/publications/trois-questions-a-poser-avant-de/image-01.webp",
+    "width": 1200,
+    "height": 955,
+    "alt": "",
+    "caption": "",
+    "origin": "https://substack-post-media.s3.amazonaws.com/public/images/8cdea2f0-c3cb-473a-9ba5-ca5d6744cb09_1200x955.png"
+   }
+  ]
+ },
+ {
+  "slug": "du-deterministe-au-stochastique",
+  "source": "medium",
+  "title": "Du déterministe au stochastique : le solveur d’ensemble",
+  "subtitle": "",
+  "date": "2026-09-08",
+  "url": "https://medium.com/@serge.tdjato/du-d%C3%A9terministe-au-stochastique-le-solveur-densemble-3c7ced33edac",
+  "author": "serge TABE DJATO",
+  "category": "Fiabilité",
+  "readingMinutes": null,
+  "reproduced": false,
+  "note": "L'article cite un produit qui ne figure plus dans la communication ; texte consultable sur Medium.",
+  "cover": null,
+  "blocks": []
+ }
+]
