@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/produits/lcpi/structure",
     "/produits/lcpi/assainissement",
     "/produits/ices",
+    "/tarifs",
     "/publications",
     "/en-developpement",
     "/entreprise",

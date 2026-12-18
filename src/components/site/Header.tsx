@@ -23,6 +23,7 @@ const NAVIGATION: Entry[] = [
       { label: "LCPI Structure", href: "/produits/lcpi/structure" },
       { label: "LCPI Assainissement", href: "/produits/lcpi/assainissement" },
       { label: "Parcours d'un calcul", href: "/produits/lcpi#parcours" },
+      { label: "Tarifs", href: "/tarifs" },
     ],
   },
   {
@@ -173,14 +174,14 @@ export function Header({ latest }: { latest: MenuArticle[] }) {
             </Link>
 
             <nav aria-label="Navigation principale" className="hidden lg:block">
-              <ul className="flex items-center gap-7">
+              <ul className="flex items-center gap-5 xl:gap-7">
                 {PRIMARY.map((l) => (
                   <li key={l.href}>
                     <Link
                       href={l.href}
                       aria-current={isActive(pathname, l.href) ? "page" : undefined}
                       className={cn(
-                        "relative py-2 text-small transition-colors",
+                        "relative whitespace-nowrap py-2 text-small transition-colors",
                         glassDark ? "text-night-ink-2 hover:text-night-ink" : "text-ink-2 hover:text-ink",
                         isActive(pathname, l.href) && (glassDark ? "text-night-ink" : "text-ink"),
                       )}
@@ -204,7 +205,7 @@ export function Header({ latest }: { latest: MenuArticle[] }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={cn(
-                  "hidden h-10 items-center px-4 text-small transition-colors sm:inline-flex",
+                  "hidden h-10 items-center whitespace-nowrap px-4 text-small transition-colors sm:inline-flex",
                   glassDark ? "bg-paper text-ink hover:bg-cyan" : "bg-ink text-paper hover:bg-cyan-ink",
                 )}
               >

@@ -29,6 +29,7 @@ export const NAV: NavGroup[] = [
     links: [
       { label: "LCPI", href: "/produits/lcpi", note: "Calcul et plateforme d'ingénierie" },
       { label: "ICES", href: "/produits/ices", note: "Standard ouvert de preuve de calcul" },
+      { label: "Tarifs", href: "/tarifs", note: "Offres de LCPI, par poste" },
     ],
   },
   {
@@ -53,6 +54,7 @@ export const NAV: NavGroup[] = [
 export const PRIMARY = [
   { label: "LCPI", href: "/produits/lcpi" },
   { label: "ICES", href: "/produits/ices" },
+  { label: "Tarifs", href: "/tarifs" },
   { label: "Publications", href: "/publications" },
   { label: "En développement", href: "/en-developpement" },
   { label: "Entreprise", href: "/entreprise" },
@@ -64,6 +66,7 @@ export const FOOTER: NavGroup[] = [
     links: [
       { label: "LCPI", href: "/produits/lcpi" },
       { label: "ICES", href: "/produits/ices" },
+      { label: "Tarifs de LCPI", href: "/tarifs" },
       { label: "Livre blanc ICES (PDF)", href: EXTERNAL.whitepaper, external: true },
       { label: "Vérificateur ICES (GitHub)", href: EXTERNAL.icesRepo, external: true },
     ],

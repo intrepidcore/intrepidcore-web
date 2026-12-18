@@ -284,7 +284,10 @@ export default function LcpiPage() {
             ))}
           </dl>
         </div>
-        <div className="shell mt-12">
+        <div className="shell mt-8">
+          <TextLink href="/tarifs">Voir les tarifs : Starter gratuit, Étudiant, Pro et Max</TextLink>
+        </div>
+        <div className="shell mt-10">
           <CtaBlocks
             items={[
               { label: "Découvrir ICES", href: "/produits/ices", note: "Le standard ouvert qui scelle une note de calcul" },
