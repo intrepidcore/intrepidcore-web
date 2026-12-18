@@ -41,7 +41,14 @@ export function ModuleIntro({ slug, children }: { slug: ModuleSlug; children: Re
                   {m.complet}
                 </p>
               </div>
-              <TypeText as="h1" text={m.nom} className="mt-8 block text-display font-light tracking-[-0.04em]" />
+              <TypeText
+                as="h1"
+                text={m.nom}
+                className={cn(
+                  "mt-8 block whitespace-nowrap font-light tracking-[-0.04em]",
+                  m.nom.length > 9 ? "text-[clamp(2.4rem,6.6vw,6.75rem)] leading-[1.02]" : "text-display",
+                )}
+              />
             </div>
             <div className="col-span-12 flex flex-col justify-end gap-6 lg:col-span-5">
               <div className="text-lede text-ink-2">{children}</div>

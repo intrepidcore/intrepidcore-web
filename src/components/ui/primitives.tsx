@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { TypeText } from "@/components/motion/TypeText";
 
 /** Ouverture de page : grand titre à gauche, chapô à droite, filet qui se trace. */
 export function PageIntro({
@@ -44,18 +45,25 @@ export function SectionHead({
   children,
   id,
   tone = "paper",
+  frappe = false,
 }: {
   title: ReactNode;
   children?: ReactNode;
   id?: string;
   tone?: "paper" | "night";
+  /** Le titre se tape lettre par lettre (réservé à quelques titres choisis). */
+  frappe?: boolean;
 }) {
   return (
     <div id={id} data-reveal className="grid-12 gap-y-6 pb-10 md:pb-14">
       <div className="col-span-12">
         <div className="rule" />
       </div>
-      <h2 data-reveal="title" className="col-span-12 pt-6 text-h2 font-light tracking-[-0.02em] text-balance lg:col-span-6">{title}</h2>
+      {frappe && typeof title === "string" ? (
+        <TypeText as="h2" cadence="titre" text={title} className="col-span-12 block pt-6 text-h2 font-light tracking-[-0.02em] text-balance lg:col-span-6" />
+      ) : (
+        <h2 data-reveal="title" className="col-span-12 pt-6 text-h2 font-light tracking-[-0.02em] text-balance lg:col-span-6">{title}</h2>
+      )}
       {children ? (
         <div className={cn("col-span-12 pt-0 text-body lg:col-span-5 lg:col-start-8 lg:pt-8", tone === "night" ? "text-night-ink-2" : "text-ink-2")}>
           {children}

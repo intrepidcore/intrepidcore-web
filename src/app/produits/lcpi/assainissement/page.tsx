@@ -23,7 +23,7 @@ export default function AssainissementPage() {
 
       <section className="pt-16 md:pt-24" aria-labelledby="titre-anatomie">
         <div className="shell">
-          <SectionHead title="Anatomie d'un réseau pluvial urbain." id="titre-anatomie">
+          <SectionHead title="Anatomie d'un réseau pluvial urbain" id="titre-anatomie">
             <p>
               De la ville au cœur des ouvrages : la caméra descend sous la chaussée, entre dans un regard, suit le collecteur jusqu&apos;à
               l&apos;ouvrage de régulation, puis compare deux scénarios soumis au même orage.
@@ -48,7 +48,7 @@ export default function AssainissementPage() {
         <div className="shell grid-12 gap-y-10">
           <div className="col-span-12 space-y-5 text-body text-ink-2 lg:col-span-5">
             <h2 id="titre-module-assainissement" data-reveal="title" className="text-h2 font-light tracking-[-0.02em] text-ink text-balance">
-              Ce que fait le module aujourd&apos;hui.
+              Ce que fait le module aujourd&apos;hui
             </h2>
             <p>
               Le module modélise des réseaux d&apos;eaux usées gravitaires sur un modèle de type SWMM, avec un assistant dédié qui crée le projet.

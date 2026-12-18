@@ -39,7 +39,7 @@ export default function ContactPage() {
   return (
     <>
       <PageIntro
-        title="Nous écrire."
+        title="Nous écrire"
         lede="Choisissez le canal qui correspond à votre demande. Nous répondons depuis Lomé."
       />
       <section className="py-14 md:py-20">

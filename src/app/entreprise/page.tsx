@@ -18,18 +18,43 @@ const REGLES = [
   ["Une erreur se mesure, se corrige et s'écrit", "Nos articles publient les fausses pistes, les échecs et les chiffres à refaire."],
 ];
 
+/* Profils vérifiés le 18 décembre 2026 : LinkedIn depuis le compte du CEO (relation directe, poste chez
+   IntrepidCore indiqué sur le profil), GitHub par les membres de l'organisation intrepidcore. */
+const FONDATEURS: { nom: string; role: string; texte: string; liens: [string, string][] }[] = [
+  {
+    nom: "Serge TABE DJATO",
+    role: "CEO, Lead Vision et Architecture",
+    texte: "Signe les publications d'IntrepidCore et dirige la recherche d'IntrepidLab.",
+    liens: [
+      ["LinkedIn", "https://www.linkedin.com/in/sergetabedjato/"],
+      ["GitHub", "https://github.com/prodeka"],
+      ["Medium", EXTERNAL.medium],
+      ["Substack", EXTERNAL.substack],
+    ],
+  },
+  {
+    nom: "Emmanuel Titchanda YAOUTIR",
+    role: "CTO",
+    texte: "Responsable du produit, de l'infrastructure de développement et de la mise en production.",
+    liens: [
+      ["LinkedIn", "https://www.linkedin.com/in/emmanuel-yaoutir-21513528b/"],
+      ["GitHub", "https://github.com/kyojuro2005"],
+    ],
+  },
+];
+
 export default function EntreprisePage() {
   return (
     <>
       <PageIntro
-        title="Une jeune équipe d'ingénieurs, à Lomé, qui construit ses propres moteurs de calcul."
+        title="Une jeune équipe d'ingénieurs, à Lomé, qui construit ses propres moteurs de calcul"
         lede="IntrepidCore conçoit des logiciels de calcul pour l'ingénierie civile. Nous voulons des outils dont chaque capacité a un domaine de validité écrit, et une preuve qu'un tiers peut rejouer."
       />
 
       <section className="py-20 md:py-28">
         <div className="shell grid-12 gap-y-12">
           <div className="col-span-12 space-y-6 text-body text-ink-2 lg:col-span-6">
-            <h2 className="text-h2 font-light tracking-[-0.02em] text-ink text-balance">Pourquoi construire nos propres moteurs.</h2>
+            <h2 className="text-h2 font-light tracking-[-0.02em] text-ink text-balance">Pourquoi construire nos propres moteurs</h2>
             <p>
               Les ingénieurs qui dimensionnent un réseau d&apos;eau, un réseau d&apos;assainissement ou un bâtiment dépendent de logiciels dont ils ne
               peuvent pas vérifier les limites. Nous construisons LCPI pour que chaque résultat dise quelle capacité l&apos;a produit, et jusqu&apos;où
@@ -61,7 +86,7 @@ export default function EntreprisePage() {
 
       <section id="methode" className="bg-paper-2 py-20 md:py-28">
         <div className="shell">
-          <SectionHead title="IntrepidLab, le laboratoire qui prouve avant que le logiciel promette.">
+          <SectionHead title="IntrepidLab, le laboratoire qui prouve avant que le logiciel promette">
             <p>
               IntrepidLab met au point les méthodes de calcul et les prouve ; LCPI ne les embarque qu&apos;ensuite. Le 31 octobre 2026, il a lancé
               deux programmes : Intrepid Hydraulic Intelligence pour les réseaux d&apos;eau et Intrepid Structural Mechanics pour les structures.
@@ -84,18 +109,24 @@ export default function EntreprisePage() {
 
       <section className="py-20 md:py-28">
         <div className="shell">
-          <SectionHead title="Les fondateurs." id="fondateurs">
+          <SectionHead title="Les fondateurs" id="fondateurs">
             <p>IntrepidCore est porté par deux cofondateurs, à Lomé.</p>
           </SectionHead>
           <ul className="grid-12 gap-y-8">
-            {[
-              ["Serge TABE DJATO", "CEO, Lead Vision et Architecture", "Signe les publications d'IntrepidCore et dirige la recherche d'IntrepidLab."],
-              ["Emmanuel Titchanda YAOUTIR", "CTO", "Responsable du produit, de l'infrastructure de développement et de la mise en production."],
-            ].map(([n, r, d]) => (
-              <li key={n} className="col-span-12 border-t border-ink pt-6 md:col-span-6">
-                <h3 className="text-h3 font-light tracking-[-0.015em]">{n}</h3>
-                <p className="mt-1 text-small text-ink-3">{r}</p>
-                <p className="mt-4 max-w-[48ch] text-body text-ink-2">{d}</p>
+            {FONDATEURS.map((f) => (
+              <li key={f.nom} className="col-span-12 border-t border-ink pt-6 md:col-span-6">
+                <h3 className="text-h3 font-light tracking-[-0.015em]">{f.nom}</h3>
+                <p className="mt-1 text-small text-ink-3">{f.role}</p>
+                <p className="mt-4 max-w-[48ch] text-body text-ink-2">{f.texte}</p>
+                <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2" aria-label={`Profils publics de ${f.nom}`}>
+                  {f.liens.map(([label, href]) => (
+                    <li key={href}>
+                      <a href={href} target="_blank" rel="noopener noreferrer" className="link-trace text-small text-cyan-ink">
+                        {label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </li>
             ))}
           </ul>
@@ -105,7 +136,7 @@ export default function EntreprisePage() {
       <section className="border-t border-line bg-paper-2 py-16 md:py-20">
         <div className="shell flex flex-wrap items-end justify-between gap-8">
           <div>
-            <h2 className="text-h2 font-light tracking-[-0.02em]">Suivre notre travail.</h2>
+            <h2 className="text-h2 font-light tracking-[-0.02em]">Suivre notre travail</h2>
             <div className="mt-5 flex flex-wrap gap-x-8 gap-y-3">
               <TextLink href="/publications">Lire nos publications</TextLink>
               <TextLink href="/en-developpement">Ce que nous étudions</TextLink>

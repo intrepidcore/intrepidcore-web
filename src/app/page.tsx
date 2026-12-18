@@ -66,7 +66,7 @@ export default function Home() {
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-paper to-paper/0" />
         <div className="shell relative grid-12 gap-y-8 pb-20 pt-[calc(var(--header-h)+4rem)] md:pb-28">
           <h1 data-reveal="title" className="col-span-12 text-display font-light tracking-[-0.035em] text-balance lg:col-span-9">
-            Des logiciels de calcul que l&apos;on peut vérifier.
+            Des logiciels de calcul que l&apos;on peut vérifier
           </h1>
           <div className="col-span-12 lg:col-span-6">
             <p className="max-w-[46ch] text-lede text-ink-2">
@@ -88,7 +88,7 @@ export default function Home() {
       <section className="pb-20 pt-4 md:pb-28" aria-labelledby="titre-modules">
         <div className="shell flex flex-wrap items-end justify-between gap-6 pb-10 md:pb-14">
           <h2 id="titre-modules" data-reveal="title" className="text-h2 font-light tracking-[-0.02em] text-balance">
-            Les modules de LCPI.
+            Les modules de LCPI
           </h2>
           <p className="max-w-[44ch] text-small text-ink-2">
             Trois disciplines dans un même projet, chacune avec ses moteurs et son statut de preuve publié. Choisissez un module pour le
@@ -101,7 +101,7 @@ export default function Home() {
       {/* Ce que nous construisons. */}
       <section className="pb-20 md:pb-28">
         <div className="shell">
-          <SectionHead title="Deux produits, une même exigence de preuve.">
+          <SectionHead title="Deux produits, une même exigence de preuve">
             <p>
               LCPI calcule. ICES permet à n&apos;importe qui de vérifier, hors ligne et gratuitement, qu&apos;un résultat n&apos;a pas changé depuis sa
               signature. Les deux reposent sur les méthodes que notre laboratoire, IntrepidLab, met au point et prouve.
@@ -144,7 +144,7 @@ export default function Home() {
       {/* Méthode : une séquence réelle, donc numérotée. */}
       <section className="bg-paper-2 py-20 md:py-28">
         <div className="shell">
-          <SectionHead title="Une méthode avant le code." id="methode">
+          <SectionHead title="Une méthode avant le code" frappe id="methode">
             <p>
               Notre laboratoire, IntrepidLab, a lancé le 31 octobre 2026 deux programmes de recherche, l&apos;un sur les réseaux d&apos;eau,
               l&apos;autre sur les structures, avec une règle commune.
@@ -165,7 +165,7 @@ export default function Home() {
       {/* LCPI au travail : bande sombre, capture réelle, faits datés. */}
       <section className="on-night bg-night py-20 text-night-ink md:py-28">
         <div className="shell">
-          <SectionHead title="LCPI au travail, sur un modèle d'essai de plus de cent mètres." tone="night">
+          <SectionHead title="LCPI au travail, sur un modèle d'essai de plus de cent mètres" frappe tone="night">
             <p>
               Le solveur de structures a terminé son développement le 13 décembre 2026. Douze types d&apos;analyse ont passé notre qualification
               technique. Deux vérifications restent à faire avant que le laboratoire l&apos;approuve.
@@ -213,7 +213,7 @@ export default function Home() {
       {/* Publications : carrousel dont la durée se lit dans les intitulés. */}
       <section className="py-20 md:py-28">
         <div className="shell">
-          <SectionHead title="Ce que nous publions.">
+          <SectionHead title="Ce que nous publions" frappe>
             <p>
               Nos articles racontent ce que le laboratoire a construit, mesuré et raté. Ils paraissent sur Medium et sur Substack, et sont repris
               ici en entier.
@@ -230,7 +230,7 @@ export default function Home() {
       <section className="border-t border-line bg-paper-2 py-16 md:py-20">
         <div className="shell grid-12 items-end gap-y-8">
           <div className="col-span-12 lg:col-span-8">
-            <h2 className="text-h2 font-light tracking-[-0.02em] text-balance">Essayer LCPI V1 sur un vrai projet.</h2>
+            <TypeText as="h2" cadence="titre" text="Essayer LCPI V1 sur un vrai projet" className="block text-h2 font-light tracking-[-0.02em] text-balance" />
             <p className="mt-5 max-w-[60ch] text-body text-ink-2">
               Au plus 25 testeurs l&apos;utilisent du 28 décembre 2026 au 28 janvier 2027, sous Windows, en eau potable, en assainissement ou en
               structure. L&apos;équipe étudie chaque candidature et répond par courriel au plus tard le 26 décembre.

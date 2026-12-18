@@ -1,0 +1,45 @@
+{
+ "entrees": {
+  "conduite": "C-12",
+  "longueur_m": 420,
+  "diametre_mm": 200,
+  "rugosite_hw": 130,
+  "debit_l_s": 18,
+  "charge_amont_m": 165.0,
+  "cote_aval_m": 128.4
+ },
+ "moteur": {
+  "methode": "Hazen-Williams, conduite seule",
+  "outil": "calcul de démonstration de la page ICES"
+ },
+ "resultat": {
+  "perte_de_charge_m": 0.811,
+  "pression_aval_m": 35.79
+ },
+ "empreintes": {
+  "entrees": "51e26e3f7eb8cbc388b6550c39c9dbeb3a8666eac7d5104113a1f7159a8d809d",
+  "moteur": "3e1815afc69c67ec309a18c184236a86a7d0ef0d5381370aad21647120d58053",
+  "resultat": "e57b9356245940de162a5094f854d51d5121f015ebc4c3cf05e7e6e6e1e20d74",
+  "racine": "0e51b3e5ce9119aa0f28718bf070047f11bf75f61ddf35bc6d5cdb144f184cab"
+ },
+ "signature": "32189dfdbf16d6ef948d759aeffdb9f8ba63c85118907b5eabee980ef33ab581824c67a334a62aa55e6bc7e43308f74232b30a199b38c96c097b0f8313d2bc0f",
+ "cle_publique": "2f65f5799b89037a75a7e025c6cbf55a0303bd55ac717f84554f977410f48b26",
+ "alteration": {
+  "entrees": {
+   "conduite": "C-12",
+   "longueur_m": 420,
+   "diametre_mm": 150,
+   "rugosite_hw": 130,
+   "debit_l_s": 18,
+   "charge_amont_m": 165.0,
+   "cote_aval_m": 128.4
+  },
+  "empreintes": {
+   "entrees": "bf6c9060a195f4f95c094520fd538ab65a3e591cbb4683d17bb4168bba641927",
+   "moteur": "3e1815afc69c67ec309a18c184236a86a7d0ef0d5381370aad21647120d58053",
+   "resultat": "e57b9356245940de162a5094f854d51d5121f015ebc4c3cf05e7e6e6e1e20d74",
+   "racine": "b63cf0e1d8615d709220c4e5c5e35dc6fa4ba2d733426d3507d8e56b9ea1d03b"
+  },
+  "signature_valide": false
+ }
+}

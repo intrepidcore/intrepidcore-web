@@ -42,7 +42,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="fr" className={`${GeistSans.variable} ${GeistMono.variable} antialiased`}>
       <body className="flex min-h-screen flex-col bg-paper text-ink">
         <noscript>
-          <style>{`[data-reveal]{opacity:1!important;transform:none!important}[data-reveal] .rule{transform:none!important}[data-typetext]>[aria-hidden]{opacity:1!important;transform:none!important}`}</style>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}[data-reveal] .rule{transform:none!important}[data-typetext] [data-c]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
         <BootTransition />
         <PageTransition />

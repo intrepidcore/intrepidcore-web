@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ButtonLink, ButtonPair, CtaBlocks, Screen, SectionHead, Status, TextLink } from "@/components/ui/primitives";
 import { SubNav } from "@/components/ui/SubNav";
 import { CaptureStory } from "@/components/story/CaptureStory";
+import { WorkspaceExplorer } from "@/components/story/WorkspaceExplorer";
 import { ESPACE, PARCOURS } from "@/lib/recits";
 import { MODULES, type ModuleSlug } from "@/lib/modules";
 import { TypeText } from "@/components/motion/TypeText";
@@ -113,7 +114,7 @@ export default function LcpiPage() {
 
       <section id="vue-ensemble" className="py-20 md:py-28">
         <div className="shell">
-          <SectionHead title="Un projet, trois disciplines.">
+          <SectionHead title="Un projet, trois disciplines">
             <p>
               Un réseau d&apos;eau potable, un réseau d&apos;assainissement et la structure d&apos;un bâtiment se modélisent dans le même projet.
               LCPI fonctionne en local, sur le poste de l&apos;ingénieur, et chaque module garde ses propres moteurs et ses propres règles de
@@ -148,7 +149,7 @@ export default function LcpiPage() {
 
       <section id="parcours" className="bg-paper-2 pt-20 md:pt-28">
         <div className="shell">
-          <SectionHead title="Du modèle au résultat, sans boîte noire.">
+          <SectionHead title="Du modèle au résultat, sans boîte noire">
             <p>
               Un résultat n&apos;a de valeur que par la vérification qui le porte. Six étapes, six captures de l&apos;application : à chaque étape,
               ce que LCPI montre à l&apos;ingénieur.
@@ -157,33 +158,28 @@ export default function LcpiPage() {
         </div>
         <CaptureStory
           shots={PARCOURS}
+          rail
           label="Récit sur captures : le parcours d'un calcul dans LCPI, du modèle à la traçabilité"
           caption="Captures de LCPI, module Structure, novembre et décembre 2026."
         />
       </section>
 
       <section id="espace" className="pt-20 md:pt-28">
-        <div className="shell grid-12 gap-y-6">
+        <div className="shell grid-12 gap-y-6 pb-10">
           <h2 data-reveal="title" className="col-span-12 text-h2 font-light tracking-[-0.02em] text-balance lg:col-span-6">
-            Un espace de travail d&apos;ingénieur.
+            Un espace de travail d&apos;ingénieur
           </h2>
           <p className="col-span-12 text-body text-ink-2 lg:col-span-5 lg:col-start-8">
             Une seule fenêtre : le ruban pour avancer dans l&apos;étude, l&apos;explorateur et les vues pour désigner un objet, les propriétés pour
-            le décrire, le tableau pour les comparer, la preuve pour savoir d&apos;où vient un résultat. Faites défiler pour parcourir chaque zone.
+            le décrire, le tableau pour les comparer, la preuve pour savoir d&apos;où vient un résultat. Choisissez une zone pour la voir sur la capture.
           </p>
         </div>
-        <CaptureStory
-          shots={ESPACE}
-          sceneSide="left"
-          vhPerStep={70}
-          label="Visite guidée de l'espace de travail de LCPI, zone par zone, sur une capture réelle"
-          caption="Capture de LCPI, projet d'essai CT-STR-01, plan du niveau R+1."
-        />
+        <WorkspaceExplorer shots={ESPACE} caption="Capture de LCPI, projet d'essai CT-STR-01, plan du niveau R+1." />
       </section>
 
       <section id="modules" className="bg-paper-2 py-20 md:py-28">
         <div className="shell">
-          <SectionHead title="Trois modules, trois niveaux de preuve.">
+          <SectionHead title="Trois modules, trois niveaux de preuve">
             <p>
               Le statut de chaque module est celui que nous avons publié. Aucune capacité n&apos;est encore approuvée par le laboratoire : nous
               écrivons « qualifiée techniquement » quand une capacité a passé notre qualification, et rien de plus.
@@ -191,13 +187,13 @@ export default function LcpiPage() {
           </SectionHead>
           <div className="grid-12 gap-y-px bg-line">
             {MODULES.map((m) => (
-              <article key={m.slug} id={m.slug} className="col-span-12 grid-12 scroll-mt-28 gap-y-6 bg-paper-2 py-10 md:py-12">
+              <article key={m.slug} id={m.slug} data-rejouer className="module-rangee col-span-12 grid-12 scroll-mt-28 gap-y-6 bg-paper-2 py-10 md:py-12">
                 <div className="col-span-12 flex items-center gap-5 lg:col-span-4">
-                  <span className="grid h-14 w-16 shrink-0 place-items-center">
+                  <span className="module-rangee-logo grid h-14 w-16 shrink-0 place-items-center">
                     <img src={m.logo.src} alt="" width={m.logo.w} height={m.logo.h} className="max-h-full w-auto object-contain" loading="lazy" />
                   </span>
                   <div>
-                    <TypeText as="h3" text={m.nom} className="text-h2 font-light tracking-[-0.02em]" />
+                    <TypeText as="h3" text={m.nom} rejouerAuSurvol className="module-rangee-nom whitespace-nowrap text-[clamp(1.9rem,2.7vw,2.6rem)] font-light leading-tight tracking-[-0.02em]" />
                     <p className="mt-1 text-small text-ink-3">{m.complet}</p>
                   </div>
                 </div>
@@ -216,7 +212,7 @@ export default function LcpiPage() {
 
       <section id="verification" className="py-20 md:py-28">
         <div className="shell">
-          <SectionHead title="Un logiciel qui dit ce qu'il ne sait pas faire.">
+          <SectionHead title="Un logiciel qui dit ce qu'il ne sait pas faire">
             <p>
               Avant chaque calcul, le diagnostic sépare ce qui bloque de ce qui avertit. Quand aucun moteur qualifié ne couvre une étude, LCPI le
               dit au lieu de rendre un résultat qui aurait l&apos;air normal.
@@ -241,7 +237,7 @@ export default function LcpiPage() {
 
       <section id="laboratoire" className="on-night bg-night py-20 text-night-ink md:py-28">
         <div className="shell">
-          <SectionHead title="Derrière LCPI, un laboratoire." tone="night">
+          <SectionHead title="Derrière LCPI, un laboratoire" tone="night">
             <p>
               IntrepidLab met au point les méthodes de calcul et les prouve ; LCPI ne les embarque qu&apos;ensuite. Deux programmes ont été lancés
               le 31 octobre 2026 : Intrepid Hydraulic Intelligence pour les réseaux d&apos;eau, Intrepid Structural Mechanics pour les structures.
@@ -267,7 +263,7 @@ export default function LcpiPage() {
       <section id="disponibilite" className="py-20 md:py-28">
         <div className="shell grid-12 gap-y-10">
           <div className="col-span-12 lg:col-span-6">
-            <h2 className="text-h2 font-light tracking-[-0.02em] text-balance">LCPI V1 entre en bêta le 28 décembre 2026.</h2>
+            <h2 className="text-h2 font-light tracking-[-0.02em] text-balance">LCPI V1 entre en bêta le 28 décembre 2026</h2>
             <p className="mt-6 text-body text-ink-2">
               Au plus 25 testeurs l&apos;utilisent jusqu&apos;au 28 janvier 2027, sous Windows, sur un projet réel ou d&apos;école en eau potable,
               en assainissement ou en structure. Chaque candidature est étudiée ; la réponse arrive par courriel au plus tard le 26 décembre.

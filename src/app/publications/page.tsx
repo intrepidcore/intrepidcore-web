@@ -28,7 +28,7 @@ export default function PublicationsPage() {
   return (
     <>
       <PageIntro
-        title="Ce que le laboratoire a construit, mesuré et raté."
+        title="Ce que le laboratoire a construit, mesuré et raté"
         lede={`${ARTICLES.length} articles parus sur Medium et sur Substack depuis septembre 2026. ${readable.length} sont repris ici en entier, avec leurs dates et leurs sources ; les autres s'ouvrent sur leur plateforme d'origine.`}
         aside={
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">

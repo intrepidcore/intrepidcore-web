@@ -67,7 +67,7 @@ export default function StructurePage() {
 
       <section className="pt-16 md:pt-24" aria-labelledby="titre-recit-structure">
         <div className="shell">
-          <SectionHead title="Du portique à la poutre." id="titre-recit-structure">
+          <SectionHead title="Du portique à la poutre" id="titre-recit-structure">
             <p>
               La caméra construit un portique, le maille, le charge, puis s&apos;approche d&apos;une poutre pour en montrer la déformée exacte. Les
               valeurs sont calculées dans votre navigateur par la résistance des matériaux.
@@ -81,7 +81,7 @@ export default function StructurePage() {
         <div className="shell grid-12 gap-y-10">
           <div className="col-span-12 lg:col-span-5">
             <h2 id="titre-solveur" data-reveal="title" className="text-h2 font-light tracking-[-0.02em] text-balance">
-              Le solveur.
+              Le solveur
             </h2>
           </div>
           <div className="col-span-12 space-y-5 text-body text-ink-2 lg:col-span-6 lg:col-start-7">
@@ -98,7 +98,7 @@ export default function StructurePage() {
 
       <section className="pt-16 md:pt-24" aria-labelledby="titre-sequence-structure">
         <div className="shell pb-10 md:pb-14">
-          <SectionHead title="Un ouvrage, de la saisie à la vérification." id="titre-sequence-structure">
+          <SectionHead title="Un ouvrage, de la saisie à la vérification" id="titre-sequence-structure">
             <p>
               Un immeuble R+1 construit dans LCPI, de l&apos;assistant de projet jusqu&apos;au bilan d&apos;équilibre. Faites défiler : chaque
               image est un état réel de l&apos;application.
@@ -114,7 +114,7 @@ export default function StructurePage() {
 
       <section id="mesures" className="scroll-mt-24 py-20 md:py-28" aria-labelledby="titre-mesures">
         <div className="shell">
-          <SectionHead title="Mesures et limites." id="titre-mesures">
+          <SectionHead title="Mesures et limites" id="titre-mesures">
             <p>Ce que nous avons mesuré pendant le développement, et ce qui manque encore avant l&apos;approbation.</p>
           </SectionHead>
           <div className="grid-12 gap-y-10">

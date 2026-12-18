@@ -30,12 +30,10 @@ export const EASE = {
 
 /** Effet de frappe : réservé aux noms de produits et à quelques intitulés courts. */
 export const TYPE = {
-  /** Écart entre deux caractères. */
-  stagger: 38,
-  /** Durée d'apparition d'un caractère (opacité et montée de 20 % de la ligne). */
-  charDuration: 260,
-  /** Durée totale maximale : au-delà, l'écart se resserre. */
-  maxTotal: 900,
+  /** Noms courts (produits, modules) : une frappe lente, que l'œil suit lettre par lettre. */
+  nom: { stagger: 85, charDuration: 320, maxTotal: 1600 },
+  /** Titres : une cadence de saisie soutenue, plafonnée pour ne pas faire attendre la lecture. */
+  titre: { stagger: 42, charDuration: 280, maxTotal: 2600 },
 } as const;
 
 /** Seuils de déclenchement : fraction de la hauteur de l'écran. */

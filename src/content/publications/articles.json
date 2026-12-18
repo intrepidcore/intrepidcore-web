@@ -323,7 +323,7 @@
    },
    {
     "type": "p",
-    "html": "[1] C. Geuzaine et J.-F. Remacle, « Gmsh: a 3-D finite element mesh generator with built-in pre- and post-processing facilities », <em>International Journal for Numerical Methods in Engineering</em>, vol. 79, n° 11, p. 1309–1331, 2009."
+    "html": "[1] C. Geuzaine et J.-F. Remacle, « Gmsh: a 3-D finite element mesh generator with built-in pre- and post-processing facilities », <em>International Journal for Numerical Methods in Engineering</em>, vol. 79, n° 11, p. 1309-1331, 2009."
    }
   ]
  },
@@ -959,10 +959,10 @@
     "items": [
      "Wylie E. B., Streeter V. L., avec Suo L., 1993. <em>Fluid Transients in Systems</em>. Prentice Hall.",
      "Birge J. R., Louveaux F., 1997 (2e éd. 2011). <em>Introduction to Stochastic Programming</em>. Springer.",
-     "Vairavamoorthy K., Gorantiwar S. D., Mohan S., 2007. Intermittent water supply under water scarcity situations. <em>Water International</em>, 32(1), 121–132.",
+     "Vairavamoorthy K., Gorantiwar S. D., Mohan S., 2007. Intermittent water supply under water scarcity situations. <em>Water International</em>, 32(1), 121-132.",
      "Ilaya-Ayza A. E., Martins-Alves C., Campbell-Gonzalez E., Izquierdo J., 2017. Implementation of DMAs in intermittent water supply networks based on equity criteria. <em>Water</em>, 9(11), 851.",
      "Sikhakhane N., 2023. Gauteng under « severe strain » as power cuts hit water supply systems. <em>Daily Maverick</em>, 29 janvier 2023.",
-     "National Water and Sewerage Corporation (Ouganda), 2012, cité dans une publication de la Banque mondiale sur les villes africaines (ISBN 978–0–8213–9721–3)."
+     "National Water and Sewerage Corporation (Ouganda), 2012, cité dans une publication de la Banque mondiale sur les villes africaines (ISBN 978-0-8213-9721-3)."
     ]
    }
   ]
@@ -1242,8 +1242,8 @@
     "type": "list",
     "ordered": false,
     "items": [
-     "Echard B., Gayton N., Lemaire M., 2011. AK-MCS: an active learning reliability method combining Kriging and Monte Carlo simulation. Structural Safety, 33(2), 145–154. DOI 10.1016/j.strusafe.2011.01.002.",
-     "Deb K., Pratap A., Agarwal S., Meyarivan T., 2002. A fast and elitist multiobjective genetic algorithm: NSGA-II. IEEE Transactions on Evolutionary Computation, 6(2), 182–197.",
+     "Echard B., Gayton N., Lemaire M., 2011. AK-MCS: an active learning reliability method combining Kriging and Monte Carlo simulation. Structural Safety, 33(2), 145-154. DOI 10.1016/j.strusafe.2011.01.002.",
+     "Deb K., Pratap A., Agarwal S., Meyarivan T., 2002. A fast and elitist multiobjective genetic algorithm: NSGA-II. IEEE Transactions on Evolutionary Computation, 6(2), 182-197.",
      "Rasmussen C. E., Williams C. K. I., 2006. Gaussian Processes for Machine Learning. MIT Press."
     ]
    }

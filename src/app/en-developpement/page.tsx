@@ -75,7 +75,7 @@ export default function EnDeveloppementPage() {
   return (
     <>
       <PageIntro
-        title="Ce que nous étudions, sans le proposer encore."
+        title="Ce que nous étudions, sans le proposer encore"
         lede="Deux initiatives au stade de la conception. Elles ne sont ni disponibles, ni datées : nous les présentons pour montrer où mène notre travail, et ce qu'il reste à prouver."
       />
 
@@ -146,7 +146,7 @@ export default function EnDeveloppementPage() {
 
       <section id="axes" className="on-night bg-night py-20 text-night-ink md:py-28">
         <div className="shell">
-          <SectionHead title="Les axes de recherche qui nourrissent LCPI." tone="night">
+          <SectionHead title="Les axes de recherche qui nourrissent LCPI" tone="night">
             <p>
               Ces travaux d&apos;IntrepidLab ne sont pas encore intégrés au logiciel. Chacun est décrit dans un article, avec son statut exact.
             </p>

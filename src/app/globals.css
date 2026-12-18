@@ -162,7 +162,7 @@ body {
     transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out);
   }
   /* Effet de frappe : caractères cachés dès le rendu serveur. */
-  [data-typetext="static"] > [aria-hidden] {
+  [data-typetext="static"] [data-c] {
     opacity: 0;
     transform: translateY(20%);
   }
@@ -344,7 +344,7 @@ body {
   }
   [data-reveal="lift"],
   [data-reveal="title"],
-  [data-typetext] > [aria-hidden] {
+  [data-typetext] [data-c] {
     opacity: 1;
     transform: none;
   }
@@ -572,5 +572,87 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .seq-cartouche {
     animation: none;
+  }
+}
+
+/* ---------- Curseur de saisie : il passe sur chaque caractère tapé, clignote à la fin ---------- */
+[data-typetext="play"] [data-c] {
+  position: relative;
+}
+[data-typetext="play"] [data-c]::after {
+  content: "";
+  position: absolute;
+  right: -0.05em;
+  top: 14%;
+  bottom: 10%;
+  width: 0.055em;
+  background: var(--cyan);
+  opacity: 0;
+  animation: caret-passe var(--s) steps(1, end) var(--d) 1;
+}
+[data-typetext="play"] [data-dernier]::after {
+  animation: caret-fin 1400ms steps(1, end) var(--d) 1;
+}
+@keyframes caret-passe {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes caret-fin {
+  0%,
+  30%,
+  60% {
+    opacity: 1;
+  }
+  15%,
+  45%,
+  75%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Rangées des modules (page LCPI) : survol discret ---------- */
+.module-rangee {
+  position: relative;
+  transition: background-color 420ms var(--ease-out);
+}
+.module-rangee::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--cyan);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 520ms var(--ease-out);
+}
+.module-rangee-logo {
+  transition: transform 520ms var(--ease-out);
+}
+@media (hover: hover) {
+  .module-rangee:hover,
+  .module-rangee:focus-within {
+    background-color: var(--paper);
+  }
+  .module-rangee:hover::before,
+  .module-rangee:focus-within::before {
+    transform: scaleY(1);
+  }
+  .module-rangee:hover .module-rangee-logo,
+  .module-rangee:focus-within .module-rangee-logo {
+    transform: translateX(4px) scale(1.06);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .module-rangee,
+  .module-rangee::before,
+  .module-rangee-logo {
+    transition: none;
   }
 }
