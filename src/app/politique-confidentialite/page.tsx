@@ -13,9 +13,10 @@ export default function ConfidentialitePage() {
   return (
     <LegalLayout
       titre="Politique de confidentialité"
-      chapo="Ce site ne contient aucun formulaire, aucun outil de mesure d'audience et aucun traceur publicitaire. Voici précisément ce qui est traité."
-      majLe="18 décembre 2026"
+      chapo="Ce site n'a ni outil de mesure d'audience, ni traceur publicitaire. Il contient un seul formulaire, celui des partenariats. Voici précisément ce qui est traité."
+      majLe="19 décembre 2026"
       aValider={[
+        "Durée maximale de conservation des propositions de partenariat, à fixer.",
         "Adresse électronique à laquelle exercer vos droits, à publier dès sa création.",
         "Formalités éventuelles auprès de l'autorité togolaise de protection des données, à confirmer avec notre conseil.",
       ]}
@@ -41,9 +42,36 @@ export default function ConfidentialitePage() {
                 service.
               </p>
               <p>
-                <strong>Aucune autre donnée.</strong> Le site ne propose aucun formulaire, n&apos;installe aucun outil de mesure d&apos;audience et ne
-                charge aucune ressource tierce : polices et images sont servies depuis ce site.
+                <strong>Propositions de partenariat.</strong> Seulement ce que vous écrivez dans le formulaire, décrit plus bas.
               </p>
+              <p>
+                <strong>Aucune autre donnée.</strong> Le site n&apos;installe aucun outil de mesure d&apos;audience et ne charge aucune ressource
+                tierce : polices et images sont servies depuis ce site.
+              </p>
+            </>
+          ),
+        },
+        {
+          id: "partenariat",
+          titre: "Propositions de partenariat",
+          contenu: (
+            <>
+              <p>
+                Le formulaire de la page{" "}
+                <Link href="/partenaires/devenir-partenaire">Devenir partenaire</Link> enregistre votre nom, votre prénom, votre organisation, votre
+                fonction, votre adresse électronique, le site de l&apos;organisation si vous l&apos;indiquez, et le texte de votre proposition, avec la
+                date de votre accord.
+              </p>
+              <p>
+                Ces informations servent à étudier la proposition et à vous répondre. Elles reposent sur votre accord, que vous pouvez retirer à tout
+                moment. Seules les personnes d&apos;IntrepidCore chargées des partenariats y ont accès. Elles ne sont ni vendues, ni publiées, ni
+                transmises à un tiers sans votre accord.
+              </p>
+              <p>
+                Elles sont conservées dans un espace privé de Vercel, notre hébergeur, situé à Paris. Pour limiter les envois abusifs, une empreinte de
+                votre adresse IP est gardée en mémoire au plus une heure ; elle n&apos;est jamais enregistrée avec votre proposition.
+              </p>
+              <p>Pour corriger ou supprimer une proposition, citez la référence reçue à l&apos;envoi.</p>
             </>
           ),
         },
@@ -63,7 +91,15 @@ export default function ConfidentialitePage() {
         {
           id: "duree",
           titre: "Durées de conservation",
-          contenu: <p>Les journaux techniques sont conservés par l&apos;hébergeur selon sa propre politique ; IntrepidCore ne les exporte pas.</p>,
+          contenu: (
+            <>
+              <p>Les journaux techniques sont conservés par l&apos;hébergeur selon sa propre politique ; IntrepidCore ne les exporte pas.</p>
+              <p>
+                Une proposition de partenariat est conservée le temps de son étude et, si elle aboutit, le temps de la collaboration. Elle est
+                supprimée plus tôt si vous le demandez.
+              </p>
+            </>
+          ),
         },
         {
           id: "droits",
