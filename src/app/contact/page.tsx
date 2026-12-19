@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageIntro } from "@/components/ui/primitives";
+import { ButtonLink, PageIntro } from "@/components/ui/primitives";
 import { EXTERNAL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -11,9 +11,21 @@ export const metadata: Metadata = {
 const CANAUX = [
   {
     titre: "Écrire à l'équipe",
-    texte: "Questions sur LCPI, sur ICES, partenariats techniques ou institutionnels : envoyez un message à la page LinkedIn d'IntrepidCore.",
+    texte: "Une question générale sur LCPI, sur ICES ou sur l'entreprise : envoyez un message à la page LinkedIn d'IntrepidCore.",
     action: "Ouvrir la page LinkedIn",
     href: EXTERNAL.linkedin,
+  },
+  {
+    titre: "Proposer un partenariat",
+    texte: "École, bureau d'études, laboratoire, institution ou entreprise : un formulaire enregistre votre proposition et vous donne une référence.",
+    action: "Remplir le formulaire",
+    href: "/partenaires/devenir-partenaire",
+  },
+  {
+    titre: "Trouver une réponse",
+    texte: "Installation, licence, import d'un réseau, message d'erreur : la documentation se consulte sans compte.",
+    action: "Ouvrir la documentation",
+    href: "/documentation",
   },
   {
     titre: "Essayer LCPI",
@@ -49,14 +61,9 @@ export default function ContactPage() {
               <li key={c.titre} className="col-span-12 bg-paper p-6 md:col-span-6 md:p-10">
                 <h2 className="text-h3 font-light tracking-[-0.015em]">{c.titre}</h2>
                 <p className="mt-4 max-w-[48ch] text-body text-ink-2">{c.texte}</p>
-                <a
-                  href={c.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-8 inline-flex h-12 items-center border border-ink px-5 text-small transition-colors hover:bg-ink hover:text-paper"
-                >
+                <ButtonLink href={c.href} variant="line" className="mt-8 px-5">
                   {c.action}
-                </a>
+                </ButtonLink>
               </li>
             ))}
           </ul>

@@ -1,12 +1,25 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ButtonLink, PageIntro, SectionHead, TextLink } from "@/components/ui/primitives";
+import { ButtonLink, ButtonPair, PageIntro, SectionHead, TextLink } from "@/components/ui/primitives";
+import { SubNav } from "@/components/ui/SubNav";
+import { FONDATEURS, MEMBRES, type Membre } from "@/content/equipe";
+import { POSTES } from "@/lib/rubriques-futures";
 import { EXTERNAL } from "@/lib/site";
+import { cn } from "@/lib/utils";
+
+const SECTIONS = [
+  { id: "vision", label: "Vision" },
+  { id: "principes", label: "Principes" },
+  { id: "equipe", label: "Équipe" },
+  { id: "travail", label: "Manière de travailler" },
+  { id: "methode", label: "Recherche" },
+  { id: "rejoindre", label: "Rejoindre l'équipe" },
+];
 
 export const metadata: Metadata = {
   title: "À propos",
   description:
-    "IntrepidCore conçoit à Lomé des logiciels de calcul pour l'ingénierie civile. Son laboratoire, IntrepidLab, met au point les méthodes et les prouve avant qu'elles entrent dans LCPI.",
+    "L'équipe, la vision et les principes d'IntrepidCore, qui conçoit à Lomé des logiciels de calcul pour l'ingénierie civile, et son laboratoire IntrepidLab.",
   alternates: { canonical: "/entreprise" },
   openGraph: { images: [{ url: "/og/entreprise.png", width: 1200, height: 630, alt: "IntrepidCore" }] },
 };
@@ -18,29 +31,34 @@ const REGLES = [
   ["Une erreur se mesure, se corrige et s'écrit", "Nos articles publient les fausses pistes, les échecs et les chiffres à refaire."],
 ];
 
-/* Profils vérifiés le 18 décembre 2026 : LinkedIn depuis le compte du CEO (relation directe, poste chez
-   IntrepidCore indiqué sur le profil), GitHub par les membres de l'organisation intrepidcore. */
-const FONDATEURS: { nom: string; role: string; texte: string; liens: [string, string][] }[] = [
-  {
-    nom: "Serge TABE DJATO",
-    role: "CEO, Lead Vision et Architecture",
-    texte: "Signe les publications d'IntrepidCore et dirige la recherche d'IntrepidLab.",
-    liens: [
-      ["LinkedIn", "https://www.linkedin.com/in/sergetabedjato/"],
-      ["GitHub", "https://github.com/prodeka"],
-      ["Medium", EXTERNAL.medium],
-      ["Substack", EXTERNAL.substack],
-    ],
-  },
-  {
-    nom: "Emmanuel Titchanda YAOUTIR",
-    role: "CTO",
-    texte: "Responsable du produit, de l'infrastructure de développement et de la mise en production.",
-    liens: [
-      ["LinkedIn", "https://www.linkedin.com/in/emmanuel-yaoutir-21513528b/"],
-      ["GitHub", "https://github.com/kyojuro2005"],
-    ],
-  },
+/** Monogramme : il remplace un portrait tant que la personne n'en a pas fourni et autorisé un. */
+function Visage({ m, className }: { m: Membre; className?: string }) {
+  if (m.portrait) return <Image src={m.portrait.src} alt={m.portrait.alt} width={640} height={800} className={cn("aspect-[4/5] w-full object-cover", className)} />;
+  return (
+    <span aria-hidden className={cn("flex items-center justify-center bg-paper-3 font-light tracking-[-0.04em] text-ink-2", className)}>
+      {m.initiales}
+    </span>
+  );
+}
+
+function Profils({ m }: { m: Membre }) {
+  return m.liens.length ? (
+    <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2" aria-label={`Profils publics de ${m.nom}`}>
+      {m.liens.map((l) => (
+        <li key={l.href}>
+          <a href={l.href} target="_blank" rel="noopener noreferrer" className="link-trace text-small text-cyan-ink">
+            {l.nom}
+          </a>
+        </li>
+      ))}
+    </ul>
+  ) : null;
+}
+
+const TRAVAIL = [
+  ["Nous partons des conditions réelles", "Une eau distribuée par intermittence, des capteurs rares, un courant qui se coupe : un calcul qui ignore ces faits donne un résultat présentable et faux."],
+  ["Rien n'est terminé sans preuve", "Une capacité n'est déclarée finie qu'avec ses essais, le résultat mesuré et la commande qui permet de le rejouer."],
+  ["Nous publions aussi ce qui a raté", "Fausses pistes, comparaisons à refaire, recherche de fuites qui échoue : nos articles le racontent, avec les chiffres."],
 ];
 
 export default function EntreprisePage() {
@@ -51,7 +69,27 @@ export default function EntreprisePage() {
         lede="IntrepidCore conçoit des logiciels de calcul pour l'ingénierie civile. Nous voulons des outils dont chaque capacité a un domaine de validité écrit, et une preuve qu'un tiers peut rejouer."
       />
 
-      <section className="py-20 md:py-28">
+      <SubNav items={SECTIONS} label="Sections de la page Entreprise" />
+
+      <section id="vision" className="py-20 md:py-28">
+        <div className="shell grid-12 gap-y-14">
+          <div className="col-span-12 lg:col-span-7">
+            <h2 className="text-small text-ink-3">Notre vision</h2>
+            <p className="mt-4 text-h2 font-light tracking-[-0.02em] text-balance">
+              Devenir la plateforme de référence de l&apos;ingénierie numérique en Afrique francophone, reconnue pour la qualité de ses outils.
+            </p>
+          </div>
+          <div className="col-span-12 self-end border-t border-ink pt-6 lg:col-span-4 lg:col-start-9">
+            <h2 className="text-small text-ink-3">Notre mission</h2>
+            <p className="mt-4 text-lede text-ink-2">
+              Donner aux ingénieurs et aux décideurs d&apos;Afrique de l&apos;Ouest des outils accessibles, pensés pour leur contexte, afin de concevoir,
+              construire et gérer des infrastructures durables.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-line py-20 md:py-28">
         <div className="shell grid-12 gap-y-12">
           <div className="col-span-12 space-y-6 text-body text-ink-2 lg:col-span-6">
             <h2 className="text-h2 font-light tracking-[-0.02em] text-ink text-balance">Pourquoi construire nos propres moteurs</h2>
@@ -61,12 +99,12 @@ export default function EntreprisePage() {
               cette capacité a été vérifiée.
             </p>
             <p>
-              Les logiciels libres reconnus, EPANET, CalculiX, code_aster et Gmsh, restent nos références : nous comparons notre calcul au leur, et
-              nous publions les écarts. Ils ne sont pas livrés dans l&apos;installation standard de LCPI ; ils servent à part, comme outils de
+              Les logiciels libres reconnus, EPANET, CalculiX, code_aster et Gmsh, restent nos références : nous comparons notre calcul au leur, et
+              nous publions les écarts. Ils ne sont pas livrés dans l&apos;installation standard de LCPI ; ils servent à part, comme outils de
               contrôle.
             </p>
             <p>
-              ICES, notre second produit, est un standard ouvert : il permet à un bailleur, un bureau de contrôle ou un régulateur de vérifier
+              ICES, notre second produit, est un standard ouvert : il permet à un bailleur, un bureau de contrôle ou un régulateur de vérifier
               qu&apos;une note de calcul n&apos;a pas changé depuis sa signature, sans dépendre de la parole de son auteur.
             </p>
           </div>
@@ -84,66 +122,131 @@ export default function EntreprisePage() {
         </div>
       </section>
 
-      <section id="methode" className="bg-paper-2 py-20 md:py-28">
+      <section id="principes" className="bg-paper-2 py-20 md:py-28">
+        <div className="shell">
+          <SectionHead title="Nos principes d'ingénierie" frappe>
+            <p>Quatre règles, les mêmes pour chaque module. Elles coûtent du temps et nous les gardons.</p>
+          </SectionHead>
+          <ol className="grid-12 gap-y-px">
+            {REGLES.map(([t, d], i) => (
+              <li key={t} className={cn("col-span-12 border-t border-line-strong py-8 md:col-span-6", i % 2 ? "md:pl-8" : "md:pr-8")}>
+                <h3 className="text-h3 font-light tracking-[-0.015em] text-balance">{t}</h3>
+                <p className="mt-3 max-w-[52ch] text-body text-ink-2">{d}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section id="equipe" className="scroll-mt-12 py-20 md:py-28">
+        <div className="shell">
+          <SectionHead title="Les personnes qui construisent IntrepidCore" frappe>
+            <p>Deux cofondateurs, une responsabilité technique et une responsabilité financière. Une petite équipe, où chacun répond de ce qu&apos;il livre.</p>
+          </SectionHead>
+
+          <h3 id="fondateurs" className="text-small text-ink-3">Les fondateurs</h3>
+          <ul className="mt-5 grid-12 gap-y-14">
+            {FONDATEURS.map((m, i) => (
+              <li key={m.id} className={cn("col-span-12 grid gap-6 sm:grid-cols-[9rem_1fr] md:gap-8 lg:col-span-6", i ? "lg:pl-4" : "lg:pr-4")}>
+                <Visage m={m} className="aspect-[4/5] w-28 text-h1 sm:w-full" />
+                <div className="border-t border-ink pt-5">
+                  <h4 className="text-h3 font-light tracking-[-0.015em] text-balance">{m.nom}</h4>
+                  <p className="mt-2 text-small text-ink">Cofondateur</p>
+                  <p className="text-small text-ink-3">{m.fonction}</p>
+                  <p className="mt-4 text-body text-ink-2">{m.contribution}</p>
+                  <Profils m={m} />
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <h3 className="mt-20 text-small text-ink-3">L&apos;équipe</h3>
+          <ul className="mt-5 border-t border-ink">
+            {MEMBRES.map((m) => (
+              <li key={m.id} className="grid-12 items-baseline gap-y-3 border-b border-line py-8">
+                <div className="col-span-12 lg:col-span-5">
+                  <h4 className="text-h3 font-light tracking-[-0.015em] text-balance">{m.nom ?? m.fonction}</h4>
+                  {m.nom ? <p className="mt-1 text-small text-ink-3">{m.fonction}</p> : null}
+                </div>
+                <div className="col-span-12 lg:col-span-6 lg:col-start-7">
+                  <p className="max-w-[56ch] text-body text-ink-2">{m.contribution}</p>
+                  <Profils m={m} />
+                </div>
+              </li>
+            ))}
+          </ul>
+          {MEMBRES.some((m) => !m.nom) ? (
+            <p className="mt-5 max-w-[66ch] text-small text-ink-3">Nous publions un nom, un portrait ou un profil après l&apos;accord de la personne. En attendant, sa fonction est présentée seule.</p>
+          ) : null}
+        </div>
+      </section>
+
+      <section id="travail" className="on-night bg-night py-20 text-night-ink md:py-28">
+        <div className="shell grid-12 gap-y-12">
+          <div className="col-span-12 lg:col-span-4">
+            <h2 className="text-h2 font-light tracking-[-0.02em] text-balance lg:sticky lg:top-[calc(var(--header-h)+5rem)]">Notre manière de travailler</h2>
+          </div>
+          <ul className="col-span-12 lg:col-span-7 lg:col-start-6">
+            {TRAVAIL.map(([t, d]) => (
+              <li key={t} className="border-t border-night-line py-8">
+                <h3 className="text-h3 font-light tracking-[-0.015em] text-balance">{t}</h3>
+                <p className="mt-3 max-w-[60ch] text-body text-night-ink-2">{d}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="methode" className="py-20 md:py-28">
         <div className="shell">
           <SectionHead title="IntrepidLab, le laboratoire qui prouve avant que le logiciel promette">
             <p>
-              IntrepidLab met au point les méthodes de calcul et les prouve ; LCPI ne les embarque qu&apos;ensuite. Le 31 octobre 2026, il a lancé
-              deux programmes : Intrepid Hydraulic Intelligence pour les réseaux d&apos;eau et Intrepid Structural Mechanics pour les structures.
+              IntrepidLab met au point les méthodes de calcul et les prouve ; LCPI ne les embarque qu&apos;ensuite. Le 31 octobre 2026, il a lancé
+              deux programmes : Intrepid Hydraulic Intelligence pour les réseaux d&apos;eau et Intrepid Structural Mechanics pour les structures.
             </p>
           </SectionHead>
-          <ul className="grid-12 gap-y-8">
-            {REGLES.map(([t, d]) => (
-              <li key={t} className="col-span-12 border-t border-line-strong pt-6 sm:col-span-6 lg:col-span-3 lg:pr-4">
-                <h3 className="text-h4 font-normal">{t}</h3>
-                <p className="mt-3 text-small text-ink-2">{d}</p>
+          <div className="grid-12 gap-y-10">
+            <p className="col-span-12 text-body text-ink-2 lg:col-span-6">
+              Une méthode passe du laboratoire au logiciel avec son statut, jamais sans. Aucune n&apos;est encore approuvée : l&apos;approbation demande que
+              nos mesures soient refaites par une autre personne, sur une autre machine.
+            </p>
+            <ul className="col-span-12 space-y-3 lg:col-span-4 lg:col-start-9">
+              <li>
+                <TextLink href="/confiance">Nos mesures et nos limites</TextLink>
               </li>
-            ))}
-          </ul>
-          <p className="mt-12 max-w-[66ch] text-body text-ink-2">
-            Le vocabulaire de nos statuts est fixe : une capacité est implémentée, testée, qualifiée, expérimentale, partielle ou prévue. Aucune
-            n&apos;est encore approuvée : l&apos;approbation demande que nos mesures soient refaites par une autre personne, sur une autre machine.
-          </p>
-        </div>
-      </section>
-
-      <section className="py-20 md:py-28">
-        <div className="shell">
-          <SectionHead title="Les fondateurs" id="fondateurs">
-            <p>IntrepidCore est porté par deux cofondateurs, à Lomé.</p>
-          </SectionHead>
-          <ul className="grid-12 gap-y-8">
-            {FONDATEURS.map((f) => (
-              <li key={f.nom} className="col-span-12 border-t border-ink pt-6 md:col-span-6">
-                <h3 className="text-h3 font-light tracking-[-0.015em]">{f.nom}</h3>
-                <p className="mt-1 text-small text-ink-3">{f.role}</p>
-                <p className="mt-4 max-w-[48ch] text-body text-ink-2">{f.texte}</p>
-                <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2" aria-label={`Profils publics de ${f.nom}`}>
-                  {f.liens.map(([label, href]) => (
-                    <li key={href}>
-                      <a href={href} target="_blank" rel="noopener noreferrer" className="link-trace text-small text-cyan-ink">
-                        {label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+              <li>
+                <TextLink href="/publications">Nos publications</TextLink>
               </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="border-t border-line bg-paper-2 py-16 md:py-20">
-        <div className="shell flex flex-wrap items-end justify-between gap-8">
-          <div>
-            <h2 className="text-h2 font-light tracking-[-0.02em]">Suivre notre travail</h2>
-            <div className="mt-5 flex flex-wrap gap-x-8 gap-y-3">
-              <TextLink href="/publications">Lire nos publications</TextLink>
-              <TextLink href="/en-developpement">Ce que nous étudions</TextLink>
-              <TextLink href={EXTERNAL.linkedin}>Page LinkedIn</TextLink>
-            </div>
+              <li>
+                <TextLink href="/en-developpement">Ce que nous étudions</TextLink>
+              </li>
+            </ul>
           </div>
-          <ButtonLink href="/contact">Nous écrire</ButtonLink>
+        </div>
+      </section>
+
+      <section id="rejoindre" className="border-t border-line bg-paper-2 py-20 md:py-28">
+        <div className="shell grid-12 gap-y-10">
+          <div className="col-span-12 lg:col-span-6">
+            <h2 className="text-h2 font-light tracking-[-0.02em]">Rejoindre l&apos;équipe</h2>
+            {POSTES.length ? (
+              <p className="mt-5 max-w-[52ch] text-body text-ink-2">
+                {POSTES.length > 1 ? `${POSTES.length} postes sont ouverts.` : "Un poste est ouvert."} Chaque offre dit la mission, les conditions et les étapes.
+              </p>
+            ) : (
+              <p className="mt-5 max-w-[52ch] text-body text-ink-2">
+                Aucun poste n&apos;est ouvert aujourd&apos;hui. Les prochains seront annoncés ici et sur notre page LinkedIn, avec la mission et les conditions.
+              </p>
+            )}
+          </div>
+          <div className="col-span-12 self-end lg:col-span-5 lg:col-start-8">
+            <ButtonPair>
+              {POSTES.length ? <ButtonLink href="/carrieres">Voir les postes</ButtonLink> : <ButtonLink href={EXTERNAL.linkedin} external>Suivre sur LinkedIn</ButtonLink>}
+              <ButtonLink href="/partenaires" variant="line">
+                Travailler en partenariat
+              </ButtonLink>
+            </ButtonPair>
+          </div>
         </div>
       </section>
     </>

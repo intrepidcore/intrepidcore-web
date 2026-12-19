@@ -20,7 +20,8 @@ import { SYMBOL_PATHS, SYMBOL_VIEWBOX } from "./symbol-paths";
  */
 type Phase = "in" | "hold" | "out" | null;
 
-const MARK_VIEWBOX = SYMBOL_VIEWBOX.split(" ").map(Number).map((v, i) => (i < 2 ? v - 3 : v + 6)).join(" ");
+// La silhouette dépasse de 0,4 unité le cadre du logo à droite : une unité de marge de ce côté.
+const MARK_VIEWBOX = SYMBOL_VIEWBOX.split(" ").map(Number).map((v, i) => [v - 3, v - 3, v + 7, v + 6][i]).join(" ");
 
 function Mark() {
   return (
@@ -29,7 +30,7 @@ function Mark() {
     <svg
       viewBox={MARK_VIEWBOX}
       className="pt-mark w-auto text-cyan"
-      style={{ height: "min(100svh, calc(100vw * 246 / 229))" }}
+      style={{ height: "min(100svh, calc(100vw * 246 / 230))" }}
       aria-hidden
     >
       {SYMBOL_PATHS.map((d, i) => (

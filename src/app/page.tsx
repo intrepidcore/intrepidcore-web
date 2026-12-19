@@ -6,7 +6,7 @@ import { HeroMedia } from "@/components/hero/HeroMedia";
 import { IcesSeal } from "@/components/diagrams/IcesSeal";
 import { TypeText } from "@/components/motion/TypeText";
 import { ModuleCards } from "@/components/modules/ModuleCards";
-import { ButtonLink, CtaBlocks, Screen, SectionHead, TextLink, ButtonPair } from "@/components/ui/primitives";
+import { ButtonLink, CtaBlocks, IndexRow, Screen, SectionHead, TextLink, ButtonPair } from "@/components/ui/primitives";
 import { ARTICLES, formatDate } from "@/lib/publications";
 import { EXTERNAL } from "@/lib/site";
 
@@ -39,15 +39,15 @@ const CAROUSEL = ARTICLES.filter((a) => a.reproduced).map((a) => ({
 const METHODE = [
   {
     titre: "Le protocole s'écrit avant le code",
-    texte: "Ce qu'on mesure, contre quelle référence et avec quelle tolérance : tout est fixé avant de lancer la mesure, pour qu'un résultat ne puisse pas choisir son propre seuil.",
+    texte: "Ce qu'on mesure, contre quelle référence et avec quelle tolérance : tout est fixé avant de lancer la mesure, pour qu'un résultat ne puisse pas choisir son propre seuil.",
   },
   {
     titre: "Chaque capacité affronte une référence",
-    texte: "Une solution exacte, un cas publié et un logiciel de référence reconnu : EPANET pour les réseaux d'eau, CalculiX et code_aster pour les structures, Gmsh pour le maillage.",
+    texte: "Une solution exacte, un cas publié et un logiciel de référence reconnu : EPANET pour les réseaux d'eau, CalculiX et code_aster pour les structures, Gmsh pour le maillage.",
   },
   {
     titre: "Les écarts et les échecs sont publiés",
-    texte: "Une capacité porte un statut écrit : implémentée, testée, qualifiée. Nos articles donnent les mesures, leurs dates et ce qui n'a pas marché.",
+    texte: "Une capacité porte un statut écrit : implémentée, testée, qualifiée. Nos articles donnent les mesures, leurs dates et ce qui n'a pas marché.",
   },
   {
     titre: "Le logiciel ne promet que ce qui est prouvé",
@@ -114,7 +114,7 @@ export default function Home() {
                 src="/lcpi/captures/structure-3d-deplacements.webp"
                 width={1920}
                 height={1032}
-                alt="LCPI, module Structure : vue 3D d'un complexe de tours d'essai avec la légende des déplacements nodaux."
+                alt="LCPI, module Structure : vue 3D d'un complexe de tours d'essai avec la légende des déplacements nodaux."
                 sizes="(min-width: 1024px) 60vw, 100vw"
               />
               <div className="mt-6 flex items-baseline justify-between gap-6">
@@ -132,7 +132,7 @@ export default function Home() {
               <Link href="/produits/ices" className="group mt-8 block border-t border-line pt-6">
                 <TypeText as="h3" text="ICES" className="text-h3 font-light tracking-[-0.015em] transition-colors group-hover:text-cyan-ink" />
                 <p className="mt-3 text-body text-ink-2">
-                  Un standard ouvert de preuve de calcul. Le sceau atteste l&apos;intégrité du dossier et son origine ; il ne prétend pas attester la
+                  Un standard ouvert de preuve de calcul. Le sceau atteste l&apos;intégrité du dossier et son origine ; il ne prétend pas attester la
                   justesse physique du modèle.
                 </p>
                 <p className="mt-4 text-small text-ink-3">Vérificateur de référence public depuis le 5 novembre 2026.</p>
@@ -180,7 +180,7 @@ export default function Home() {
                   width={1920}
                   height={1032}
                   sizes="(min-width: 1024px) 60vw, 100vw"
-                  alt="LCPI, module Structure : voiles et dalles maillés d'un complexe de tours, avec le panneau de politique de maillage."
+                  alt="LCPI, module Structure : voiles et dalles maillés d'un complexe de tours, avec le panneau de politique de maillage."
                   className="block h-auto w-full"
                 />
               </div>
@@ -193,7 +193,7 @@ export default function Home() {
               {[
                 ["12", "types d'analyse qualifiés techniquement, contre 4 début novembre."],
                 ["151 / 162", "géométries de voiles où notre mailleur fait au moins aussi bien que Gmsh, l'arbitre de référence."],
-                ["0", "capacité approuvée à ce jour : les mesures doivent encore être refaites par une autre personne, sur une autre machine."],
+                ["0", "capacité approuvée à ce jour : les mesures doivent encore être refaites par une autre personne, sur une autre machine."],
               ].map(([v, t]) => (
                 <div key={v} className="border-t border-night-line pt-5">
                   <dt className="text-h2 font-light tabular-nums tracking-[-0.02em]">{v}</dt>
@@ -224,6 +224,21 @@ export default function Home() {
           <div className="mt-10">
             <TextLink href="/en-developpement">Nos initiatives en développement</TextLink>
           </div>
+        </div>
+      </section>
+
+      {/* Ressources : ce que l'on peut faire ici sans attendre la bêta. */}
+      <section className="border-t border-line py-20 md:py-28">
+        <div className="shell">
+          <SectionHead title="Apprendre, vérifier, construire avec nous" frappe>
+            <p>Un logiciel de calcul se juge aussi à ce qu&apos;il explique, à ce qu&apos;il prouve et à ceux qui travaillent avec lui.</p>
+          </SectionHead>
+          <ul className="border-t border-ink">
+            <IndexRow href="/university" title="IntrepidCore University" desc="Des tutoriels à suivre clavier en main, et des lectures pour comprendre les méthodes." meta="Apprendre" />
+            <IndexRow href="/documentation" title="Aide et documentation" desc="Installer, créer un projet, lancer un calcul, comprendre un message." meta="Utiliser" />
+            <IndexRow href="/confiance" title="Qualité et confiance" desc="Nos écarts avec les logiciels de référence, nos limites et ce qui manque encore." meta="Vérifier" />
+            <IndexRow href="/partenaires" title="Partenaires" desc="Écoles, bureaux d'études, laboratoires, institutions : proposer un travail commun." meta="Collaborer" />
+          </ul>
         </div>
       </section>
 
