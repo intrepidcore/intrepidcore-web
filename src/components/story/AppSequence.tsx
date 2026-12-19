@@ -13,6 +13,8 @@ import { clamp, ease, segment } from "@/lib/motion";
 export type SequenceStep = {
   /** Première image de l'étape dans la séquence à 25 images par seconde. */
   debut: number;
+  /** Vue la plus parlante de l'étape : elle figure sur la planche d'aperçus et se charge en premier. */
+  repere: number;
   titre: string;
   texte: string;
   /** Téléphone : zone de l'interface à cadrer, en fractions de l'image [x0, y0, x1, y1]. */
@@ -43,14 +45,14 @@ function useProche(ref: React.RefObject<HTMLElement | null>) {
 
 /**
  * Vues fixes de la séquence, téléchargées par petits groupes : la vue de la
- * position actuelle, puis le début de chaque étape, puis les autres, de la plus
+ * position actuelle, puis la vue repère de chaque étape, puis les autres, de la plus
  * proche à la plus lointaine. Tant que la séquence est loin de l'écran, seuls
- * les débuts d'étape se préparent. Le débit observé décide ensuite de la vidéo.
+ * les repères se préparent. Le débit observé décide ensuite de la vidéo.
  */
 function useVues(
   dossier: string,
   vues: number[],
-  debuts: number[],
+  reperes: number[],
   image: number,
   proche: boolean,
   actif: boolean,
@@ -82,7 +84,7 @@ function useVues(
       const p = position.current;
       const actuelle = vues.filter((x) => x <= p).at(-1) ?? vues[0];
       if (proximite.current && v === actuelle) return -1;
-      return Math.abs(v - p) + (debuts.includes(v) ? 0 : 1e6);
+      return Math.abs(v - p) + (reperes.includes(v) ? 0 : 1e6);
     };
     const terminer = () => {
       enVol--;
@@ -104,7 +106,7 @@ function useVues(
       }
       while (enVol < CHARGEMENTS) {
         const choix = [...attente].filter(
-          (v) => proximite.current || debuts.includes(v),
+          (v) => proximite.current || reperes.includes(v),
         );
         if (!choix.length) return;
         const v = choix.reduce((a, b) => (rang(b) < rang(a) ? b : a));
@@ -143,7 +145,7 @@ function useVues(
       relancer.current = () => {};
       window.removeEventListener("load", commencer);
     };
-  }, [actif, dossier, vues, debuts]);
+  }, [actif, dossier, vues, reperes]);
 
   return { recues, debit };
 }
@@ -236,24 +238,28 @@ export function AppSequence({
   const dossier = base.slice(0, base.lastIndexOf("/"));
   const fixe = `${dossier}/etape-${String(etape + 1).padStart(2, "0")}.webp`;
 
-  const debuts = useMemo(() => steps.map((x) => x.debut), [steps]);
+  const reperes = useMemo(() => steps.map((x) => x.repere), [steps]);
   const proche = useProche(ref);
   const { recues, debit } = useVues(
     dossier,
     vues,
-    debuts,
+    reperes,
     image,
     proche,
     !reduced,
   );
   const adresseVideo = useVideoEntiere(base, narrow, reduced ? null : debit);
 
-  // La vue la plus récente déjà reçue, sans jamais sortir de l'étape en cours.
+  // La vue reçue la plus proche de la position, sans jamais sortir de l'étape en cours.
   const finEtape = steps[etape + 1]?.debut ?? images;
   const dansEtape = vues.filter(
     (v) => v >= s.debut && v < finEtape && recues.has(v),
   );
-  const vue = dansEtape.filter((v) => v <= image).at(-1) ?? dansEtape[0];
+  const vue = dansEtape.length
+    ? dansEtape.reduce((a, b) =>
+        Math.abs(b - image) < Math.abs(a - image) ? b : a,
+      )
+    : undefined;
   const montree = reduced
     ? fixe
     : vue === undefined
@@ -265,9 +271,10 @@ export function AppSequence({
 
   // Recherche de l'image demandée, une à la fois.
   useEffect(() => {
+    // La position se retient même avant l'arrivée de la vidéo : elle s'ouvrira à la bonne image.
+    cible.current = image / fps + 0.5 / fps;
     const v = video.current;
     if (!v || reduced) return;
-    cible.current = image / fps + 0.5 / fps;
     if (enCours.current || v.readyState < 1) return;
     if (Math.abs(v.currentTime - cible.current) < 0.5 / fps) return;
     enCours.current = true;
