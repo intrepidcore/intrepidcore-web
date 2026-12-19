@@ -21,12 +21,15 @@ export function TypeText({
   as: Tag = "span",
   cadence = "nom",
   rejouerAuSurvol = false,
+  id: idTitre,
 }: {
   text: string;
   className?: string;
   as?: "span" | "h1" | "h2" | "h3";
   cadence?: "nom" | "titre";
   rejouerAuSurvol?: boolean;
+  /** Identifiant du titre, quand une section s'y réfère par aria-labelledby. */
+  id?: string;
 }) {
   const ref = useRef<HTMLElement>(null);
   // « static » : rendu serveur. La feuille de style cache déjà les caractères
@@ -90,7 +93,7 @@ export function TypeText({
   }, 0);
 
   return (
-    <Tag ref={ref as never} data-typetext={state} className={cn("inline-block", className)}>
+    <Tag ref={ref as never} id={idTitre} data-typetext={state} className={cn("inline-block", className)}>
       <span className="sr-only">{text}</span>
       {mots.map(({ m, debut }, k) => {
         if (/^\s+$/.test(m)) {

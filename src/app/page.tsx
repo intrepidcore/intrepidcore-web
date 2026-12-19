@@ -87,9 +87,7 @@ export default function Home() {
       {/* Les trois modules de LCPI : logo au repos, image au survol, une page par module. */}
       <section className="pb-20 pt-4 md:pb-28" aria-labelledby="titre-modules">
         <div className="shell flex flex-wrap items-end justify-between gap-6 pb-10 md:pb-14">
-          <h2 id="titre-modules" data-reveal="title" className="text-h2 font-light tracking-[-0.02em] text-balance">
-            Les modules de LCPI
-          </h2>
+          <TypeText as="h2" cadence="titre" id="titre-modules" text="Les modules de LCPI" className="block text-h2 font-light tracking-[-0.02em] text-balance" />
           <p className="max-w-[44ch] text-small text-ink-2">
             Trois disciplines dans un même projet, chacune avec ses moteurs et son statut de preuve publié. Choisissez un module pour le
             découvrir.
@@ -101,7 +99,7 @@ export default function Home() {
       {/* Ce que nous construisons. */}
       <section className="pb-20 md:pb-28">
         <div className="shell">
-          <SectionHead title="Deux produits, une même exigence de preuve">
+          <SectionHead title="Deux produits, une même exigence de preuve" frappe>
             <p>
               LCPI calcule. ICES permet à n&apos;importe qui de vérifier, hors ligne et gratuitement, qu&apos;un résultat n&apos;a pas changé depuis sa
               signature. Les deux reposent sur les méthodes que notre laboratoire, IntrepidLab, met au point et prouve.
