@@ -67,7 +67,7 @@ const MESURES: { module: string; objet: string; reference: string; resultat: str
   },
   {
     module: "AEP",
-    objet: "Réseau public L-Town, 289 pas de temps",
+    objet: "L-Town, réseau public, 289 pas de temps",
     reference: "EPANET",
     resultat: "Écart moyen de 0,96 mm, écart maximal de 2,87 mm sur la pression.",
     date: "Article du 2 décembre 2026",
@@ -76,7 +76,7 @@ const MESURES: { module: string; objet: string; reference: string; resultat: str
   },
   {
     module: "AEP",
-    objet: "Réseau public C-Town",
+    objet: "C-Town, réseau public",
     reference: "EPANET",
     resultat: "Écart moyen de 0,023 m, écart maximal de 0,272 m.",
     date: "Septembre 2026",
