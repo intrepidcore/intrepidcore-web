@@ -8,6 +8,7 @@ src/content/publications/articles.json.
 Le texte n'est pas réécrit : seules les balises inline sûres sont conservées.
 
 Usage : python -I scripts/import_publications.py <dossier_des_flux> <racine_du_site>
+Ajouter un seul article sans toucher aux autres : --seulement=<adresse courte>
 """
 
 import html
@@ -41,6 +42,7 @@ CATEGORIES = {
     "apprentissage-actif": "Fiabilité",
     "du-deterministe-au-stochastique": "Fiabilité",
     "trois-questions-a-poser": "Vérification",
+    "savoir-verifier-un-resultat": "Vérification",
 }
 # Adresses courtes sur le site (préfixe de l'adresse d'origine -> slug du site).
 SLUGS = {
@@ -54,6 +56,8 @@ TITRES = {
     "le-nexus-eau-energie": "Le nexus eau-énergie en Afrique exige une conception hydraulique robuste à l’intermittence de l’alimentation électrique",
     "lapprentissage-actif": "L’apprentissage actif limite le nombre de simulations nécessaires à l’évaluation de la fiabilité hydraulique",
 }
+# Articles parus en double, au même texte : seule la version Substack est reprise.
+DOUBLONS_MEDIUM = ("savoir-verifier-un-resultat",)
 # Articles dont le texte n'est pas reproduit sur le site (fiche et lien seulement).
 TEXTE_NON_REPRODUIT = {
     "du-deterministe-au-stochastique": "L'article cite un produit qui ne figure plus dans la communication ; texte consultable sur Medium.",
@@ -112,6 +116,15 @@ def best_image_url(img: Tag) -> str:
     return re.sub(r"/max/\d+/", "/max/2000/", src)
 
 
+def lier_adresses(text: str) -> str:
+    """Rend cliquables les adresses laissées en texte simple."""
+    if "<a " in text:
+        return text
+    return re.sub(
+        r"(https?://[^\s<]+)", r'<a href="\1" rel="noopener noreferrer" target="_blank">\1</a>', text
+    )
+
+
 def save_image(url: str, dest: Path) -> tuple[int, int]:
     req = urllib.request.Request(url, headers=UA)
     data = urllib.request.urlopen(req, timeout=60).read()
@@ -149,8 +162,12 @@ def parse_blocks(soup: BeautifulSoup, slug: str, site: Path, download: bool):
             elif name in ("h4", "h5", "h6"):
                 blocks.append({"type": "h3", "text": clean_inline(el)})
             elif name == "p":
-                t = clean_inline(el)
-                if t:
+                t = lier_adresses(clean_inline(el))
+                # Une ligne tout en italique juste sous une figure en est la légende.
+                legende = re.fullmatch(r"<em>((?:(?!</?em>).)+)</em>", t)
+                if legende and blocks and blocks[-1]["type"] == "figure" and not blocks[-1]["caption"]:
+                    blocks[-1]["caption"] = legende.group(1)
+                elif t:
                     blocks.append({"type": "p", "html": t})
             elif name in ("ul", "ol"):
                 items = [clean_inline(li) for li in el.find_all("li", recursive=False)]
@@ -184,6 +201,15 @@ def parse_blocks(soup: BeautifulSoup, slug: str, site: Path, download: bool):
                         "origin": best_image_url(img),
                     }
                 )
+            elif name == "div" and "youtube-wrap" in el.get("class", []):
+                # Vidéo intégrée par Substack : un lien, sans lecteur tiers ni traceur.
+                vid = re.search(r'"videoId":"([\w-]{11})"', html.unescape(el.get("data-attrs", "")))
+                if vid:
+                    lien = lier_adresses(f"https://www.youtube.com/watch?v={vid.group(1)}")
+                    if blocks and blocks[-1]["type"] == "p" and blocks[-1]["html"].rstrip().endswith(","):
+                        blocks[-1]["html"] = blocks[-1]["html"].rstrip() + " " + lien
+                    else:
+                        blocks.append({"type": "p", "html": lien})
             elif name == "div":
                 walk(el)
 
@@ -194,8 +220,13 @@ def parse_blocks(soup: BeautifulSoup, slug: str, site: Path, download: bool):
 def main():
     feeds, site = Path(sys.argv[1]), Path(sys.argv[2])
     download = "--sans-images" not in sys.argv
-    articles = []
+    seul = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--seulement=")), None)
+    out = site / "src" / "content" / "publications" / "articles.json"
+    articles = [a for a in json.loads(out.read_text(encoding="utf-8")) if a["slug"] != seul] if seul else []
+    deja = len(articles)
     for fname, source in (("medium.xml", "medium"), ("substack.xml", "substack")):
+        if seul and not (feeds / fname).exists():
+            continue
         root = ET.parse(feeds / fname).getroot()
         for it in root.iter("item"):
             title = html.unescape(it.findtext("title")).strip()
@@ -220,6 +251,10 @@ def main():
                     tail.decompose()
             else:
                 slug = url.rsplit("/p/", 1)[-1]
+            if seul and slug != seul:
+                continue
+            if source == "medium" and slug.startswith(DOUBLONS_MEDIUM):
+                continue
             key = next((k for k in CATEGORIES if slug.startswith(k)), None)
             reproduit = not any(slug.startswith(k) for k in TEXTE_NON_REPRODUIT)
             blocks = parse_blocks(soup, slug, site, download and reproduit) if reproduit else []
@@ -245,6 +280,8 @@ def main():
                     "blocks": blocks,
                 }
             )
+    if seul and len(articles) == deja:
+        sys.exit(f"article introuvable dans les flux : {seul}")
     articles.sort(key=lambda a: a["date"], reverse=True)
     norm = lambda s: re.sub(r"\W+", "", s.lower())  # noqa: E731
     for a in articles:
@@ -254,7 +291,6 @@ def main():
         b = a["blocks"]
         if b and b[0]["type"] == "h2" and norm(b[0]["text"])[:50] == norm(a["title"])[:50]:
             b.pop(0)
-    out = site / "src" / "content" / "publications" / "articles.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(articles, ensure_ascii=False, indent=1), encoding="utf-8")
     for a in articles:

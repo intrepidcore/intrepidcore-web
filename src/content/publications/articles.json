@@ -1,5 +1,201 @@
 [
  {
+  "slug": "savoir-verifier-un-resultat-compte",
+  "source": "substack",
+  "title": "Savoir vérifier un résultat compte désormais plus que savoir manier le logiciel",
+  "subtitle": "Un outil pilote déjà l'ordinateur à la voix. Un portique en béton montre ce qui reste à la charge de l'ingénieur.",
+  "date": "2026-12-19",
+  "url": "https://sergetabedjato.substack.com/p/savoir-verifier-un-resultat-compte",
+  "author": "serge TABE DJATO",
+  "category": "Vérification",
+  "readingMinutes": 5,
+  "reproduced": true,
+  "note": "",
+  "cover": "/publications/savoir-verifier-un-resultat-compte/image-01.webp",
+  "blocks": [
+   {
+    "type": "p",
+    "html": "Le 14 décembre, OpenAI a sorti Skydive. On parle à son ordinateur, et l’outil déplace la souris, ouvre les fenêtres et remplit les champs à notre place. J’ai découvert l’annonce par une vidéo de la chaîne IA et Stratégie, qui en tire une idée forte. Connaître un logiciel par cœur va perdre sa valeur, et juger un résultat que l’on n’a pas fabriqué va en prendre."
+   },
+   {
+    "type": "p",
+    "html": "Je n’ai pas essayé Skydive, et cet article n’est pas un test. Je voudrais plutôt regarder cette idée depuis mon métier, le calcul des réseaux d’eau et des structures. Un chiffre faux y finit dans du béton."
+   },
+   {
+    "type": "h2",
+    "text": "Le temps est chiffré, la justesse ne l’est pas"
+   },
+   {
+    "type": "p",
+    "html": "OpenAI a mesuré son outil sur un essai public de tâches de bureau. Il faut environ deux minutes par tâche, contre onze avec l’outil précédent de la même entreprise [1]. Le gain est net."
+   },
+   {
+    "type": "p",
+    "html": "Sur la justesse, l’annonce est plus courte. La précision est dite comparable à celle de l’outil précédent, sans taux de réussite. Ce n’est pas un reproche. C’est une information utile pour qui doit signer, parce qu’elle dit exactement quelle partie du travail n’a pas changé de mains."
+   },
+   {
+    "type": "figure",
+    "src": "/publications/savoir-verifier-un-resultat-compte/image-01.webp",
+    "width": 1600,
+    "height": 1131,
+    "alt": "",
+    "caption": "Temps et justesse dans l'annonce du 14 décembre. Source OpenAI.",
+    "origin": "https://substack-post-media.s3.amazonaws.com/public/images/b71556bb-8ab6-419d-a554-5cfb9a9767b9_2000x1414.png"
+   },
+   {
+    "type": "h2",
+    "text": "Deux résultats pour le même portique"
+   },
+   {
+    "type": "p",
+    "html": "Au début du mois, nous vérifiions le solveur de structures de LCPI, le logiciel de calcul que nous construisons à Lomé. La méthode est simple. Nous écrivons le même modèle pour CalculiX, un logiciel libre reconnu, et nous comparons les déplacements."
+   },
+   {
+    "type": "p",
+    "html": "Le premier essai était un portique en béton de 6 mètres de portée et 3 mètres de haut, encastré à ses deux pieds et poussé en tête par 100 kilonewtons. Notre solveur donnait un déplacement de 6,94 millimètres. CalculiX donnait 0,21 millimètre, soit trente fois moins."
+   },
+   {
+    "type": "p",
+    "html": "Le réflexe aurait été de croire l’outil le plus connu. L’erreur venait pourtant de la façon dont nous avions écrit le modèle de référence. Chaque barre y était décrite par un seul élément, et ce type d’élément devient alors beaucoup trop raide. Découpée en quatre, la même barre donne 6,59 millimètres. En huit, elle donne 6,94, la valeur de notre solveur."
+   },
+   {
+    "type": "figure",
+    "src": "/publications/savoir-verifier-un-resultat-compte/image-02.webp",
+    "width": 1600,
+    "height": 1131,
+    "alt": "",
+    "caption": "Portique d'essai et déplacement en tête. Mesure IntrepidLab, 3 décembre 2026.",
+    "origin": "https://substack-post-media.s3.amazonaws.com/public/images/7f2a8879-48c6-4f5f-8d65-d341015187bf_2000x1414.png"
+   },
+   {
+    "type": "h2",
+    "text": "Deux lignes de calcul à la main"
+   },
+   {
+    "type": "p",
+    "html": "Pour cet article, je suis reparti de ce portique avec une seule question en tête. Aurait-on pu écarter la valeur fausse sans aucun logiciel ? Oui, et en deux lignes."
+   },
+   {
+    "type": "p",
+    "html": "Les poteaux font 30 centimètres de côté, et le béton a un module de 30 gigapascals. On imagine d’abord une poutre infiniment rigide, qui empêche les têtes des poteaux de tourner. C’est le cas le plus raide possible, et le déplacement vaut H h³ / (24 E I), soit 5,6 millimètres. On imagine ensuite une poutre qui ne retient rien. C’est le cas le plus souple, et le déplacement vaut H h³ / (6 E I), soit 22,2 millimètres."
+   },
+   {
+    "type": "p",
+    "html": "Le vrai portique se trouve forcément entre les deux. Une valeur de 0,21 millimètre est donc impossible, et on le sait avant d’ouvrir le moindre menu. En tenant compte de la vraie poutre, de 25 centimètres sur 50, la formule classique donne 6,88 millimètres. C’est à moins d’un pour cent de notre solveur, qui compte en plus le raccourcissement des barres."
+   },
+   {
+    "type": "figure",
+    "src": "/publications/savoir-verifier-un-resultat-compte/image-03.webp",
+    "width": 1600,
+    "height": 1131,
+    "alt": "",
+    "caption": "Encadrement à la main du déplacement en tête du portique.",
+    "origin": "https://substack-post-media.s3.amazonaws.com/public/images/905d3d66-5573-416a-aed4-4f25df023ab1_2000x1414.png"
+   },
+   {
+    "type": "p",
+    "html": "Ce calcul tient au dos d’une enveloppe. Il ne remplace pas le logiciel, qui traitera un bâtiment entier quand la main s’arrête à un portique. Il donne l’ordre de grandeur, et c’est lui qui permet de dire non à un écran."
+   },
+   {
+    "type": "h2",
+    "text": "Un second avis, quand la main ne suffit plus"
+   },
+   {
+    "type": "p",
+    "html": "Sur un vrai bâtiment, aucun calcul à la main ne suit. Il faut alors un second avis, et il faut décider à l’avance quand on le demande."
+   },
+   {
+    "type": "p",
+    "html": "Nous l’avons fait pour le découpage des voiles en petits éléments, une étape que l’ingénieur ne voit presque jamais. Nous avons écrit notre propre outil, et nous l’avons comparé à Gmsh, un logiciel libre de référence [2]. Sur 162 géométries, le nôtre est au moins équivalent 151 fois. Les onze autres nous ont empêchés d’écrire que nous pouvions nous passer de Gmsh."
+   },
+   {
+    "type": "p",
+    "html": "La règle que nous avons retenue tient en peu de mots. Notre outil travaille seul dans le domaine où nous avons montré qu’il ne fait pas moins bien. En dehors, Gmsh découpe la même géométrie, le meilleur des deux résultats est gardé, et chaque défaite est notée."
+   },
+   {
+    "type": "figure",
+    "src": "/publications/savoir-verifier-un-resultat-compte/image-04.webp",
+    "width": 1600,
+    "height": 1131,
+    "alt": "",
+    "caption": "Bilan sur 162 géométries et règle de production. Mesures IntrepidLab, décembre 2026.",
+    "origin": "https://substack-post-media.s3.amazonaws.com/public/images/1699525e-a9d2-4f42-91ac-3f5f6beb3803_2000x1414.png"
+   },
+   {
+    "type": "h2",
+    "text": "Ce que l’agent change, et ce qu’il laisse"
+   },
+   {
+    "type": "p",
+    "html": "Un agent pourra lancer ces comparaisons bien plus vite que nous, et je m’en réjouis. Écrire deux fois le même modèle est long et ennuyeux. Si une machine s’en charge, nous vérifierons plus souvent."
+   },
+   {
+    "type": "p",
+    "html": "Il restera trois décisions que je ne vois pas disparaître. Penser à demander la comparaison. Savoir quel ordre de grandeur attendre. Et refuser un résultat bien présenté quand il sort du domaine possible. Aucune des trois ne s’apprend en mémorisant des raccourcis."
+   },
+   {
+    "type": "p",
+    "html": "Si vous débutez, je vous propose un exercice pour votre prochain calcul. Avant de lancer le logiciel, écrivez sur une feuille la valeur la plus basse et la valeur la plus haute que vous accepteriez. Lancez ensuite, et regardez où tombe le résultat. S’il sort de vos bornes, l’un des deux a tort, et vous allez apprendre quelque chose."
+   },
+   {
+    "type": "h2",
+    "text": "Ce que ces exemples ne prouvent pas, et comment nous le traitons"
+   },
+   {
+    "type": "p",
+    "html": "Le portique est un cas volontairement simple, et un seul cas ne qualifie pas un solveur. Nous l’avons donc suivi d’un bâtiment d’essai de 462 voiles, où l’écart médian avec CalculiX est de 0,02 % du plus grand déplacement. Ces mesures viennent d’un seul poste de travail, et un autre ingénieur de l’équipe doit encore les refaire sur une autre machine."
+   },
+   {
+    "type": "p",
+    "html": "L’encadrement à la main suppose un matériau élastique et de petits déplacements. Il dit si un résultat est plausible, il ne dit pas si l’ouvrage est bien dimensionné."
+   },
+   {
+    "type": "p",
+    "html": "Quant à Skydive, je m’appuie sur ce que son éditeur a publié. Je n’ai trouvé à ce jour aucun essai indépendant de sa justesse, et mon avis pourra changer quand il y en aura un."
+   },
+   {
+    "type": "h2",
+    "text": "Pour essayer LCPI"
+   },
+   {
+    "type": "p",
+    "html": "C’est avec cette idée que nous construisons LCPI. La personne qui signe un résultat doit pouvoir le refaire et le vérifier. Les candidatures de bêta-testeur sont ouvertes aux ingénieurs, techniciens, enseignants et étudiants en génie civil. L’essai va du 28 décembre au 28 janvier, il faut un ordinateur sous Windows, et le questionnaire prend cinq minutes. Pour candidater, c’est ici"
+   },
+   {
+    "type": "p",
+    "html": "<a href=\"https://lcpi-beta.vercel.app\" rel=\"noopener noreferrer\" target=\"_blank\">https://lcpi-beta.vercel.app</a>"
+   },
+   {
+    "type": "p",
+    "html": "Serge TABE DJATO<br>CEO Lead Vision et Architecture, IntrepidCore"
+   },
+   {
+    "type": "h2",
+    "text": "Disponibilité des données"
+   },
+   {
+    "type": "p",
+    "html": "Les mesures citées ont été faites par l’auteur pendant le développement, du 3 au 13 décembre 2026. Les données du portique figurent dans le texte, et chacun peut refaire l’encadrement à la main. Le corpus de géométries n’est pas publié à ce jour."
+   },
+   {
+    "type": "h2",
+    "text": "Références"
+   },
+   {
+    "type": "p",
+    "html": "[1] OpenAI, « Découvrez Skydive », 14 décembre 2026, <a href=\"https://openai.com/index/meet-skydive/\" rel=\"noopener noreferrer\" target=\"_blank\">https://openai.com/index/meet-skydive/</a>"
+   },
+   {
+    "type": "p",
+    "html": "[2] C. Geuzaine et J.-F. Remacle, « Gmsh, a 3-D finite element mesh generator with built-in pre- and post-processing facilities », <em>International Journal for Numerical Methods in Engineering</em>, vol. 79, n° 11, p. 1309-1331, 2009."
+   },
+   {
+    "type": "p",
+    "html": "Vidéo à l’origine de cette réflexion, chaîne IA et Stratégie, 18 décembre 2026, <a href=\"https://www.youtube.com/watch?v=U53OAsDjFXI\" rel=\"noopener noreferrer\" target=\"_blank\">https://www.youtube.com/watch?v=U53OAsDjFXI</a>"
+   }
+  ]
+ },
+ {
   "slug": "notre-solveur-de-structures-a-fini",
   "source": "substack",
   "title": "Notre solveur de structures a fini son développement, et je n'écris pas encore « approuvé »",
