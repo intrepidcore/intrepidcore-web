@@ -5,7 +5,7 @@ import { PAGES_FUTURES_OUVERTES } from "@/lib/navigation";
 import { NOUVEAUTES } from "@/lib/nouveautes";
 import { ETUDES, POSTES } from "@/lib/rubriques-futures";
 import { SITE_URL } from "@/lib/site";
-import { TUTORIELS } from "@/lib/university";
+import { TUTORIELS } from "@/lib/academy";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
@@ -22,7 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/confiance",
     "/partenaires",
     "/partenaires/devenir-partenaire",
-    "/university",
+    "/academy",
     "/documentation",
     ...PAGES_FUTURES_OUVERTES,
     "/contact",
@@ -37,7 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const suite = [
     { url: `${SITE_URL}/nouveautes`, lastModified: new Date(NOUVEAUTES[0]?.date ?? "2026-12-19") },
     ...FICHES.map((f) => ({ url: `${SITE_URL}/documentation/${f.slug}`, lastModified: new Date(f.maj) })),
-    ...TUTORIELS.map((t) => ({ url: `${SITE_URL}/university/${t.slug}`, lastModified: new Date(t.maj) })),
+    ...TUTORIELS.map((t) => ({ url: `${SITE_URL}/academy/${t.slug}`, lastModified: new Date(t.maj) })),
     ...ETUDES.map((e) => ({ url: `${SITE_URL}/etudes-de-cas/${e.slug}`, lastModified: new Date(e.date) })),
     ...POSTES.map((p) => ({ url: `${SITE_URL}/carrieres/${p.slug}`, lastModified: new Date("2026-12-19") })),
   ];

@@ -234,7 +234,7 @@ export default function Home() {
             <p>Un logiciel de calcul se juge aussi à ce qu&apos;il explique, à ce qu&apos;il prouve et à ceux qui travaillent avec lui.</p>
           </SectionHead>
           <ul className="border-t border-ink">
-            <IndexRow href="/university" title="IntrepidCore University" desc="Des tutoriels à suivre clavier en main, et des lectures pour comprendre les méthodes." meta="Apprendre" />
+            <IndexRow href="/academy" title="IntrepidCore Academy" desc="Des tutoriels à suivre clavier en main, et des lectures pour comprendre les méthodes." meta="Apprendre" />
             <IndexRow href="/documentation" title="Aide et documentation" desc="Installer, créer un projet, lancer un calcul, comprendre un message." meta="Utiliser" />
             <IndexRow href="/confiance" title="Qualité et confiance" desc="Nos écarts avec les logiciels de référence, nos limites et ce qui manque encore." meta="Vérifier" />
             <IndexRow href="/partenaires" title="Partenaires" desc="Écoles, bureaux d'études, laboratoires, institutions : proposer un travail commun." meta="Collaborer" />

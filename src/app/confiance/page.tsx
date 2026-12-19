@@ -235,7 +235,7 @@ export default function ConfiancePage() {
             </div>
           </div>
           <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
-            <TextLink href="/university/verifier-un-premier-sceau-ices">Essayer vous-même en quinze minutes</TextLink>
+            <TextLink href="/academy/verifier-un-premier-sceau-ices">Essayer vous-même en quinze minutes</TextLink>
             <TextLink href="/produits/ices">Comprendre ICES</TextLink>
             <TextLink href={EXTERNAL.icesRepo}>Dépôt public</TextLink>
           </div>

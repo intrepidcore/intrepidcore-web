@@ -4,13 +4,13 @@ import { Catalogue } from "@/components/recherche/Catalogue";
 import { ButtonLink, ButtonPair, SectionHead, TextLink } from "@/components/ui/primitives";
 import { TypeText } from "@/components/motion/TypeText";
 import { LIEN_PRODUIT, NOM_PRODUIT } from "@/lib/produits";
-import { CATALOGUE, NIVEAUX, PARCOURS, TUTORIELS } from "@/lib/university";
+import { CATALOGUE, NIVEAUX, PARCOURS, TUTORIELS } from "@/lib/academy";
 
 export const metadata: Metadata = {
-  title: { absolute: "IntrepidCore University, tutoriels et parcours techniques" },
+  title: { absolute: "IntrepidCore Academy, tutoriels et parcours techniques" },
   description: "L'espace d'apprentissage technique d'IntrepidCore : tutoriels, parcours et lectures pour apprendre LCPI, ICES et les méthodes de calcul qui les portent.",
-  alternates: { canonical: "/university" },
-  openGraph: { images: [{ url: "/og/university.png", width: 1200, height: 630, alt: "IntrepidCore University" }] },
+  alternates: { canonical: "/academy" },
+  openGraph: { images: [{ url: "/og/academy.png", width: 1200, height: 630, alt: "IntrepidCore Academy" }] },
 };
 
 /** Un parcours dessiné comme une conduite : une station par thème, pleine quand un tutoriel existe. */
@@ -34,7 +34,7 @@ function Parcours({ p }: { p: (typeof PARCOURS)[number] }) {
               <span aria-hidden className={`absolute left-0 top-1.5 h-[11px] w-[11px] lg:top-0 ${ici.length ? "bg-cyan" : "border border-night-ink-2 bg-night"}`} />
               <p className="text-small text-night-ink">{theme}</p>
               {ici.map((t) => (
-                <Link key={t.slug} href={`/university/${t.slug}`} className="mt-1 block py-1 text-small text-cyan underline underline-offset-4">
+                <Link key={t.slug} href={`/academy/${t.slug}`} className="mt-1 block py-1 text-small text-cyan underline underline-offset-4">
                   {t.titre}
                 </Link>
               ))}
@@ -46,19 +46,19 @@ function Parcours({ p }: { p: (typeof PARCOURS)[number] }) {
   );
 }
 
-export default function UniversityPage() {
+export default function AcademyPage() {
   const premier = TUTORIELS[0];
   return (
     <>
       <section className="pt-[calc(var(--header-h)+3.5rem)] md:pt-[calc(var(--header-h)+6rem)]">
         <div className="shell grid-12 gap-y-10 pb-16 md:pb-20">
           <div className="col-span-12 lg:col-span-8">
-            <TypeText as="h1" cadence="titre" text="IntrepidCore University" className="block text-h1 font-light tracking-[-0.03em] text-balance" />
+            <TypeText as="h1" cadence="titre" text="IntrepidCore Academy" className="block text-h1 font-light tracking-[-0.03em] text-balance" />
             <p className="mt-8 max-w-[52ch] text-lede text-ink-2">
               Notre espace d&apos;apprentissage technique. On y apprend à utiliser nos logiciels, et surtout à comprendre les calculs qu&apos;ils font.
             </p>
             <ButtonPair className="mt-10">
-              {premier ? <ButtonLink href={`/university/${premier.slug}`}>Commencer un tutoriel</ButtonLink> : null}
+              {premier ? <ButtonLink href={`/academy/${premier.slug}`}>Commencer un tutoriel</ButtonLink> : null}
               <ButtonLink href="#catalogue" variant="line">
                 Parcourir le catalogue
               </ButtonLink>
@@ -124,10 +124,10 @@ export default function UniversityPage() {
       <section className="py-16 md:py-20">
         <div className="shell grid-12 gap-y-10">
           <div className="col-span-12 md:col-span-6 lg:col-span-5">
-            <h2 className="text-h3 font-light tracking-[-0.015em]">Ce que University n&apos;est pas</h2>
+            <h2 className="text-h3 font-light tracking-[-0.015em]">Un espace ouvert, sans diplôme</h2>
             <p className="mt-3 max-w-[50ch] text-body text-ink-2">
-              IntrepidCore University n&apos;est pas un établissement universitaire. Elle ne délivre ni diplôme, ni certification reconnue par un État.
-              C&apos;est un espace de formation ouvert, porté par l&apos;équipe qui écrit les logiciels.
+              IntrepidCore Academy est portée par l&apos;équipe qui écrit les logiciels. Elle ne délivre ni diplôme, ni certification reconnue par un
+              État.
             </p>
           </div>
           <div className="col-span-12 md:col-span-6 lg:col-span-5 lg:col-start-8">

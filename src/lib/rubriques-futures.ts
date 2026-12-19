@@ -62,10 +62,10 @@ export const SOLUTIONS: { id: string; nom: string; besoin: string; reponses: { t
     nom: "Établissements d'enseignement",
     besoin: "Faire comprendre un calcul, pas seulement faire cliquer.",
     reponses: [
-      { texte: "Les tutoriels partent de fichiers publics que chaque étudiant peut rejouer.", href: "/university", lien: "Ouvrir IntrepidCore University" },
+      { texte: "Les tutoriels partent de fichiers publics que chaque étudiant peut rejouer.", href: "/academy", lien: "Ouvrir IntrepidCore Academy" },
       { texte: "Une collaboration se construit avec l'équipe pédagogique.", href: "/partenaires#enseignement", lien: "Voir les pistes" },
     ],
-    limite: "IntrepidCore University ne délivre pas de diplôme.",
+    limite: "IntrepidCore Academy ne délivre pas de diplôme.",
   },
   {
     id: "laboratoires",
@@ -82,7 +82,7 @@ export const SOLUTIONS: { id: string; nom: string; besoin: string; reponses: { t
     nom: "Services techniques et organismes publics",
     besoin: "Recevoir un dossier et savoir s'il est intact, sans acheter le logiciel qui l'a produit.",
     reponses: [
-      { texte: "Le vérificateur ICES est gratuit, public, et fonctionne hors ligne.", href: "/university/verifier-un-premier-sceau-ices", lien: "Suivre le tutoriel" },
+      { texte: "Le vérificateur ICES est gratuit, public, et fonctionne hors ligne.", href: "/academy/verifier-un-premier-sceau-ices", lien: "Suivre le tutoriel" },
     ],
     limite: "Un sceau n'est ni un contrôle technique ni une garantie de justesse.",
   },

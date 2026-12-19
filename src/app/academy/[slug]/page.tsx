@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { TextLink } from "@/components/ui/primitives";
 import { LIEN_PRODUIT, NOM_PRODUIT } from "@/lib/produits";
 import { formatDate } from "@/lib/publications";
-import { PARCOURS, TUTORIELS, tutorielParSlug } from "@/lib/university";
+import { PARCOURS, TUTORIELS, tutorielParSlug } from "@/lib/academy";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => TUTORIELS.map((t) => ({ slug: t.slug }));
@@ -17,8 +17,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${t.titre}, tutoriel`,
     description: t.resume,
-    alternates: { canonical: `/university/${t.slug}` },
-    openGraph: { type: "article", images: [{ url: "/og/university.png", width: 1200, height: 630, alt: "IntrepidCore University" }] },
+    alternates: { canonical: `/academy/${t.slug}` },
+    openGraph: { type: "article", images: [{ url: "/og/academy.png", width: 1200, height: 630, alt: "IntrepidCore Academy" }] },
   };
 }
 
@@ -34,11 +34,11 @@ export default async function TutorielPage({ params }: Props) {
         <div className="shell grid-12 gap-y-10">
           <div className="col-span-12 lg:col-span-8">
             <nav aria-label="Fil d'Ariane" className="text-small text-night-ink-2">
-              <Link href="/university" className="hover:text-cyan">
-                University
+              <Link href="/academy" className="hover:text-cyan">
+                Academy
               </Link>
               <span aria-hidden> / </span>
-              <Link href="/university#parcours" className="hover:text-cyan">
+              <Link href="/academy#parcours" className="hover:text-cyan">
                 {parcours.nom}
               </Link>
             </nav>
@@ -127,7 +127,7 @@ export default async function TutorielPage({ params }: Props) {
             Manipulation rejouée le {formatDate(t.maj)}. En savoir plus sur <TextLink href={LIEN_PRODUIT[t.logiciel]}>{NOM_PRODUIT[t.logiciel]}</TextLink>.
           </p>
           <div className="mt-10 grid gap-4 sm:grid-cols-2">
-            <Link href={suivant ? `/university/${suivant.slug}` : "/university#catalogue"} className="group bg-ink p-6 text-paper transition-colors hover:bg-cyan-ink">
+            <Link href={suivant ? `/academy/${suivant.slug}` : "/academy#catalogue"} className="group bg-ink p-6 text-paper transition-colors hover:bg-cyan-ink">
               <span className="text-caption text-paper/70">{suivant ? "Tutoriel suivant" : "Continuer"}</span>
               <span className="mt-2 block text-h4 font-light">{suivant ? suivant.titre : "Revenir au catalogue"}</span>
             </Link>

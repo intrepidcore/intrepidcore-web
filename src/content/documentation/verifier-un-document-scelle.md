@@ -28,4 +28,4 @@ Un vérificateur écrit en Rust donne les mêmes contrôles dans un programme au
 
 ## Pour apprendre par la pratique
 
-Le tutoriel [Vérifier un premier sceau ICES](/university/verifier-un-premier-sceau-ices) déroule la manipulation avec les fichiers d'essai publics.
+Le tutoriel [Vérifier un premier sceau ICES](/academy/verifier-un-premier-sceau-ices) déroule la manipulation avec les fichiers d'essai publics.

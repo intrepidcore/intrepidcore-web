@@ -106,7 +106,7 @@ const PRODUIT_DU_THEME: Record<string, Produit> = { Structures: "structure", Hyd
 
 export const CATALOGUE: Ressource[] = [
   ...TUTORIELS.map((t) => ({
-    href: `/university/${t.slug}`,
+    href: `/academy/${t.slug}`,
     genre: "Tutoriel" as const,
     titre: t.titre,
     resume: t.resume,

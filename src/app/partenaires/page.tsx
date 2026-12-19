@@ -21,7 +21,7 @@ const REGLES = [
 ];
 
 const ENSEIGNEMENT = [
-  ["Dès aujourd'hui", "Suivre en classe les tutoriels d'IntrepidCore University sur la preuve de calcul : les fichiers sont publics et chaque étudiant peut refaire la manipulation.", "/university", "Ouvrir University"],
+  ["Dès aujourd'hui", "Suivre en classe les tutoriels d'IntrepidCore Academy sur la preuve de calcul : les fichiers sont publics et chaque étudiant peut refaire la manipulation.", "/academy", "Ouvrir Academy"],
   ["Pour les étudiants", "L'offre Étudiant de LCPI est présentée sur la page des tarifs, avec ses conditions. Elle s'adresse à l'étudiant lui-même.", "/tarifs", "Voir l'offre"],
   ["Avec votre équipe", "Construire un travail pratique, accompagner les enseignants, écrire un exercice à partir d'un cas local. C'est l'objet d'un partenariat.", "/partenaires/devenir-partenaire?type=enseignement", "Proposer un projet"],
 ];

@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
-/** Champ de recherche commun à la documentation et à University. La touche « / » y place le curseur. */
+/** Champ de recherche commun à la documentation et à IntrepidCore Academy. La touche « / » y place le curseur. */
 export function ChampRecherche({ valeur, onChange, label, exemple, id, className }: { valeur: string; onChange: (v: string) => void; label: string; exemple: string; id: string; className?: string }) {
   const ref = useRef<HTMLInputElement>(null);
   useEffect(() => {

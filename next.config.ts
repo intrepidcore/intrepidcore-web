@@ -17,6 +17,9 @@ const nextConfig: NextConfig = {
       { source: "/produits/atlas", destination: "/", permanent: true },
       { source: "/produits/igniscore", destination: "/en-developpement#igniscore", permanent: true },
       { source: "/a-propos", destination: "/entreprise", permanent: true },
+      // Ancien nom de l'espace de formation, déjà partagé en prévisualisation.
+      { source: "/university", destination: "/academy", permanent: true },
+      { source: "/university/:slug", destination: "/academy/:slug", permanent: true },
       { source: "/lcpi", destination: "/produits/lcpi", permanent: true },
       { source: "/ices", destination: "/produits/ices", permanent: true },
     ];

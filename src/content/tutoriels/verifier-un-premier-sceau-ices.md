@@ -72,4 +72,4 @@ La date affichée est celle que déclare le signataire. Le vérificateur le rapp
 
 Relancez la commande sans la fin, à partir de `--trusted-keys`. Le vérificateur refuse : sans liste de confiance, il ne fait confiance à personne. C'est voulu.
 
-Continuez avec [Reconnaître un document modifié ou mal signé](/university/reconnaitre-un-document-modifie).
+Continuez avec [Reconnaître un document modifié ou mal signé](/academy/reconnaitre-un-document-modifie).

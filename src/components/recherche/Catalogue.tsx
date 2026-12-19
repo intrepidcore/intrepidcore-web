@@ -5,11 +5,11 @@ import { useDeferredValue, useMemo, useState } from "react";
 import { ChampRecherche, Filtres } from "@/components/recherche/Champs";
 import { NOM_PRODUIT, PRODUITS, type Produit } from "@/lib/produits";
 import { chercher } from "@/lib/recherche";
-import type { Niveau, Ressource } from "@/lib/university";
+import type { Niveau, Ressource } from "@/lib/academy";
 
 type Genre = Ressource["genre"];
 
-/** Catalogue d'IntrepidCore University : recherche, puis filtres par genre, logiciel, domaine et niveau. */
+/** Catalogue d'IntrepidCore Academy : recherche, puis filtres par genre, logiciel, domaine et niveau. */
 export function Catalogue({ ressources, niveaux }: { ressources: Ressource[]; niveaux: readonly Niveau[] }) {
   const [requete, setRequete] = useState("");
   const [genre, setGenre] = useState<Genre | null>(null);
@@ -34,7 +34,7 @@ export function Catalogue({ ressources, niveaux }: { ressources: Ressource[]; ni
     <div className="grid-12 gap-y-10">
       <div className="col-span-12 space-y-8 lg:col-span-4 xl:col-span-3">
         <div className="space-y-8 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]">
-          <ChampRecherche id="recherche-university" valeur={requete} onChange={setRequete} label="Chercher un sujet" exemple="sceau, maillage, pompe" />
+          <ChampRecherche id="recherche-academy" valeur={requete} onChange={setRequete} label="Chercher un sujet" exemple="sceau, maillage, pompe" />
           <div>
             <p className="mb-3 text-small text-ink-3">Genre</p>
             <Filtres
@@ -67,10 +67,10 @@ export function Catalogue({ ressources, niveaux }: { ressources: Ressource[]; ni
             />
           </div>
           <div>
-            <label htmlFor="domaine-university" className="text-small text-ink-3">
+            <label htmlFor="domaine-academy" className="text-small text-ink-3">
               Domaine
             </label>
-            <select id="domaine-university" value={domaine} onChange={(e) => setDomaine(e.target.value)} className="mt-3 h-12 w-full border border-line-strong bg-paper px-3 text-small">
+            <select id="domaine-academy" value={domaine} onChange={(e) => setDomaine(e.target.value)} className="mt-3 h-12 w-full border border-line-strong bg-paper px-3 text-small">
               <option value="">Tous les domaines</option>
               {domaines.map((d) => (
                 <option key={d}>{d}</option>

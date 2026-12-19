@@ -3,7 +3,7 @@
 Chaque dossier contient un fichier `_modele.md` ou un fichier de données. Un nom qui commence par un tiret bas n'est jamais publié. Le nom du fichier devient l'adresse de la page.
 
 - **Page d'aide** : `documentation/`. La rubrique se choisit parmi celles de `src/lib/documentation.ts`, qui liste aussi les sujets encore à écrire.
-- **Tutoriel** : copier `tutoriels/_modele.md`. Les vidéos, sous-titres et fichiers d'exercice vont dans `public/university/`.
+- **Tutoriel** : copier `tutoriels/_modele.md`. Les vidéos, sous-titres et fichiers d'exercice vont dans `public/academy/`.
 - **Nouveauté** : copier `nouveautes/_modele.md`, nommer le fichier `AAAA-MM-JJ-sujet.md`.
 - **Étude de cas, poste, événement** : copier le modèle du dossier. La page, l'entrée de menu et la ligne du plan du site apparaissent avec le premier contenu.
 - **Équipe** : `equipe.ts`. Aucun nom, portrait ou profil sans l'accord de la personne : ce dépôt est public.

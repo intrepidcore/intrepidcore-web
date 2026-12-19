@@ -35,9 +35,9 @@ export default function DocumentationPage() {
         <div className="shell grid-12 gap-y-10">
           <div className="col-span-12 md:col-span-6 lg:col-span-5">
             <h2 className="text-h3 font-light tracking-[-0.015em]">Vous préférez apprendre pas à pas ?</h2>
-            <p className="mt-3 max-w-[46ch] text-body text-ink-2">La documentation répond à une question. IntrepidCore University vous accompagne du début à la fin d&apos;une manipulation.</p>
-            <ButtonLink href="/university" variant="line" className="mt-6">
-              Ouvrir IntrepidCore University
+            <p className="mt-3 max-w-[46ch] text-body text-ink-2">La documentation répond à une question. IntrepidCore Academy vous accompagne du début à la fin d&apos;une manipulation.</p>
+            <ButtonLink href="/academy" variant="line" className="mt-6">
+              Ouvrir IntrepidCore Academy
             </ButtonLink>
           </div>
           <div className="col-span-12 md:col-span-6 lg:col-span-5 lg:col-start-8">

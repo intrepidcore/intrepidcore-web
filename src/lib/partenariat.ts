@@ -40,7 +40,7 @@ export const FORMES = [
     nom: "Organismes de formation",
     court: "Organisme de formation",
     texte: "Former des techniciens et des ingénieurs à un outil conçu près d'eux.",
-    ensemble: "Parcours et exercices bâtis avec IntrepidCore University.",
+    ensemble: "Parcours et exercices bâtis avec IntrepidCore Academy.",
   },
   {
     id: "distribution",
