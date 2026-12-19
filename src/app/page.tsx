@@ -65,9 +65,12 @@ export default function Home() {
         <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-paper/60 via-paper/45 to-paper/20 md:bg-gradient-to-r md:from-paper/85 md:via-paper/45 md:to-paper/0" />
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-paper to-paper/0" />
         <div className="shell relative grid-12 gap-y-8 pb-20 pt-[calc(var(--header-h)+4rem)] md:pb-28">
-          <h1 data-reveal="title" className="col-span-12 text-display font-light tracking-[-0.035em] text-balance lg:col-span-9">
-            Des logiciels de calcul que l&apos;on peut vérifier
-          </h1>
+          <TypeText
+            as="h1"
+            cadence="titre"
+            text="Des logiciels de calcul que l'on peut vérifier"
+            className="col-span-12 block text-display font-light tracking-[-0.035em] text-balance lg:col-span-9"
+          />
           <div className="col-span-12 lg:col-span-6">
             <p className="max-w-[46ch] text-lede text-ink-2">
               IntrepidCore conçoit à Lomé LCPI, un logiciel de calcul et une plateforme d&apos;ingénierie pour l&apos;eau potable,

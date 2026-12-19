@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { TYPE } from "@/lib/motion";
+import { quandDecouvert } from "@/lib/rideau";
 import { cn } from "@/lib/utils";
 
 /**
@@ -42,6 +43,7 @@ export function TypeText({
     const el = ref.current;
     if (!el) return;
     let id = 0;
+    let annuler = () => {};
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       id = requestAnimationFrame(() => setState("still"));
       return () => cancelAnimationFrame(id);
@@ -53,7 +55,8 @@ export function TypeText({
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
-          jouer();
+          // Sous l'écran du pictogramme, la frappe serait perdue : elle attend que la page soit découverte.
+          annuler = quandDecouvert(jouer);
           io.disconnect();
         }
       },
@@ -74,6 +77,7 @@ export function TypeText({
     hote?.addEventListener("focusin", rejouer);
     return () => {
       cancelAnimationFrame(id);
+      annuler();
       io.disconnect();
       hote?.removeEventListener("pointerenter", rejouer);
       hote?.removeEventListener("focusin", rejouer);
