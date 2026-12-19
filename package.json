@@ -7,12 +7,16 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "verifier": "node scripts/verifier-site.mjs"
+    "verifier": "node scripts/verifier-site.mjs",
+    "propositions": "node --env-file-if-exists=.env.local scripts/propositions.mjs"
   },
   "dependencies": {
+    "@vercel/blob": "^3.0.0",
     "clsx": "^2.1.1",
     "geist": "^1.7.2",
+    "marked": "^18.4.2",
     "next": "16.2.9",
+    "nodemailer": "^10.6.8",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "tailwind-merge": "^3.6.0"
@@ -20,6 +24,7 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",

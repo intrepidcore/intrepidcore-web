@@ -6,6 +6,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { RevealObserver } from "@/components/site/RevealObserver";
 import { BootTransition, PageTransition } from "@/components/brand/PageTransition";
+import { NAVIGATION } from "@/lib/navigation";
 import { ARTICLES, formatDate } from "@/lib/publications";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -46,7 +47,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </noscript>
         <BootTransition />
         <PageTransition />
-        <Header latest={LATEST} />
+        <Header latest={LATEST} groupes={NAVIGATION} />
         <main id="contenu" className="flex-1">
           {children}
         </main>

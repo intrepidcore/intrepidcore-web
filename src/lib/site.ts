@@ -19,82 +19,86 @@ export const EXTERNAL = {
 /** Nombre de pages du livre blanc servi, vérifié sur le fichier le 18 décembre 2026. */
 export const WHITEPAPER_PAGES = 41;
 
-export type NavLink = { label: string; href: string; note?: string; external?: boolean };
-export type NavGroup = { title: string; links: NavLink[] };
+export type NavLink = { label: string; href: string; note?: string; external?: boolean; sous?: NavLink[] };
+export type NavGroup = { id: string; title: string; texte: string; links: NavLink[] };
 
-/** Menu principal. IgnisCore et Nenist ne figurent que sous « En développement ». */
+/**
+ * Les quatre familles du site. La barre, le menu plein écran et le pied de page
+ * lisent tous cette liste. Les rubriques qui attendent un premier contenu
+ * (études de cas, carrières, événements, solutions) n'y figurent pas.
+ * IgnisCore et Nenist ne figurent que sous « En développement ».
+ */
 export const NAV: NavGroup[] = [
   {
-    title: "Produits",
+    id: "plateformes",
+    title: "Plateformes",
+    texte: "Un logiciel de calcul, un standard ouvert, et ce que nous étudions ensuite.",
     links: [
-      { label: "LCPI", href: "/produits/lcpi", note: "Calcul et plateforme d'ingénierie" },
+      {
+        label: "LCPI",
+        href: "/produits/lcpi",
+        note: "Calcul et plateforme d'ingénierie",
+        sous: [
+          { label: "AEP", href: "/produits/lcpi/aep" },
+          { label: "Structure", href: "/produits/lcpi/structure" },
+          { label: "Assainissement", href: "/produits/lcpi/assainissement" },
+        ],
+      },
       { label: "ICES", href: "/produits/ices", note: "Standard ouvert de preuve de calcul" },
       { label: "Tarifs", href: "/tarifs", note: "Offres de LCPI, par poste" },
-    ],
-  },
-  {
-    title: "Recherche",
-    links: [
-      { label: "Publications", href: "/publications", note: "Articles de Medium et de Substack" },
       { label: "En développement", href: "/en-developpement", note: "Initiatives à l'étude" },
-      { label: "Méthode IntrepidLab", href: "/entreprise#methode", note: "Comment une capacité est prouvée" },
     ],
   },
   {
-    title: "Entreprise",
+    id: "ressources",
+    title: "Ressources",
+    texte: "Apprendre, retrouver une réponse, suivre nos travaux et l'évolution des produits.",
     links: [
-      { label: "À propos", href: "/entreprise" },
-      { label: "Contact", href: "/contact" },
-      { label: "Bêta de LCPI", href: EXTERNAL.beta, external: true },
+      { label: "IntrepidCore University", href: "/university", note: "Tutoriels et parcours techniques" },
+      { label: "Aide et documentation", href: "/documentation", note: "Installer, utiliser, dépanner" },
+      { label: "Publications", href: "/publications", note: "Recherches et méthodes" },
+      { label: "Nouveautés", href: "/nouveautes", note: "Ce qui change dans les produits" },
+    ],
+  },
+  {
+    id: "partenaires",
+    title: "Partenaires",
+    texte: "Écoles, bureaux d'études, laboratoires, institutions : construire un projet commun.",
+    links: [
+      { label: "Notre écosystème", href: "/partenaires", note: "Avec qui et comment nous travaillons" },
+      { label: "Établissements d'enseignement", href: "/partenaires#enseignement", note: "Écoles et centres de formation" },
+      { label: "Devenir partenaire", href: "/partenaires/devenir-partenaire", note: "Proposer une collaboration" },
+    ],
+  },
+  {
+    id: "entreprise",
+    title: "Entreprise",
+    texte: "Une équipe d'ingénieurs à Lomé, sa méthode et sa manière de prouver.",
+    links: [
+      { label: "À propos", href: "/entreprise", note: "Vision, mission et principes" },
+      { label: "Notre équipe", href: "/entreprise#equipe", note: "Les personnes derrière les produits" },
+      { label: "Qualité et confiance", href: "/confiance", note: "Comment nous vérifions" },
+      { label: "Contact", href: "/contact", note: "Nous écrire" },
     ],
   },
 ];
 
-/** Entrées visibles dans la barre (ordinateur). */
-export const PRIMARY = [
-  { label: "LCPI", href: "/produits/lcpi" },
-  { label: "ICES", href: "/produits/ices" },
-  { label: "Tarifs", href: "/tarifs" },
-  { label: "Publications", href: "/publications" },
-  { label: "En développement", href: "/en-developpement" },
-  { label: "Entreprise", href: "/entreprise" },
+/** Groupe du pied de page qui n'apparaît pas dans la barre. */
+export const INFORMATIONS: NavLink[] = [
+  { label: "Mentions légales", href: "/mentions-legales" },
+  { label: "Confidentialité", href: "/politique-confidentialite" },
+  { label: "Cookies", href: "/politique-cookies" },
 ];
 
-export const FOOTER: NavGroup[] = [
-  {
-    title: "Produits",
-    links: [
-      { label: "LCPI", href: "/produits/lcpi" },
-      { label: "ICES", href: "/produits/ices" },
-      { label: "Tarifs de LCPI", href: "/tarifs" },
-      { label: "Livre blanc ICES (PDF)", href: EXTERNAL.whitepaper, external: true },
-      { label: "Vérificateur ICES (GitHub)", href: EXTERNAL.icesRepo, external: true },
-    ],
-  },
-  {
-    title: "Recherche",
-    links: [
-      { label: "Publications", href: "/publications" },
-      { label: "En développement", href: "/en-developpement" },
-      { label: "Medium", href: EXTERNAL.medium, external: true },
-      { label: "Substack", href: EXTERNAL.substack, external: true },
-    ],
-  },
-  {
-    title: "Entreprise",
-    links: [
-      { label: "À propos", href: "/entreprise" },
-      { label: "Contact", href: "/contact" },
-      { label: "LinkedIn", href: EXTERNAL.linkedin, external: true },
-      { label: "Bêta de LCPI", href: EXTERNAL.beta, external: true },
-    ],
-  },
-  {
-    title: "Informations",
-    links: [
-      { label: "Mentions légales", href: "/mentions-legales" },
-      { label: "Confidentialité", href: "/politique-confidentialite" },
-      { label: "Cookies", href: "/politique-cookies" },
-    ],
-  },
+export const AILLEURS: NavLink[] = [
+  { label: "LinkedIn", href: EXTERNAL.linkedin, external: true },
+  { label: "Medium", href: EXTERNAL.medium, external: true },
+  { label: "Substack", href: EXTERNAL.substack, external: true },
+  { label: "Dépôt public d'ICES", href: EXTERNAL.icesRepo, external: true },
 ];
+
+/** Une adresse est active quand on lit la page, ou l'une de ses sous-pages. Une ancre ne l'est jamais. */
+export function estActif(pathname: string, href: string) {
+  if (href.includes("#")) return false;
+  return pathname === href || pathname.startsWith(href + "/");
+}
