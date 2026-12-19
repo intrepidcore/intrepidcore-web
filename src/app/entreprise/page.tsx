@@ -163,10 +163,13 @@ export default function EntreprisePage() {
           <h3 className="mt-20 text-small text-ink-3">L&apos;équipe</h3>
           <ul className="mt-5 border-t border-ink">
             {MEMBRES.map((m) => (
-              <li key={m.id} className="grid-12 items-baseline gap-y-3 border-b border-line py-8">
-                <div className="col-span-12 lg:col-span-5">
-                  <h4 className="text-h3 font-light tracking-[-0.015em] text-balance">{m.nom ?? m.fonction}</h4>
-                  {m.nom ? <p className="mt-1 text-small text-ink-3">{m.fonction}</p> : null}
+              <li key={m.id} className="grid-12 items-center gap-y-4 border-b border-line py-8">
+                <div className="col-span-12 flex items-start gap-5 lg:col-span-5">
+                  {m.nom ? <Visage m={m} className="aspect-[4/5] w-16 shrink-0 text-h4" /> : null}
+                  <div>
+                    <h4 className="text-h3 font-light tracking-[-0.015em] text-balance">{m.nom ?? m.fonction}</h4>
+                    {m.nom ? <p className="mt-1 text-small text-ink-3">{m.fonction}</p> : null}
+                  </div>
                 </div>
                 <div className="col-span-12 lg:col-span-6 lg:col-start-7">
                   <p className="max-w-[56ch] text-body text-ink-2">{m.contribution}</p>
