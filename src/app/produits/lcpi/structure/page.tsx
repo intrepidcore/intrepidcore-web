@@ -15,6 +15,10 @@ export const metadata: Metadata = {
 
 /* Débuts d'étape dans la séquence à 25 images par seconde (index du montage). */
 const SEQUENCE_IMAGES = 3890;
+/* Vues fixes disponibles (dossier vues/) : le début de chaque étape, puis une toutes les trois secondes. */
+const SEQUENCE_VUES = [
+  0, 75, 114, 150, 225, 300, 361, 450, 536, 600, 675, 750, 825, 861, 900, 975, 1090, 1125, 1200, 1275, 1371, 1425, 1500, 1575, 1650, 1725, 1800, 1875, 1950, 2017, 2100, 2175, 2250, 2325, 2400, 2475, 2550, 2625, 2717, 2775, 2850, 2925, 3000, 3075, 3150, 3225, 3300, 3375, 3420, 3450, 3525, 3600, 3675, 3738, 3825, 3889,
+];
 const SEQUENCE: SequenceStep[] = [
   { debut: 0, titre: "Ouvrir l'atelier Structure", texte: "Depuis LCPI, le modèle de démarrage Béton armé ouvre l'assistant de projet Structure.", cadrage: [0, 0.02, 0.62, 0.5] },
   {
@@ -105,7 +109,7 @@ export default function StructurePage() {
             </p>
           </SectionHead>
         </div>
-        <AppSequence base="/lcpi/structure/sequence/structure" images={SEQUENCE_IMAGES} steps={SEQUENCE} label="Séquence enregistrée dans LCPI Structure : construire, charger, calculer et vérifier un immeuble R+1" />
+        <AppSequence base="/lcpi/structure/sequence/structure" images={SEQUENCE_IMAGES} vues={SEQUENCE_VUES} steps={SEQUENCE} label="Séquence enregistrée dans LCPI Structure : construire, charger, calculer et vérifier un immeuble R+1" />
         <p className="shell mt-4 text-caption text-ink-3">
           Séquence enregistrée dans l&apos;application LCPI native le 18 décembre 2026, à 25 images par seconde, sur un projet de démonstration.
           Montage par extraits successifs, sans accélération ni image ajoutée : chaque image est un état de l&apos;écran.

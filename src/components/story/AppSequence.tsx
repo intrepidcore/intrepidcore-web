@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- images d'étape déjà déclinées en WebP 1600 px. */
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   useIsNarrow,
   useReducedMotion,
@@ -18,26 +18,156 @@ export type SequenceStep = {
   cadrage: [number, number, number, number];
 };
 
+const CHARGEMENTS = 4;
+
+/** Vrai dès que la séquence approche de l'écran : rien ne se télécharge avant. */
+function useProche(ref: React.RefObject<HTMLElement | null>) {
+  const [proche, setProche] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => e.isIntersecting && setProche(true),
+      { rootMargin: "150% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref]);
+  return proche;
+}
+
 /**
- * Séquence applicative plein écran, pilotée image par image par le défilement.
+ * Vues fixes de la séquence, téléchargées quatre par quatre : d'abord le début
+ * de chaque étape, puis les vues les plus proches de la position du lecteur.
+ */
+function useVues(
+  dossier: string,
+  vues: number[],
+  debuts: number[],
+  image: number,
+  actif: boolean,
+) {
+  const [recues, setRecues] = useState<ReadonlySet<number>>(new Set());
+  const [fini, setFini] = useState(false);
+  const position = useRef(image);
+  useEffect(() => {
+    position.current = image;
+  }, [image]);
+
+  useEffect(() => {
+    if (!actif) return;
+    let arrete = false;
+    const attente = new Set(vues);
+    const essais = new Map<number, number>();
+    let enVol = 0;
+    const suivante = () => {
+      if (arrete) return;
+      if (!attente.size && !enVol) setFini(true);
+      while (enVol < CHARGEMENTS && attente.size) {
+        const rang = (v: number) =>
+          Math.abs(v - position.current) + (debuts.includes(v) ? 0 : 1e6);
+        const v = [...attente].reduce((a, b) => (rang(b) < rang(a) ? b : a));
+        attente.delete(v);
+        enVol++;
+        const im = new Image();
+        im.onload = () => {
+          enVol--;
+          if (!arrete) setRecues((r) => new Set(r).add(v));
+          suivante();
+        };
+        im.onerror = () => {
+          enVol--;
+          const n = (essais.get(v) ?? 0) + 1;
+          essais.set(v, n);
+          // Une coupure brève ne doit pas laisser un trou : trois essais, avec un délai.
+          if (n < 3)
+            window.setTimeout(() => {
+              attente.add(v);
+              suivante();
+            }, 1500 * n);
+          else suivante();
+        };
+        im.src = adresseVue(dossier, v);
+      }
+    };
+    suivante();
+    return () => {
+      arrete = true;
+    };
+  }, [actif, dossier, vues, debuts]);
+
+  return { recues, fini };
+}
+
+const adresseVue = (dossier: string, v: number) =>
+  `${dossier}/vues/${String(v).padStart(4, "0")}.webp`;
+
+/**
+ * La vidéo, reçue en entier avant d'être montrée : elle peut alors se placer
+ * sur n'importe quelle image sans attendre le réseau. Elle ne se télécharge
+ * qu'après les vues fixes, et jamais si le visiteur économise ses données.
+ */
+function useVideoEntiere(base: string, narrow: boolean, actif: boolean) {
+  const [adresse, setAdresse] = useState<string | null>(null);
+  useEffect(() => {
+    if (!actif) return;
+    const reseau = (
+      navigator as Navigator & {
+        connection?: {
+          saveData?: boolean;
+          effectiveType?: string;
+          downlink?: number;
+        };
+      }
+    ).connection;
+    if (reseau?.saveData || /2g|3g/.test(reseau?.effectiveType ?? "")) return;
+    const petite =
+      narrow ||
+      window.innerWidth * window.devicePixelRatio < 1500 ||
+      (reseau?.downlink ?? 10) < 5;
+    const arret = new AbortController();
+    let url: string | null = null;
+    fetch(`${base}-${petite ? 1280 : 1920}.mp4`, { signal: arret.signal })
+      .then((r) =>
+        r.ok ? r.blob() : Promise.reject(new Error(String(r.status))),
+      )
+      .then((b) => {
+        url = URL.createObjectURL(b);
+        setAdresse(url);
+      })
+      // Sans vidéo, les vues fixes continuent de suivre le défilement.
+      .catch(() => {});
+    return () => {
+      arret.abort();
+      setAdresse(null);
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, [base, narrow, actif]);
+  return adresse;
+}
+
+/**
+ * Séquence applicative plein écran, pilotée par le défilement.
  *
- * La vidéo n'est jamais « lue » : sa position est fixée à l'image qui correspond
- * à la progression du défilement (25 images par seconde de séquence réelle). Une
- * seule recherche à la fois ; si le défilement va plus vite que le décodage, la
- * dernière position demandée est appliquée dès que la précédente est servie.
- * Avant que la vidéo soit prête, et quand les animations sont réduites, l'image
- * fixe de l'étape en cours s'affiche.
+ * Deux couches. D'abord des vues fixes légères, une toutes les trois secondes de
+ * séquence : l'image affichée appartient toujours à l'étape décrite, même sur une
+ * connexion lente. Puis, une fois reçue en entier, la vidéo prend le relais image
+ * par image. Elle n'est jamais « lue » : sa position suit le défilement, une seule
+ * recherche à la fois. Animations réduites : une image par étape.
  */
 export function AppSequence({
   base,
   images,
+  vues,
   fps = 25,
   steps,
   label,
 }: {
-  /** Chemin sans suffixe : -1920.mp4, -1280.mp4 et les images etape-NN.webp du même dossier. */
+  /** Chemin sans suffixe : -1920.mp4, -1280.mp4, les images etape-NN.webp et le dossier vues/ à côté. */
   base: string;
   images: number;
+  /** Numéros des images disponibles en vues fixes, dans l'ordre croissant. */
+  vues: number[];
   fps?: number;
   steps: SequenceStep[];
   label: string;
@@ -48,7 +178,8 @@ export function AppSequence({
   const video = useRef<HTMLVideoElement>(null);
   const cible = useRef(0);
   const enCours = useRef(false);
-  const [pret, setPret] = useState(false);
+  // Adresse de la vidéo dont une image a déjà été affichée : elle seule peut recouvrir les vues fixes.
+  const [pret, setPret] = useState<string | null>(null);
 
   // Entrée (6 premiers % du défilement) : la scène s'élargit jusqu'au plein écran. Puis la séquence.
   const entree = ease.out(segment(progress, 0, 0.06));
@@ -58,6 +189,26 @@ export function AppSequence({
   const s = steps[etape];
   const dossier = base.slice(0, base.lastIndexOf("/"));
   const fixe = `${dossier}/etape-${String(etape + 1).padStart(2, "0")}.webp`;
+
+  const debuts = useMemo(() => steps.map((x) => x.debut), [steps]);
+  const proche = useProche(ref);
+  const { recues, fini } = useVues(
+    dossier,
+    vues,
+    debuts,
+    image,
+    proche && !reduced,
+  );
+  const adresseVideo = useVideoEntiere(base, narrow, fini && !reduced);
+
+  // La vue la plus récente déjà reçue, sans jamais sortir de l'étape en cours.
+  const finEtape = steps[etape + 1]?.debut ?? images;
+  const dansEtape = vues.filter(
+    (v) => v >= s.debut && v < finEtape && recues.has(v),
+  );
+  const vue = dansEtape.filter((v) => v <= image).at(-1) ?? dansEtape[0];
+  const montree =
+    reduced || vue === undefined ? fixe : adresseVue(dossier, vue);
 
   // Recherche de l'image demandée, une à la fois.
   useEffect(() => {
@@ -75,22 +226,24 @@ export function AppSequence({
     if (!v) return;
     const onSeeked = () => {
       enCours.current = false;
-      setPret(true);
+      setPret(adresseVideo);
       if (Math.abs(v.currentTime - cible.current) > 0.5 / fps) {
         enCours.current = true;
         v.currentTime = cible.current;
       }
     };
     const onMeta = () => {
+      enCours.current = true;
       v.currentTime = cible.current;
     };
+    enCours.current = false;
     v.addEventListener("seeked", onSeeked);
     v.addEventListener("loadedmetadata", onMeta);
     return () => {
       v.removeEventListener("seeked", onSeeked);
       v.removeEventListener("loadedmetadata", onMeta);
     };
-  }, [fps]);
+  }, [fps, adresseVideo]);
 
   // Repère d'étapes : un clic amène le défilement au début de l'étape choisie.
   const aller = (i: number) => {
@@ -173,14 +326,14 @@ export function AppSequence({
               className="absolute transition-[width,left,top] duration-700 ease-[var(--ease-out)]"
               style={calque}
             >
-              {/* Image fixe de l'étape : visible avant la vidéo, et seule visible si les animations sont réduites. */}
+              {/* Vue fixe : toujours à jour, sous la vidéo. La clé d'étape empêche de garder l'image d'une autre étape. */}
               <img
-                src={fixe}
+                key={etape}
+                src={montree}
                 alt=""
                 className="absolute inset-0 h-full w-full object-contain"
-                style={{ opacity: reduced || !pret ? 1 : 0 }}
               />
-              {reduced ? null : (
+              {reduced || !adresseVideo ? null : (
                 <video
                   ref={video}
                   muted
@@ -189,8 +342,8 @@ export function AppSequence({
                   disablePictureInPicture
                   aria-hidden
                   className="absolute inset-0 h-full w-full object-contain"
-                  style={{ opacity: pret ? 1 : 0 }}
-                  src={`${base}-${narrow ? 1280 : 1920}.mp4`}
+                  style={{ opacity: pret === adresseVideo ? 1 : 0 }}
+                  src={adresseVideo}
                 />
               )}
             </div>
