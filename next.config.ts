@@ -5,6 +5,12 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  async headers() {
+    return [
+      // Images et vidéo de la séquence Structure : gardées un mois par le navigateur. Les remplacer demande un nouveau dossier.
+      { source: "/lcpi/structure/sequence/:chemin*", headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }] },
+    ];
+  },
   async redirects() {
     return [
       // Pages retirées : on renvoie vers la page qui porte désormais le sujet.

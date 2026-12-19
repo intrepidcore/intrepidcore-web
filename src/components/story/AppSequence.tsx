@@ -2,6 +2,7 @@
 /* eslint-disable @next/next/no-img-element -- images d'étape déjà déclinées en WebP 1600 px. */
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { preload } from "react-dom";
 import {
   useIsNarrow,
   useReducedMotion,
@@ -18,7 +19,11 @@ export type SequenceStep = {
   cadrage: [number, number, number, number];
 };
 
-const CHARGEMENTS = 4;
+/** Téléchargements simultanés : peu, pour que la vue attendue ne partage pas une connexion lente. */
+const CHARGEMENTS = 3;
+/** En dessous, la vidéo arriverait trop tard et coûterait des données pour rien (Mbit/s). */
+const DEBIT_VIDEO = 4;
+const DEBIT_GRANDE_VIDEO = 12;
 
 /** Vrai dès que la séquence approche de l'écran : rien ne se télécharge avant. */
 function useProche(ref: React.RefObject<HTMLElement | null>) {
@@ -37,66 +42,110 @@ function useProche(ref: React.RefObject<HTMLElement | null>) {
 }
 
 /**
- * Vues fixes de la séquence, téléchargées quatre par quatre : d'abord le début
- * de chaque étape, puis les vues les plus proches de la position du lecteur.
+ * Vues fixes de la séquence, téléchargées par petits groupes : la vue de la
+ * position actuelle, puis le début de chaque étape, puis les autres, de la plus
+ * proche à la plus lointaine. Tant que la séquence est loin de l'écran, seuls
+ * les débuts d'étape se préparent. Le débit observé décide ensuite de la vidéo.
  */
 function useVues(
   dossier: string,
   vues: number[],
   debuts: number[],
   image: number,
+  proche: boolean,
   actif: boolean,
 ) {
   const [recues, setRecues] = useState<ReadonlySet<number>>(new Set());
-  const [fini, setFini] = useState(false);
+  /** Débit observé en Mbit/s, connu une fois toutes les vues reçues. */
+  const [debit, setDebit] = useState<number | null>(null);
   const position = useRef(image);
+  const proximite = useRef(proche);
+  const relancer = useRef<() => void>(() => {});
+
   useEffect(() => {
     position.current = image;
   }, [image]);
+  useEffect(() => {
+    proximite.current = proche;
+    if (proche) relancer.current();
+  }, [proche]);
 
   useEffect(() => {
     if (!actif) return;
     let arrete = false;
+    let enVol = 0;
     const attente = new Set(vues);
     const essais = new Map<number, number>();
-    let enVol = 0;
+    const occupation = { debut: 0, total: 0 };
+
+    const rang = (v: number) => {
+      const p = position.current;
+      const actuelle = vues.filter((x) => x <= p).at(-1) ?? vues[0];
+      if (proximite.current && v === actuelle) return -1;
+      return Math.abs(v - p) + (debuts.includes(v) ? 0 : 1e6);
+    };
+    const terminer = () => {
+      enVol--;
+      if (!enVol) occupation.total += performance.now() - occupation.debut;
+    };
     const suivante = () => {
       if (arrete) return;
-      if (!attente.size && !enVol) setFini(true);
-      while (enVol < CHARGEMENTS && attente.size) {
-        const rang = (v: number) =>
-          Math.abs(v - position.current) + (debuts.includes(v) ? 0 : 1e6);
-        const v = [...attente].reduce((a, b) => (rang(b) < rang(a) ? b : a));
+      if (!attente.size && !enVol) {
+        // Poids réel transmis ; nul si tout vient du cache, et la vidéo peut alors se charger.
+        const octets = (
+          performance.getEntriesByType(
+            "resource",
+          ) as PerformanceResourceTiming[]
+        )
+          .filter((e) => e.name.includes(`${dossier}/vues/`))
+          .reduce((t, e) => t + e.transferSize, 0);
+        setDebit(octets ? (octets * 8) / (occupation.total * 1000) : 100);
+        return;
+      }
+      while (enVol < CHARGEMENTS) {
+        const choix = [...attente].filter(
+          (v) => proximite.current || debuts.includes(v),
+        );
+        if (!choix.length) return;
+        const v = choix.reduce((a, b) => (rang(b) < rang(a) ? b : a));
         attente.delete(v);
+        if (!enVol) occupation.debut = performance.now();
         enVol++;
         const im = new Image();
         im.onload = () => {
-          enVol--;
+          terminer();
           if (!arrete) setRecues((r) => new Set(r).add(v));
           suivante();
         };
         im.onerror = () => {
-          enVol--;
+          terminer();
           const n = (essais.get(v) ?? 0) + 1;
           essais.set(v, n);
           // Une coupure brève ne doit pas laisser un trou : trois essais, avec un délai.
-          if (n < 3)
+          if (n < 3) {
             window.setTimeout(() => {
               attente.add(v);
               suivante();
             }, 1500 * n);
-          else suivante();
+          } else suivante();
         };
         im.src = adresseVue(dossier, v);
       }
     };
-    suivante();
+    relancer.current = suivante;
+
+    // Après le reste de la page : la séquence ne retarde jamais l'ouverture.
+    const commencer = () => suivante();
+    if (document.readyState === "complete" || proximite.current) commencer();
+    else window.addEventListener("load", commencer, { once: true });
     return () => {
       arrete = true;
+      relancer.current = () => {};
+      window.removeEventListener("load", commencer);
     };
   }, [actif, dossier, vues, debuts]);
 
-  return { recues, fini };
+  return { recues, debit };
 }
 
 const adresseVue = (dossier: string, v: number) =>
@@ -105,26 +154,22 @@ const adresseVue = (dossier: string, v: number) =>
 /**
  * La vidéo, reçue en entier avant d'être montrée : elle peut alors se placer
  * sur n'importe quelle image sans attendre le réseau. Elle ne se télécharge
- * qu'après les vues fixes, et jamais si le visiteur économise ses données.
+ * qu'après les vues fixes, et seulement si leur débit a montré que la connexion
+ * le permet : en dessous, les vues fixes suffisent et les données sont épargnées.
  */
-function useVideoEntiere(base: string, narrow: boolean, actif: boolean) {
+function useVideoEntiere(base: string, narrow: boolean, debit: number | null) {
   const [adresse, setAdresse] = useState<string | null>(null);
   useEffect(() => {
-    if (!actif) return;
+    if (debit === null || debit < DEBIT_VIDEO) return;
+    // Le débit annoncé par le navigateur est trop approximatif : seul compte celui mesuré sur les vues.
     const reseau = (
-      navigator as Navigator & {
-        connection?: {
-          saveData?: boolean;
-          effectiveType?: string;
-          downlink?: number;
-        };
-      }
+      navigator as Navigator & { connection?: { saveData?: boolean } }
     ).connection;
-    if (reseau?.saveData || /2g|3g/.test(reseau?.effectiveType ?? "")) return;
+    if (reseau?.saveData) return;
     const petite =
       narrow ||
       window.innerWidth * window.devicePixelRatio < 1500 ||
-      (reseau?.downlink ?? 10) < 5;
+      debit < DEBIT_GRANDE_VIDEO;
     const arret = new AbortController();
     let url: string | null = null;
     fetch(`${base}-${petite ? 1280 : 1920}.mp4`, { signal: arret.signal })
@@ -142,17 +187,18 @@ function useVideoEntiere(base: string, narrow: boolean, actif: boolean) {
       setAdresse(null);
       if (url) URL.revokeObjectURL(url);
     };
-  }, [base, narrow, actif]);
+  }, [base, narrow, debit]);
   return adresse;
 }
 
 /**
  * Séquence applicative plein écran, pilotée par le défilement.
  *
- * Deux couches. D'abord des vues fixes légères, une toutes les trois secondes de
- * séquence : l'image affichée appartient toujours à l'étape décrite, même sur une
- * connexion lente. Puis, une fois reçue en entier, la vidéo prend le relais image
- * par image. Elle n'est jamais « lue » : sa position suit le défilement, une seule
+ * Trois couches, de la plus légère à la plus lourde. Un aperçu par étape, reçu
+ * dès l'ouverture de la page. Des vues fixes nettes, une toutes les trois
+ * secondes de séquence : l'image affichée appartient toujours à l'étape décrite,
+ * même sur une connexion lente. Enfin, si le débit le permet et une fois reçue en
+ * entier, la vidéo prend le relais image par image. Elle n'est jamais « lue » : sa position suit le défilement, une seule
  * recherche à la fois. Animations réduites : une image par étape.
  */
 export function AppSequence({
@@ -192,14 +238,15 @@ export function AppSequence({
 
   const debuts = useMemo(() => steps.map((x) => x.debut), [steps]);
   const proche = useProche(ref);
-  const { recues, fini } = useVues(
+  const { recues, debit } = useVues(
     dossier,
     vues,
     debuts,
     image,
-    proche && !reduced,
+    proche,
+    !reduced,
   );
-  const adresseVideo = useVideoEntiere(base, narrow, fini && !reduced);
+  const adresseVideo = useVideoEntiere(base, narrow, reduced ? null : debit);
 
   // La vue la plus récente déjà reçue, sans jamais sortir de l'étape en cours.
   const finEtape = steps[etape + 1]?.debut ?? images;
@@ -207,8 +254,14 @@ export function AppSequence({
     (v) => v >= s.debut && v < finEtape && recues.has(v),
   );
   const vue = dansEtape.filter((v) => v <= image).at(-1) ?? dansEtape[0];
-  const montree =
-    reduced || vue === undefined ? fixe : adresseVue(dossier, vue);
+  const montree = reduced
+    ? fixe
+    : vue === undefined
+      ? null
+      : adresseVue(dossier, vue);
+  // Dix aperçus dans un seul fichier léger, demandé dès l'ouverture de la page : jamais de cadre vide.
+  const apercus = `${dossier}/apercus.webp`;
+  preload(apercus, { as: "image" });
 
   // Recherche de l'image demandée, une à la fois.
   useEffect(() => {
@@ -326,13 +379,25 @@ export function AppSequence({
               className="absolute transition-[width,left,top] duration-700 ease-[var(--ease-out)]"
               style={calque}
             >
-              {/* Vue fixe : toujours à jour, sous la vidéo. La clé d'étape empêche de garder l'image d'une autre étape. */}
-              <img
-                key={etape}
-                src={montree}
-                alt=""
-                className="absolute inset-0 h-full w-full object-contain"
+              {/* Aperçu de l'étape (planche de deux colonnes sur cinq rangs), puis la vue nette dès qu'elle est reçue. */}
+              <div
+                aria-hidden
+                className="absolute left-0 top-1/2 w-full -translate-y-1/2"
+                style={{
+                  aspectRatio: "1920 / 1032",
+                  backgroundImage: `url(${apercus})`,
+                  backgroundSize: "200% 500%",
+                  backgroundPosition: `${(etape % 2) * 100}% ${Math.floor(etape / 2) * 25}%`,
+                }}
               />
+              {montree ? (
+                <img
+                  key={etape}
+                  src={montree}
+                  alt=""
+                  className="absolute inset-0 h-full w-full object-contain"
+                />
+              ) : null}
               {reduced || !adresseVideo ? null : (
                 <video
                   ref={video}
