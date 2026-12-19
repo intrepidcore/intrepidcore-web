@@ -225,12 +225,11 @@ export function GrilleOffres() {
         {OFFRES.map((o, n) => (
           <article
             key={o.id}
-            data-rejouer
             className={cn("row-span-6 grid grid-rows-subgrid gap-y-5 pt-6", o.id === "pro" ? "border-t-2 border-cyan" : "border-t border-ink")}
             style={{ transitionDelay: `${n * 80}ms` }}
             data-reveal="lift"
           >
-            <TypeText as="h3" text={o.nom} cadence="nom" rejouerAuSurvol className="block text-[clamp(1.8rem,2.4vw,2.4rem)] font-light leading-tight tracking-[-0.02em]" />
+            <TypeText as="h3" text={o.nom} cadence="nom" className="block text-[clamp(1.8rem,2.4vw,2.4rem)] font-light leading-tight tracking-[-0.02em]" />
             <p className="text-small text-ink-2">{o.pour}</p>
             <Prix o={o} periode={periode} />
             <p className="border-t border-line pt-3 text-small">{o.postes}</p>
