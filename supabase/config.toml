@@ -1,0 +1,75 @@
+# Configuration locale de Supabase (supabase start). Le projet de test hébergé se règle dans son
+# tableau de bord ; les mêmes valeurs y sont à reporter (voir supabase/README.md).
+# Aucun secret ici : les secrets vivent dans supabase/.env (ignoré par Git) et dans les secrets
+# des Edge Functions.
+project_id = "intrepidcore-activation"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 17
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/compte/verifier", "http://localhost:3000/compte/connexion"]
+jwt_expiry = 3600
+enable_signup = true
+enable_anonymous_sign_ins = false
+minimum_password_length = 10
+password_requirements = ""
+
+[auth.email]
+# L'adresse doit être confirmée avant tout accès à la page des offres (CA4).
+enable_signup = true
+enable_confirmations = true
+double_confirm_changes = true
+# Une demande de renvoi de lien au plus par minute (page « Confirmez votre adresse »).
+max_frequency = "1m0s"
+otp_length = 6
+otp_expiry = 3600
+
+[auth.email.template.confirmation]
+subject = "Confirmez votre adresse mail IntrepidCore"
+content_path = "./templates/confirmation.html"
+
+[auth.email.template.recovery]
+subject = "Réinitialisez votre mot de passe IntrepidCore"
+content_path = "./templates/recuperation.html"
+
+[auth.email.template.email_change]
+subject = "Confirmez votre nouvelle adresse mail IntrepidCore"
+content_path = "./templates/changement_adresse.html"
+
+[auth.email.template.reauthentication]
+subject = "Votre code de confirmation IntrepidCore"
+content_path = "./templates/reauthentification.html"
+
+[auth.rate_limit]
+email_sent = 4
+sign_in_sign_ups = 30
+
+# En local, les mails partent vers la boîte de test de Supabase (http://localhost:54324).
+[inbucket]
+enabled = true
+port = 54324
+
+# Hors développement : SMTP configuré, sans fournisseur imposé (décision du cahier, point ouvert 4).
+# Les identifiants viennent de l'environnement, jamais de ce fichier.
+# [auth.email.smtp]
+# enabled = true
+# host = "env(SMTP_HOST)"
+# port = 587
+# user = "env(SMTP_USER)"
+# pass = "env(SMTP_PASS)"
+# admin_email = "env(SMTP_FROM)"
+# sender_name = "IntrepidCore"
+
+[edge_runtime]
+enabled = true
+policy = "per_worker"
