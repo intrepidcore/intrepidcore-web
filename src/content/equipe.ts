@@ -29,9 +29,10 @@ export const EQUIPE: Membre[] = [
     fondateur: true,
     nom: "Serge TABE DJATO",
     initiales: "ST",
-    accord: "Cofondateur, nom déjà public dans les conditions de la bêta",
+    accord: "Cofondateur, nom déjà public dans les conditions de la bêta ; portrait remis par Serge TABE DJATO le 20 décembre 2026",
     fonction: "CEO, Lead Vision et Architecture",
     contribution: "Conçoit l'architecture de LCPI et d'ICES, dirige la recherche d'IntrepidLab et signe les publications.",
+    portrait: { src: "/equipe/serge-tabe-djato.webp", alt: "Portrait de Serge TABE DJATO." },
     liens: [
       { nom: "LinkedIn", href: "https://www.linkedin.com/in/sergetabedjato/" },
       { nom: "GitHub", href: "https://github.com/prodeka" },
@@ -44,9 +45,10 @@ export const EQUIPE: Membre[] = [
     fondateur: true,
     nom: "Emmanuel Titchanda YAOUTIR",
     initiales: "EY",
-    accord: "Cofondateur, nom déjà public dans les conditions de la bêta",
+    accord: "Cofondateur, nom déjà public dans les conditions de la bêta ; portrait remis par Serge TABE DJATO le 20 décembre 2026",
     fonction: "CTO",
     contribution: "Responsable du produit, de l'infrastructure de développement et de la mise en production.",
+    portrait: { src: "/equipe/emmanuel-titchanda-yaoutir.webp", alt: "Portrait d'Emmanuel Titchanda YAOUTIR." },
     liens: [
       { nom: "LinkedIn", href: "https://www.linkedin.com/in/emmanuel-yaoutir-21513528b/" },
       { nom: "GitHub", href: "https://github.com/kyojuro2005" },

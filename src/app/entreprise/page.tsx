@@ -33,7 +33,7 @@ const REGLES = [
 
 /** Monogramme : il remplace un portrait tant que la personne n'en a pas fourni et autorisé un. */
 function Visage({ m, className }: { m: Membre; className?: string }) {
-  if (m.portrait) return <Image src={m.portrait.src} alt={m.portrait.alt} width={640} height={800} className={cn("aspect-[4/5] w-full object-cover", className)} />;
+  if (m.portrait) return <Image src={m.portrait.src} alt={m.portrait.alt} width={800} height={1000} sizes="11rem" className={cn("aspect-[4/5] w-full object-cover", className)} />;
   return (
     <span aria-hidden className={cn("flex items-center justify-center bg-paper-3 font-light tracking-[-0.04em] text-ink-2", className)}>
       {m.initiales}
@@ -147,8 +147,8 @@ export default function EntreprisePage() {
           <h3 id="fondateurs" className="text-small text-ink-3">Les fondateurs</h3>
           <ul className="mt-5 grid-12 gap-y-14">
             {FONDATEURS.map((m, i) => (
-              <li key={m.id} className={cn("col-span-12 grid gap-6 sm:grid-cols-[9rem_1fr] md:gap-8 lg:col-span-6", i ? "lg:pl-4" : "lg:pr-4")}>
-                <Visage m={m} className="aspect-[4/5] w-28 text-h1 sm:w-full" />
+              <li key={m.id} className={cn("col-span-12 grid gap-6 sm:grid-cols-[11rem_1fr] md:gap-8 lg:col-span-6", i ? "lg:pl-4" : "lg:pr-4")}>
+                <Visage m={m} className="aspect-[4/5] w-36 text-h1 sm:w-full" />
                 <div className="border-t border-ink pt-5">
                   <h4 className="text-h3 font-light tracking-[-0.015em] text-balance">{m.nom}</h4>
                   <p className="mt-2 text-small text-ink">Cofondateur</p>
