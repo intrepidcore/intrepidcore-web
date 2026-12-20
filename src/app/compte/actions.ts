@@ -6,6 +6,7 @@ import { paysParCode } from "@/lib/compte/pays";
 import { normaliserTelephone } from "@/lib/compte/telephone";
 import { motDePasseDivulgue, verifierMotDePasse } from "@/lib/compte/motdepasse";
 import { suivantSur } from "@/lib/compte/redirection";
+import { configSupabase } from "@/lib/supabase/env";
 import { supabaseServeur } from "@/lib/supabase/server";
 
 export type Etat = { erreur?: string; info?: string; champs?: Record<string, string> };
@@ -105,4 +106,29 @@ export async function deconnexion() {
 
 export async function adresseEnAttente(): Promise<string | null> {
   return (await cookies()).get(COOKIE_MAIL)?.value ?? null;
+}
+
+/** Starter : pas de paiement. La clé est créée et envoyée par mail par la fonction Edge, avec le jeton de l'utilisateur. */
+export async function demanderCleStarter(): Promise<Etat> {
+  const supabase = await supabaseServeur();
+  const cfg = configSupabase();
+  if (!supabase || !cfg) return { erreur: "Le service de comptes n'est pas disponible pour le moment." };
+  const { data: u } = await supabase.auth.getUser();
+  const { data: s } = await supabase.auth.getSession();
+  if (!u.user || !s.session) redirect("/compte/connexion?suivant=/compte/offres");
+  if (!u.user.email_confirmed_at) redirect("/compte/verifier");
+  let statut = 0;
+  try {
+    const r = await fetch(`${cfg.url}/functions/v1/demander-cle-starter`, {
+      method: "POST",
+      headers: { authorization: `Bearer ${s.session.access_token}`, apikey: cfg.anon },
+      signal: AbortSignal.timeout(15000),
+    });
+    statut = r.status;
+  } catch {
+    return { erreur: "Le serveur ne répond pas. Réessayez dans un instant." };
+  }
+  if (statut === 429) return { erreur: "Une clé vient d'être envoyée. Patientez une minute avant d'en demander une autre." };
+  if (statut !== 200) return { erreur: "L'envoi de la clé a échoué. Réessayez dans un instant." };
+  redirect("/compte/cle-envoyee");
 }

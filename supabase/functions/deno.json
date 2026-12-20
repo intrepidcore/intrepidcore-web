@@ -1,0 +1,7 @@
+{
+  "imports": {
+    "@noble/hashes/sha3.js": "npm:@noble/hashes@^2.5.1/sha3.js",
+    "@supabase/supabase-js": "npm:@supabase/supabase-js@^2.120.1",
+    "nodemailer": "npm:nodemailer@^6.9.16"
+  }
+}

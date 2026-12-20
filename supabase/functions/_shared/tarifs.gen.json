@@ -1,0 +1,47 @@
+{
+  "_note": "Généré par scripts/generer-tarifs-serveur.mjs depuis src/lib/tarifs.ts. Ne pas modifier à la main.",
+  "offres": {
+    "starter": {
+      "annuel": 0,
+      "mensuel": 0,
+      "parPoste": false
+    },
+    "etudiant": {
+      "annuel": 45000,
+      "mensuel": 3750,
+      "parPoste": false
+    },
+    "pro": {
+      "annuel": 180000,
+      "mensuel": 18000,
+      "parPoste": false
+    },
+    "max": {
+      "annuel": 300000,
+      "mensuel": 30000,
+      "parPoste": true
+    }
+  },
+  "limites": {
+    "starter": {
+      "aep": 50,
+      "assainissement": 15,
+      "structure": 100
+    },
+    "etudiant": {
+      "aep": 150,
+      "assainissement": 50,
+      "structure": 400
+    },
+    "pro": {
+      "aep": null,
+      "assainissement": null,
+      "structure": null
+    },
+    "max": {
+      "aep": null,
+      "assainissement": null,
+      "structure": null
+    }
+  }
+}

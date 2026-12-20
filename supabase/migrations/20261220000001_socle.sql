@@ -81,7 +81,7 @@ create table public.cles (
   periode public.periode not null,
   fin_periode timestamptz, -- null pour Starter : sans durée
   empreinte text not null unique check (empreinte ~ '^[0-9a-f]{64}$'), -- HMAC-SHA256(secret serveur, clé)
-  quatre_derniers text not null check (quatre_derniers ~ '^[2-9A-HJKMNP-Z]{4}$'),
+  quatre_derniers text not null check (quatre_derniers ~ '^[2-9A-HJ-NP-Z]{4}$'),
   statut public.statut_cle not null default 'envoyee',
   envoyee_le timestamptz not null default now(),
   expire_le timestamptz, -- expiration si jamais activée ; vidée à la première activation

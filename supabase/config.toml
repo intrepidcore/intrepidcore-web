@@ -73,3 +73,11 @@ port = 54324
 [edge_runtime]
 enabled = true
 policy = "per_worker"
+
+# LCPI n'a pas de session : la clé d'activation fait foi (cahier, section 8).
+[functions.activer]
+verify_jwt = false
+
+# Appelée par le site avec le jeton de l'utilisateur connecté, vérifié dans la fonction.
+[functions.demander-cle-starter]
+verify_jwt = false

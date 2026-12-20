@@ -1,9 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { useActionState, useState } from "react";
+import { demanderCleStarter, type Etat } from "@/app/compte/actions";
 import { OFFRE_RECOMMANDEE, POSTES_MAX_MIN, montantCommande, type Periode } from "@/lib/compte/offres";
 import { OFFRES, PERIODE_ACTIVE, fcfa, type Offre } from "@/lib/tarifs";
 import { cn } from "@/lib/utils";
+
+function BoutonStarter() {
+  const [etat, action, pending] = useActionState<Etat>(async () => demanderCleStarter(), {});
+  return (
+    <form action={action} className="mt-5">
+      {etat.erreur ? <p role="alert" className="mb-2 text-small text-[#912018]">{etat.erreur}</p> : null}
+      <button type="submit" disabled={pending} className="inline-flex h-12 w-full items-center justify-center bg-ink px-6 text-small text-paper hover:bg-cyan-ink disabled:opacity-60">
+        {pending ? "Un instant…" : "Recevoir ma clé"}
+      </button>
+    </form>
+  );
+}
 
 function Carte({ offre, periode }: { offre: Offre; periode: Periode }) {
   const [postes, setPostes] = useState(offre.parPoste ? POSTES_MAX_MIN : 1);
@@ -35,10 +48,12 @@ function Carte({ offre, periode }: { offre: Offre; periode: Periode }) {
       <ul className="mt-4 flex-1 space-y-1.5 text-small text-ink-2">
         {offre.change.map((c) => <li key={c}>{c}</li>)}
       </ul>
-      {/* La commande (Starter : envoi direct de la clé ; offres payantes : paiement) arrive aux jalons A3 et A5. */}
-      <button type="button" disabled aria-disabled className="mt-5 inline-flex h-12 items-center justify-center bg-ink px-6 text-small text-paper opacity-50">
-        {gratuit ? "Recevoir ma clé" : "Continuer vers le paiement"}
-      </button>
+      {gratuit ? <BoutonStarter /> : (
+        // Le paiement des offres payantes arrive au jalon A5.
+        <button type="button" disabled aria-disabled className="mt-5 inline-flex h-12 items-center justify-center bg-ink px-6 text-small text-paper opacity-50">
+          Continuer vers le paiement
+        </button>
+      )}
     </article>
   );
 }
