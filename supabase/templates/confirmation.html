@@ -6,8 +6,8 @@
       <p style="margin:0 0 16px;font-size:18px;font-weight:bold;color:#0b4fa8;">IntrepidCore</p>
       <p style="margin:0 0 12px;">Bonjour,</p>
       <p style="margin:0 0 20px;line-height:1.5;">Merci de vous être inscrit. Confirmez votre adresse mail pour accéder aux offres de LCPI.</p>
-      <p style="margin:0 0 20px;"><a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:12px 20px;background:#0b4fa8;color:#ffffff;text-decoration:none;border-radius:6px;font-weight:bold;">Confirmer mon adresse</a></p>
-      <p style="margin:0;font-size:13px;color:#4a5b78;">Si le bouton ne s'ouvre pas, copiez ce lien dans votre navigateur :<br>{{ .ConfirmationURL }}</p>
+      <p style="margin:0 0 20px;"><a href="{{ .SiteURL }}/compte/confirmer?token_hash={{ .TokenHash }}&amp;type=email&amp;suivant=/compte/offres" style="display:inline-block;padding:12px 20px;background:#0b4fa8;color:#ffffff;text-decoration:none;border-radius:6px;font-weight:bold;">Confirmer mon adresse</a></p>
+      <p style="margin:0;font-size:13px;color:#4a5b78;">Si le bouton ne s'ouvre pas, copiez ce lien dans votre navigateur :<br>{{ .SiteURL }}/compte/confirmer?token_hash={{ .TokenHash }}&amp;type=email&amp;suivant=/compte/offres</p>
       <p style="margin:20px 0 0;font-size:13px;line-height:1.5;color:#4a5b78;">Si vous n'êtes pas à l'origine de cette inscription, ignorez ce mail : aucun compte ne sera utilisé.</p>
       <p style="margin:20px 0 0;">L'équipe IntrepidCore</p>
     </td></tr>
