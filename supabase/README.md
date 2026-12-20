@@ -4,7 +4,7 @@ Cahier : IC-LCPI-CDC-ACTIVATION v0.2. Jamais de production ici : développement 
 test hébergé en Europe.
 
 - `migrations/` : schéma, règles d'accès aux lignes, privilèges. Se rejoue dans l'ordre.
-- `tests/` : tests SQL, chacun dans une transaction annulée. ``npm run test:db` (lit SUPABASE_DB_URL dans .env.local)`.
+- `tests/` : tests SQL, chacun dans une transaction annulée. ``npm run test:db` (lit SUPABASE_DB_URL dans .env.local) ; `npm run migrate:db` applique les migrations au projet de test`.
 - `templates/` : mails de Supabase Auth en français (confirmation, mot de passe oublié, changement d'adresse).
 - `functions/` : Edge Functions (jalons A3 à A6).
 - `config.toml` : réglages locaux. Pour le projet hébergé, reporter à la main dans le tableau de bord :

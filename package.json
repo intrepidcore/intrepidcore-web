@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
+    "migrate:db": "node --env-file-if-exists=.env.local scripts/migrate-db.mjs",
     "test:db": "node --env-file-if-exists=.env.local scripts/test-db.mjs",
     "verifier": "node scripts/verifier-site.mjs",
     "propositions": "node --env-file-if-exists=.env.local scripts/propositions.mjs"
