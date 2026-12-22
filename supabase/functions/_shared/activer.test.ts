@@ -11,7 +11,7 @@ async function monter(reponse: unknown, erreur: string | null = null) {
   const racine = await crypto.subtle.generateKey("Ed25519", true, ["sign", "verify"]);
   const em = await crypto.subtle.generateKey("Ed25519", true, ["sign", "verify"]);
   const now = Math.floor(Date.now() / 1000);
-  const certificat = await signer<Certificat>({ schema: SCHEMA_CERTIFICAT, key_id: "em-1", public_key: b64(await crypto.subtle.exportKey("raw", em.publicKey)), issuer: "r", not_before: now - 5, expires_at: now + 90 * 86400 }, "r", racine.privateKey);
+  const certificat = await signer<Certificat>({ schema: SCHEMA_CERTIFICAT, certificat_id: "c-1", cle_emission_id: "em-1", cle_emission: Buffer.from(await crypto.subtle.exportKey("raw", em.publicKey)).toString("hex"), valide_du: now - 5, valide_au: now + 90 * 86400 }, "r", racine.privateKey);
   const appels: { nom: string; params: Record<string, unknown> }[] = [];
   const deps: Deps = {
     rpc: async (nom, params) => { appels.push({ nom, params }); return { data: reponse, error: erreur ? { message: erreur } : null }; },
@@ -42,8 +42,8 @@ describe("contrat de l'API d'activation (section 8)", () => {
     const { deps, racinePub, now } = await monter(ok("pro"));
     const res = await traiterActivation(corps, "1.2.3.4", deps);
     expect(res.status).toBe(200);
-    const { licence, certificat } = res.body as { licence: Licence; certificat: Certificat };
-    expect(await verifierChaine(licence, certificat, racinePub, now)).toBe("ok");
+    const { droit: licence, certificat } = res.body as { droit: Licence; certificat: Certificat };
+    expect(await verifierChaine(licence, certificat, racinePub, "r")).toBe("ok");
     expect(licence.machine).toBe(MACHINE);
     expect(licence.tier).toBe("pro");
   });

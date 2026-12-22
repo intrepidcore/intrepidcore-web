@@ -1,4 +1,4 @@
-// Génère une racine de TEST et une clé d'émission de TEST, avec le certificat de l'une par l'autre.
+// Génère (format du noyau LCPI heo-v2.2) une racine de TEST et une clé d'émission de TEST, avec le certificat de l'une par l'autre.
 // Écrit les secrets dans supabase/.env (ignoré par Git) et la clé publique de la racine de test dans
 // supabase/test-root.public.json (publique, commitable). Ne touche jamais aux vraies clés.
 // Usage : node --experimental-strip-types scripts/generer-cles-test.mjs [--force]
@@ -20,7 +20,7 @@ const racine = await paire();
 const emission = await paire();
 const maintenant = Math.floor(Date.now() / 1000);
 const certificat = await signer(
-  { schema: SCHEMA_CERTIFICAT, key_id: "ic-test-emission-1", public_key: emission.pub, issuer: "ic-test-racine-1", not_before: maintenant, expires_at: maintenant + 90 * 86400 },
+  { schema: SCHEMA_CERTIFICAT, certificat_id: "ic-test-cert-1", cle_emission_id: "ic-test-emission-1", cle_emission: Buffer.from(emission.pub, "base64").toString("hex"), valide_du: maintenant, valide_au: maintenant + 90 * 86400 },
   "ic-test-racine-1", racine.priv,
 );
 fs.writeFileSync(env, [

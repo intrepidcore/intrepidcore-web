@@ -1,25 +1,30 @@
-// Licence signée (schéma lcpi.licence.v2) et certificat de la clé d'émission (lcpi.certificat.v1).
-// Le format reprend celui du noyau LCPI (crates/lcpi-licence : Grant, Proof) : empreinte SHA3-256 de la forme
-// canonique privée de son champ « proof », signée en Ed25519. Un champ « machine » et un « numero_copie » s'y ajoutent.
+// Licence signée (lcpi.licence.v1) et certificat de la clé d'émission (lcpi.certificat.v1), au format EXACT du noyau
+// LCPI (crates/lcpi-licence : Grant, Certificat, Licence) : empreinte SHA3-256 de la forme canonique privée de son champ
+// « proof », signée en Ed25519. Le champ « machine » lie la copie au poste. Un plafond absent (illimité) est OMIS, pas
+// mis à null : le noyau Rust re-sérialise sans les `None`, et la signature ne se vérifierait plus.
 import { sha3_256 } from "@noble/hashes/sha3.js";
 
-export const SCHEMA_LICENCE = "lcpi.licence.v2";
+export const SCHEMA_LICENCE = "lcpi.licence.v1";
+/** Version de la matrice commerciale du noyau (crates/lcpi-licence/src/matrice.json) avec laquelle on émet. */
+export const MATRICE_VERSION = 2;
 export const SCHEMA_CERTIFICAT = "lcpi.certificat.v1";
 
-export type Limites = { max_aep_nodes: number | null; max_drainage_nodes: number | null; max_struct_elements: number | null };
+export type Limites = { noeuds_aep?: number; barres_structure?: number; bassins_assainissement?: number };
 export type Preuve = { alg: "Ed25519"; key_id: string; signature: string };
 export type Licence = {
-  schema: string; grant_id: string; issuer: string;
+  schema: string; grant_id: string; serie: number; matrice_version: number; issuer: string;
   issued_at: number; not_before: number; expires_at: number; grace_days: number;
   tier: "starter" | "etudiant" | "pro" | "max";
   subject: { kind: "seat"; holder_id: string; holder_name: string; holder_email: string };
   capabilities: string[]; limits: Limites;
-  machine: string; copy_serial: number;
+  machine: string;
   proof: Preuve;
 };
 export type Certificat = {
-  schema: string; key_id: string; public_key: string; issuer: string; not_before: number; expires_at: number; proof: Preuve;
+  schema: string; certificat_id: string; cle_emission_id: string; cle_emission: string; valide_du: number; valide_au: number; proof: Preuve;
 };
+/** Fichier remis à LCPI : `{ droit, certificat }`. */
+export type Fichier = { droit: Licence; certificat: Certificat };
 
 /** Forme canonique : clés triées récursivement, JSON compact (même sortie que serde_json côté Rust pour des chaînes ASCII et des entiers). */
 export function canonique(v: unknown): string {
@@ -59,15 +64,17 @@ export async function verifierSignature(objet: { proof: Preuve }, clePubliqueB64
   }
 }
 
-/** Chaîne complète comme LCPI la vérifie : racine → certificat → licence, échéances comprises. */
-export async function verifierChaine(licence: Licence, certificat: Certificat, racinePubliqueB64: string, maintenant: number) {
+export const hexVersB64 = (h: string) => btoa(String.fromCharCode(...Uint8Array.from(h.match(/../g) ?? [], (x) => parseInt(x, 16))));
+
+/** Chaîne complète comme LCPI la vérifie : racine → certificat → licence (date d'émission dans la période du certificat). */
+export async function verifierChaine(droit: Licence, certificat: Certificat, racinePubliqueB64: string, racineId: string) {
   if (certificat.schema !== SCHEMA_CERTIFICAT) return "certificat_inconnu";
+  if (certificat.proof.key_id !== racineId) return "racine_inconnue";
   if (!(await verifierSignature(certificat, racinePubliqueB64))) return "certificat_signature";
-  if (maintenant < certificat.not_before || maintenant > certificat.expires_at) return "certificat_expire";
-  if (licence.schema !== SCHEMA_LICENCE) return "licence_inconnue";
-  if (licence.proof.key_id !== certificat.key_id) return "cle_inconnue";
-  if (!(await verifierSignature(licence, certificat.public_key))) return "licence_signature";
-  if (licence.expires_at > certificat.expires_at) return "licence_depasse_certificat";
+  if (droit.schema !== SCHEMA_LICENCE) return "licence_inconnue";
+  if (droit.proof.key_id !== certificat.cle_emission_id) return "cle_inconnue";
+  if (!(await verifierSignature(droit, hexVersB64(certificat.cle_emission)))) return "licence_signature";
+  if (droit.issued_at < certificat.valide_du || droit.issued_at > certificat.valide_au) return "certificat_echu";
   return "ok";
 }
 
@@ -79,7 +86,11 @@ export type Tarifs = {
 export const limitesDe = (t: Tarifs, offre: string): Limites => {
   const l = t.limites[offre];
   if (!l) throw new Error("offre_inconnue");
-  return { max_aep_nodes: l.aep, max_drainage_nodes: l.assainissement, max_struct_elements: l.structure };
+  const o: Limites = {};
+  if (l.aep !== null) o.noeuds_aep = l.aep;
+  if (l.structure !== null) o.barres_structure = l.structure;
+  if (l.assainissement !== null) o.bassins_assainissement = l.assainissement;
+  return o;
 };
 
 export type ResultatActivation = {
@@ -93,7 +104,9 @@ export async function construireLicence(r: ResultatActivation, machine: string, 
   const sans: Omit<Licence, "proof"> = {
     schema: SCHEMA_LICENCE,
     grant_id: `${r.poste_id}-${r.numero_copie}`,
-    issuer: "intrepidcore",
+    serie: r.numero_copie,
+    matrice_version: MATRICE_VERSION,
+    issuer: "IntrepidCore",
     issued_at: sec(r.emise_le),
     not_before: sec(r.emise_le),
     expires_at: sec(r.valide_jusqu_au),
@@ -103,7 +116,6 @@ export async function construireLicence(r: ResultatActivation, machine: string, 
     capabilities: [],
     limits: limitesDe(tarifs, r.offre),
     machine,
-    copy_serial: r.numero_copie,
   };
   return signer<Licence>(sans, emetteur.keyId, emetteur.cle);
 }

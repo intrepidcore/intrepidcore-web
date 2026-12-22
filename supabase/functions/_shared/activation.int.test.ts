@@ -46,7 +46,7 @@ describe.skipIf(!URL_BASE)("A3 sur le vrai projet de test (transaction annulée)
     const em = await crypto.subtle.generateKey("Ed25519", true, ["sign", "verify"]);
     racinePub = b64(await crypto.subtle.exportKey("raw", racine.publicKey));
     const now = Math.floor(Date.now() / 1000);
-    const certificat = await signer<Certificat>({ schema: SCHEMA_CERTIFICAT, key_id: "em-t", public_key: b64(await crypto.subtle.exportKey("raw", em.publicKey)), issuer: "r", not_before: now - 5, expires_at: now + 90 * 86400 }, "r", racine.privateKey);
+    const certificat = await signer<Certificat>({ schema: SCHEMA_CERTIFICAT, certificat_id: "c-t", cle_emission_id: "em-t", cle_emission: Buffer.from(await crypto.subtle.exportKey("raw", em.publicKey)).toString("hex"), valide_du: now - 5, valide_au: now + 90 * 86400 }, "r", racine.privateKey);
     deps = { rpc, hmacSecret: "h".repeat(40), emetteur: { keyId: "em-t", cle: em.privateKey }, certificat, tarifs: tarifs as unknown as Tarifs };
     await c.query(`insert into auth.users (id, email, raw_user_meta_data) values ($1, 'essai@intrepidcore.test',
       '{"pays":"TG","nom":"Essai","prenom":"Essai","indicatif":"+228","telephone":"+22890000077","cgu":"true"}')`, [USER]);
@@ -83,12 +83,12 @@ describe.skipIf(!URL_BASE)("A3 sur le vrai projet de test (transaction annulée)
   it("activer (200) : licence liée au poste, vérifiée jusqu'à la racine, limites Starter", async () => {
     const res = await activer(cleStarter.toLowerCase().replace(/-/g, " "));
     expect(res.status).toBe(200);
-    const { licence, certificat } = res.body as { licence: Licence; certificat: Certificat };
-    expect(await verifierChaine(licence, certificat, racinePub, Math.floor(Date.now() / 1000))).toBe("ok");
+    const { droit: licence, certificat } = res.body as { droit: Licence; certificat: Certificat };
+    expect(await verifierChaine(licence, certificat, racinePub, "r")).toBe("ok");
     expect(licence.tier).toBe("starter");
     expect(licence.machine).toBe(M1);
-    expect(licence.copy_serial).toBe(1);
-    expect(licence.limits).toEqual({ max_aep_nodes: 50, max_drainage_nodes: 15, max_struct_elements: 100 });
+    expect(licence.serie).toBe(1);
+    expect(licence.limits).toEqual({ noeuds_aep: 50, bassins_assainissement: 15, barres_structure: 100 });
     expect(licence.expires_at - licence.issued_at).toBe(60 * 86400);
     const [cle] = await sql("select statut, expire_le, activee_le is not null a from public.cles where compte_id = $1", [USER]);
     expect(cle).toMatchObject({ statut: "active", expire_le: null, a: true });
@@ -97,7 +97,7 @@ describe.skipIf(!URL_BASE)("A3 sur le vrai projet de test (transaction annulée)
   it("même poste : réactivation, numéro de copie suivant (200)", async () => {
     const res = await activer(cleStarter);
     expect(res.status).toBe(200);
-    expect((res.body.licence as Licence).copy_serial).toBe(2);
+    expect((res.body.droit as Licence).serie).toBe(2);
   });
 
   it("autre poste : 409 avec un numéro de demande valable 15 minutes, le même à la relance (CA13, première moitié)", async () => {
@@ -150,20 +150,20 @@ describe.skipIf(!URL_BASE)("A3 sur le vrai projet de test (transaction annulée)
   it("la copie ne dépasse jamais la période payée ; le mensuel dure 30 jours ; la limite du certificat est respectée", async () => {
     await emettre({ offre: "pro", periode: "annuel", finPeriode: new Date(Date.now() + 10 * 864e5) });
     const court = await activer(cleDuMail(), M2, "192.0.2.20");
-    const l1 = court.body.licence as Licence;
+    const l1 = court.body.droit as Licence;
     expect(Math.round((l1.expires_at - l1.issued_at) / 86400)).toBe(10);
-    expect(l1.limits.max_aep_nodes).toBeNull();
+    expect(l1.limits.noeuds_aep).toBeUndefined();
 
     await emettre({ offre: "max", periode: "mensuel", finPeriode: new Date(Date.now() + 100 * 864e5) });
     const m = await activer(cleDuMail(), M2, "192.0.2.21");
-    const l2 = m.body.licence as Licence;
+    const l2 = m.body.droit as Licence;
     expect(l2.tier).toBe("max");
     expect(l2.expires_at - l2.issued_at).toBe(30 * 86400);
 
     await emettre({ offre: "etudiant", periode: "annuel", finPeriode: new Date(Date.now() + 300 * 864e5) });
-    const certCourt: Deps = { ...deps, certificat: { ...deps.certificat, expires_at: Math.floor(Date.now() / 1000) + 5 * 86400 } };
+    const certCourt: Deps = { ...deps, certificat: { ...deps.certificat, valide_au: Math.floor(Date.now() / 1000) + 5 * 86400 } };
     const e = await traiterActivation({ cle: cleDuMail(), code_machine: M2, version: "0.1.0" }, "192.0.2.22", certCourt);
-    const l3 = e.body.licence as Licence;
+    const l3 = e.body.droit as Licence;
     expect(Math.round((l3.expires_at - l3.issued_at) / 86400)).toBe(5);
   });
 
@@ -179,7 +179,7 @@ describe.skipIf(!URL_BASE)("A3 sur le vrai projet de test (transaction annulée)
     expect((await activer(ancienne, M1, "192.0.2.31")).status).toBe(404);
     const re = await activer(nouvelle, M1, "192.0.2.32");
     expect(re.status).toBe(200);
-    expect((re.body.licence as Licence).copy_serial).toBe(2); // le poste déjà activé est resté, la numérotation continue
+    expect((re.body.droit as Licence).serie).toBe(2); // le poste déjà activé est resté, la numérotation continue
     expect((await activer(nouvelle, M2, "192.0.2.33")).status).toBe(409);
   });
 });

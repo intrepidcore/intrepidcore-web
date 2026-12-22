@@ -33,14 +33,14 @@ export async function traiterActivation(corps: unknown, ip: string, d: Deps): Pr
       p_machine: await sha256Hex(machine),
       p_version: version,
       p_ip: await empreinteIp(d.hmacSecret, ip),
-      p_cert_expire: new Date(d.certificat.expires_at * 1000).toISOString(),
+      p_cert_expire: new Date(d.certificat.valide_au * 1000).toISOString(),
     });
     if (error) throw new Error(error.message);
     const r = data as Record<string, unknown> & { etat: string };
     switch (r.etat) {
       case "ok": {
         const licence = await construireLicence(r as unknown as ResultatActivation, machine, d.tarifs, d.emetteur);
-        return { status: 200, body: { licence, certificat: d.certificat } };
+        return { status: 200, body: { droit: licence, certificat: d.certificat } };
       }
       case "inconnue": return { status: 404, body: { erreur: "inconnue" } };
       case "autre_poste": return { status: 409, body: { etat: "autre_poste", demande: r.demande } };
