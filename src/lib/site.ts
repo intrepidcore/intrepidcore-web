@@ -73,7 +73,7 @@ export const NAV: NavGroup[] = [
   {
     id: "entreprise",
     title: "Entreprise",
-    texte: "Une équipe d'ingénieurs à Lomé, sa méthode et sa manière de prouver.",
+    texte: "Une équipe d'ingénieurs, sa méthode et sa manière de prouver.",
     links: [
       { label: "À propos", href: "/entreprise", note: "Vision, mission et principes" },
       { label: "Notre équipe", href: "/entreprise#equipe", note: "Les personnes derrière les produits" },

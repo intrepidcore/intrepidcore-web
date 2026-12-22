@@ -19,7 +19,7 @@ const SECTIONS = [
 export const metadata: Metadata = {
   title: "À propos",
   description:
-    "L'équipe, la vision et les principes d'IntrepidCore, qui conçoit à Lomé des logiciels de calcul pour l'ingénierie civile, et son laboratoire IntrepidLab.",
+    "L'équipe, la vision et les principes d'IntrepidCore, qui conçoit des logiciels de calcul pour l'ingénierie civile, et son laboratoire IntrepidLab.",
   alternates: { canonical: "/entreprise" },
   openGraph: { images: [{ url: "/og/entreprise.png", width: 1200, height: 630, alt: "IntrepidCore" }] },
 };
@@ -65,7 +65,7 @@ export default function EntreprisePage() {
   return (
     <>
       <PageIntro
-        title="Une jeune équipe d'ingénieurs, à Lomé, qui construit ses propres moteurs de calcul"
+        title="Une jeune équipe d'ingénieurs qui construit ses propres moteurs de calcul"
         lede="IntrepidCore conçoit des logiciels de calcul pour l'ingénierie civile. Nous voulons des outils dont chaque capacité a un domaine de validité écrit, et une preuve qu'un tiers peut rejouer."
       />
 

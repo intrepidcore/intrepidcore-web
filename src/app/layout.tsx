@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: "%s | IntrepidCore",
   },
   description:
-    "IntrepidCore conçoit à Lomé LCPI, logiciel de calcul et plateforme d'ingénierie pour l'eau potable, l'assainissement et les structures, et ICES, standard ouvert de preuve de calcul.",
+    "IntrepidCore conçoit LCPI, logiciel de calcul et plateforme d'ingénierie pour l'eau potable, l'assainissement et les structures, et ICES, standard ouvert de preuve de calcul.",
   applicationName: SITE_NAME,
   openGraph: {
     type: "website",

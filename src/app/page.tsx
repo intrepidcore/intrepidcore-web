@@ -73,7 +73,7 @@ export default function Home() {
           />
           <div className="col-span-12 lg:col-span-6">
             <p className="max-w-[46ch] text-lede text-ink-2">
-              IntrepidCore conçoit à Lomé LCPI, un logiciel de calcul et une plateforme d&apos;ingénierie pour l&apos;eau potable,
+              IntrepidCore conçoit LCPI, un logiciel de calcul et une plateforme d&apos;ingénierie pour l&apos;eau potable,
               l&apos;assainissement et les structures, et ICES, un standard ouvert qui permet de contrôler une note de calcul sans dépendre de la
               parole de son auteur.
             </p>

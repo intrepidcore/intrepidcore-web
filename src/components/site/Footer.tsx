@@ -25,7 +25,7 @@ export function Footer() {
           <div className="col-span-12 lg:col-span-6">
             <Logo tone="sombre" className="h-[28px] w-auto" />
             <p className="mt-6 max-w-[36ch] text-h4 font-light text-night-ink-2">
-              Logiciels de calcul pour l&apos;ingénierie civile, conçus à Lomé, prouvés avant d&apos;être promis.
+              Logiciels de calcul pour l&apos;ingénierie civile, prouvés avant d&apos;être promis.
             </p>
           </div>
           <ul className="col-span-12 grid gap-3 sm:grid-cols-2 lg:col-span-5 lg:col-start-8">
