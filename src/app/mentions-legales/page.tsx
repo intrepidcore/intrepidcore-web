@@ -36,7 +36,7 @@ export default function MentionsLegalesPage() {
         {
           id: "publication",
           titre: "Direction de la publication",
-          contenu: <p>Le directeur de la publication est Serge TABE DJATO, CEO d&apos;IntrepidCore.</p>,
+          contenu: <p>Le directeur de la publication est Serge TABE DJATO, cofondateur d&apos;IntrepidCore.</p>,
         },
         {
           id: "hebergement",

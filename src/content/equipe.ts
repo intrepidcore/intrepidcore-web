@@ -30,7 +30,7 @@ export const EQUIPE: Membre[] = [
     nom: "Serge TABE DJATO",
     initiales: "ST",
     accord: "Cofondateur, nom déjà public dans les conditions de la bêta ; portrait remis par Serge TABE DJATO le 20 décembre 2026",
-    fonction: "CEO, Lead Vision et Architecture",
+    fonction: "Lead Vision et Architecture, ingénieur",
     contribution: "Conçoit l'architecture de LCPI et d'ICES, dirige la recherche d'IntrepidLab et signe les publications.",
     portrait: { src: "/equipe/serge-tabe-djato.webp", alt: "Portrait de Serge TABE DJATO." },
     liens: [
