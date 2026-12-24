@@ -73,7 +73,7 @@ export async function enregistrer(valeurs: Valeurs): Promise<Proposition> {
 }
 
 function transport() {
-  const { SMTP_HOTE, SMTP_PORT, SMTP_UTILISATEUR, SMTP_MOT_DE_PASSE, PARTENARIATS_DESTINATAIRE } = process.env;
+  const { SMTP_HOTE, SMTP_PORT, SMTP_UTILISATEUR, SMTP_MOT_DE_PASSE, SMTP_EXPEDITEUR, PARTENARIATS_DESTINATAIRE } = process.env;
   if (!SMTP_HOTE || !SMTP_UTILISATEUR || !SMTP_MOT_DE_PASSE || !PARTENARIATS_DESTINATAIRE) return null;
   const port = Number(SMTP_PORT || 465);
   return {
@@ -85,7 +85,7 @@ function transport() {
       connectionTimeout: 8000,
       socketTimeout: 8000,
     }),
-    de: { name: "IntrepidCore", address: SMTP_UTILISATEUR },
+    de: { name: "IntrepidCore", address: SMTP_EXPEDITEUR || SMTP_UTILISATEUR },
     equipe: PARTENARIATS_DESTINATAIRE,
   };
 }
