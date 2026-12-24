@@ -3,7 +3,7 @@
  * Une seule source pour chaque lien, pour qu'aucun lien ne parte dans le vide.
  */
 
-export const SITE_URL = "https://intrepidcore-web.vercel.app";
+export const SITE_URL = "https://intrepidcore.net";
 export const SITE_NAME = "IntrepidCore";
 
 export const EXTERNAL = {
