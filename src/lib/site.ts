@@ -7,8 +7,8 @@ export const SITE_URL = "https://intrepidcore.net";
 export const SITE_NAME = "IntrepidCore";
 
 export const EXTERNAL = {
-  beta: "https://lcpi-beta.vercel.app",
-  betaConditions: "https://lcpi-beta.vercel.app/conditions",
+  beta: "https://beta.intrepidcore.net",
+  betaConditions: "https://beta.intrepidcore.net/conditions",
   linkedin: "https://www.linkedin.com/company/intrepidcore",
   medium: "https://medium.com/@serge.tdjato",
   substack: "https://sergetabedjato.substack.com",

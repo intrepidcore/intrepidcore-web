@@ -30,7 +30,7 @@ Les offres sont présentées sur la page [Tarifs](/tarifs). Aucun paiement n'est
 
 ## Comment participer à la bêta ?
 
-La candidature se dépose sur [le site de la bêta](https://lcpi-beta.vercel.app). Vingt-cinq places au plus sont prévues, attribuées sur dossier.
+La candidature se dépose sur [le site de la bêta](https://beta.intrepidcore.net). Vingt-cinq places au plus sont prévues, attribuées sur dossier.
 
 ## ICES est-il payant ?
 
