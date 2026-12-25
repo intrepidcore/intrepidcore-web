@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useDeferredValue, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useDeferredValue, useMemo, useState } from "react";
 import { ChampRecherche, Filtres } from "@/components/recherche/Champs";
 import { NOM_PRODUIT, PRODUITS, type Produit } from "@/lib/produits";
 import { chercher } from "@/lib/recherche";
@@ -9,11 +10,31 @@ import type { Niveau, Ressource } from "@/lib/academy";
 
 type Genre = Ressource["genre"];
 
-/** Catalogue d'IntrepidCore Academy : recherche, puis filtres par genre, logiciel, domaine et niveau. */
-export function Catalogue({ ressources, niveaux }: { ressources: Ressource[]; niveaux: readonly Niveau[] }) {
+type Props = { ressources: Ressource[]; niveaux: readonly Niveau[] };
+
+/**
+ * Catalogue d'IntrepidCore Academy. Un lien peut l'ouvrir sur un logiciel : /academy?logiciel=aep#catalogue.
+ * La page reste statique : le catalogue complet est rendu par le serveur, puis filtré selon l'adresse.
+ */
+export function Catalogue(props: Props) {
+  return (
+    <Suspense fallback={<Liste {...props} depart={null} />}>
+      <SelonAdresse {...props} />
+    </Suspense>
+  );
+}
+
+function SelonAdresse(props: Props) {
+  const demande = useSearchParams().get("logiciel");
+  const depart = PRODUITS.find((p) => p === demande) ?? null;
+  return <Liste key={depart} {...props} depart={depart} />;
+}
+
+/** Recherche, puis filtres par genre, logiciel, domaine et niveau. */
+function Liste({ ressources, niveaux, depart }: Props & { depart: Produit | null }) {
   const [requete, setRequete] = useState("");
   const [genre, setGenre] = useState<Genre | null>(null);
-  const [logiciel, setLogiciel] = useState<Produit | null>(null);
+  const [logiciel, setLogiciel] = useState<Produit | null>(depart);
   const [domaine, setDomaine] = useState("");
   const [niveau, setNiveau] = useState<Niveau | null>(null);
   const q = useDeferredValue(requete);
@@ -122,6 +143,14 @@ export function Catalogue({ ressources, niveaux }: { ressources: Ressource[]; ni
               </li>
             ))}
           </ul>
+        ) : logiciel && !ressources.some((r) => r.logiciel === logiciel) ? (
+          <p className="py-10 text-body text-ink-2">
+            Les tutoriels {NOM_PRODUIT[logiciel]} sont en préparation. En attendant, suivez les{" "}
+            <Link href="/documentation" className="text-cyan-ink underline underline-offset-4">
+              guides de la documentation
+            </Link>
+            .
+          </p>
         ) : (
           <p className="py-10 text-body text-ink-2">Aucune ressource ne répond à ces critères. Retirez un filtre, ou essayez un autre mot.</p>
         )}
