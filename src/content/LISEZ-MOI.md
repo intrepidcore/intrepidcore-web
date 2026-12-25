@@ -17,4 +17,4 @@ Un champ obligatoire absent, une date fausse ou une valeur inconnue arrêtent la
 
 `npm run propositions` liste les propositions reçues. Les autres actions sont décrites en tête de `scripts/propositions.mjs`.
 
-Variables du serveur : `BLOB_READ_WRITE_TOKEN` (stockage privé). Pour les courriels, facultatifs : `SMTP_HOTE`, `SMTP_PORT`, `SMTP_UTILISATEUR`, `SMTP_MOT_DE_PASSE`, `PARTENARIATS_DESTINATAIRE`, et `SMTP_EXPEDITEUR` si l’adresse d’expédition diffère de l’identifiant.
+Variables du serveur : `PROPOSITIONS_D1_COMPTE`, `PROPOSITIONS_D1_BASE` et `PROPOSITIONS_D1_JETON` (base Cloudflare D1 privée). Pour les courriels, facultatifs : `SMTP_HOTE`, `SMTP_PORT`, `SMTP_UTILISATEUR`, `SMTP_MOT_DE_PASSE`, `PARTENARIATS_DESTINATAIRE`, et `SMTP_EXPEDITEUR` si l’adresse d’expédition diffère de l’identifiant.

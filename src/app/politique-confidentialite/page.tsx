@@ -14,7 +14,7 @@ export default function ConfidentialitePage() {
     <LegalLayout
       titre="Politique de confidentialité"
       chapo="Ce site n'a ni outil de mesure d'audience, ni traceur publicitaire. Il contient un seul formulaire, celui des partenariats. Voici précisément ce qui est traité."
-      majLe="19 décembre 2026"
+      majLe="25 décembre 2026"
       aValider={[
         "Durée maximale de conservation des propositions de partenariat, à fixer.",
         "Adresse électronique à laquelle exercer vos droits, à publier dès sa création.",
@@ -68,7 +68,7 @@ export default function ConfidentialitePage() {
                 transmises à un tiers sans votre accord.
               </p>
               <p>
-                Elles sont conservées dans un espace privé de Vercel, notre hébergeur, situé à Paris. Pour limiter les envois abusifs, une empreinte de
+                Elles sont conservées dans une base de données privée chez Cloudflare, située dans l&apos;Union européenne. Pour limiter les envois abusifs, une empreinte de
                 votre adresse IP est gardée en mémoire au plus une heure ; elle n&apos;est jamais enregistrée avec votre proposition.
               </p>
               <p>Pour corriger ou supprimer une proposition, citez la référence reçue à l&apos;envoi.</p>

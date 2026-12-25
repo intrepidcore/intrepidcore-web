@@ -2,14 +2,14 @@ import "server-only";
 import { mkdir, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { randomInt } from "node:crypto";
-import { list, put } from "@vercel/blob";
 import nodemailer from "nodemailer";
+import { d1, d1Pret } from "@/lib/d1.mjs";
 import { CONSENTEMENT, DOMAINES, FORMES, type Valeurs } from "@/lib/partenariat";
 
 /**
  * Réception des propositions de partenariat.
  *
- * 1. La proposition est écrite dans un espace de stockage privé. Tant que cette
+ * 1. La proposition est écrite dans une base privée. Tant que cette
  *    écriture n'a pas réussi, rien n'est annoncé comme transmis.
  * 2. Si un envoi de courriels est configuré, l'équipe est prévenue et
  *    l'expéditeur reçoit un accusé de réception. Un courriel en échec ne perd
@@ -25,12 +25,11 @@ export type Proposition = Valeurs & {
   consentement: { version: string; le: string };
 };
 
-const DOSSIER = "propositions";
 /** Au-delà, le formulaire se ferme pour la journée : protection contre un envoi massif. */
 const MAXIMUM_PAR_JOUR = 60;
 
 const local = () => process.env.PROPOSITIONS_DOSSIER;
-export const stockagePret = () => Boolean(local() || process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
+export const stockagePret = () => Boolean(local()) || d1Pret();
 
 /** Sans voyelle ni caractère ambigu : la référence se dicte au téléphone. */
 function nouvelleReference(jour: string) {
@@ -39,19 +38,11 @@ function nouvelleReference(jour: string) {
   return `IC-${jour.replaceAll("-", "").slice(2)}-${fin}`;
 }
 
-async function nombreDuJour(jour: string) {
-  const racine = local();
-  if (racine) return (await readdir(path.join(racine, jour)).catch(() => [])).length;
-  const { blobs } = await list({ prefix: `${DOSSIER}/${jour}/`, limit: MAXIMUM_PAR_JOUR + 1 });
-  return blobs.length;
-}
-
 export class TropDePropositions extends Error {}
 
 export async function enregistrer(valeurs: Valeurs): Promise<Proposition> {
   const maintenant = new Date().toISOString();
   const jour = maintenant.slice(0, 10);
-  if ((await nombreDuJour(jour)) >= MAXIMUM_PAR_JOUR) throw new TropDePropositions();
 
   const p: Proposition = {
     reference: nouvelleReference(jour),
@@ -65,9 +56,15 @@ export async function enregistrer(valeurs: Valeurs): Promise<Proposition> {
   const racine = local();
   if (racine) {
     await mkdir(path.join(racine, jour), { recursive: true });
+    if ((await readdir(path.join(racine, jour))).length >= MAXIMUM_PAR_JOUR) throw new TropDePropositions();
     await writeFile(path.join(racine, jour, `${p.reference}.json`), texte, { encoding: "utf8", flag: "wx" });
   } else {
-    await put(`${DOSSIER}/${jour}/${p.reference}.json`, texte, { access: "private", addRandomSuffix: false, contentType: "application/json; charset=utf-8" });
+    // Le plafond et l'écriture tiennent dans une seule instruction : deux envois simultanés ne peuvent pas le dépasser.
+    const posees = await d1(
+      "INSERT INTO propositions(reference,jour,contenu) SELECT ?,?,? WHERE (SELECT COUNT(*) FROM propositions WHERE jour=?) < CAST(? AS INTEGER) RETURNING reference",
+      [p.reference, jour, texte, jour, String(MAXIMUM_PAR_JOUR)],
+    );
+    if (!posees.length) throw new TropDePropositions();
   }
   return p;
 }

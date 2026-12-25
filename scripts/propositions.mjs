@@ -5,42 +5,35 @@
 //   npm run propositions -- statut IC-... "en examen"
 //   npm run propositions -- supprimer IC-... --confirmer
 //
-// Le jeton d'accès se récupère une fois sur le poste avec « vercel env pull .env.local »
-// (fichier ignoré par git). Sans jeton, PROPOSITIONS_DOSSIER lit un dossier local d'essai.
+// Les trois variables PROPOSITIONS_D1_COMPTE, _BASE et _JETON se posent dans .env.local
+// (fichier ignoré par git). PROPOSITIONS_DOSSIER lit à la place un dossier local d'essai.
 import { readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { del, get, list, put } from "@vercel/blob";
+import { d1, d1Pret } from "../src/lib/d1.mjs";
 
 const STATUTS = ["reçue", "en examen", "acceptée", "déclinée", "close"];
 const racine = process.env.PROPOSITIONS_DOSSIER;
-if (!racine && !process.env.BLOB_READ_WRITE_TOKEN) {
-  console.error("Jeton d'accès absent. Lancez d'abord : vercel env pull .env.local");
+if (!racine && !d1Pret()) {
+  console.error("Accès à la base absent. Posez PROPOSITIONS_D1_COMPTE, _BASE et _JETON dans .env.local.");
   process.exit(1);
 }
 
 async function noms() {
   if (racine) return (await readdir(racine, { recursive: true })).filter((f) => f.endsWith(".json")).map((f) => f.replaceAll("\\", "/"));
-  const tous = [];
-  let cursor;
-  do {
-    const page = await list({ prefix: "propositions/", cursor, limit: 1000 });
-    tous.push(...page.blobs.map((b) => b.pathname));
-    cursor = page.hasMore ? page.cursor : undefined;
-  } while (cursor);
-  return tous;
+  return (await d1("SELECT jour, reference FROM propositions")).map((l) => `${l.jour}/${l.reference}.json`);
 }
 
 async function lire(nom) {
   if (racine) return JSON.parse(await readFile(path.join(racine, nom), "utf8"));
-  const r = await get(nom, { access: "private", useCache: false });
-  if (r?.statusCode !== 200) throw new Error(`Lecture impossible : ${nom}`);
-  return JSON.parse(await new Response(r.stream).text());
+  const [ligne] = await d1("SELECT contenu FROM propositions WHERE reference=?", [path.basename(nom, ".json")]);
+  if (!ligne) throw new Error(`Lecture impossible : ${nom}`);
+  return JSON.parse(ligne.contenu);
 }
 
 async function ecrire(nom, p) {
   const texte = JSON.stringify(p, null, 2);
   if (racine) return writeFile(path.join(racine, nom), texte, "utf8");
-  return put(nom, texte, { access: "private", addRandomSuffix: false, allowOverwrite: true, contentType: "application/json; charset=utf-8" });
+  await d1("UPDATE propositions SET contenu=? WHERE reference=?", [texte, p.reference]);
 }
 
 const [action = "liste", reference, ...reste] = process.argv.slice(2);
@@ -76,7 +69,7 @@ if (action === "liste") {
       process.exit(1);
     }
     if (racine) await rm(path.join(racine, nom));
-    else await del(nom);
+    else await d1("DELETE FROM propositions WHERE reference=?", [reference]);
     console.log(`${reference} : supprimée`);
   } else {
     console.error("Actions : liste, lire, statut, supprimer");
