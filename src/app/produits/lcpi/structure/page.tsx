@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GuidesDuModule } from "@/components/guides/GuidesDuModule";
 import { ModuleIntro } from "@/components/modules/ModuleIntro";
 import { AppSequence, type SequenceStep } from "@/components/story/AppSequence";
 import { StructureStory } from "@/components/story/DomainStories";
@@ -153,6 +154,8 @@ export default function StructurePage() {
           </div>
         </div>
       </section>
+
+      <GuidesDuModule metier="structures" />
 
       <section className="pb-16 md:pb-20">
         <div className="shell">

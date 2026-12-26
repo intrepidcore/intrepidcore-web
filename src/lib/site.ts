@@ -58,6 +58,7 @@ export const NAV: NavGroup[] = [
     texte: "Apprendre, retrouver une réponse, suivre nos travaux et l'évolution des produits.",
     links: [
       { label: "IntrepidCore Academy", href: "/academy", note: "Tutoriels et parcours techniques" },
+      { label: "Guides de calcul", href: "/guides", note: "Méthodes, exemples et calculateurs" },
       { label: "Aide et documentation", href: "/documentation", note: "Installer, utiliser, dépanner" },
       { label: "Publications", href: "/publications", note: "Recherches et méthodes" },
       { label: "Nouveautés", href: "/nouveautes", note: "Ce qui change dans les produits" },

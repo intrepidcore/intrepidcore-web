@@ -246,6 +246,18 @@ body {
   font-size: 0.9375rem;
   line-height: 1.6;
 }
+.formule {
+  overflow-x: auto;
+  border-left: 2px solid var(--cyan);
+  padding: 0.35rem 0 0.35rem 1.25rem;
+  font-size: 1.2em;
+}
+.formule math {
+  display: block;
+  width: max-content;
+  text-align: left;
+  padding-block: 0.35rem;
+}
 .article-body figure {
   margin-block: 2.25em;
 }

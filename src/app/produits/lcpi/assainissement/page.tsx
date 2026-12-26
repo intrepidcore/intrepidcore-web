@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GuidesDuModule } from "@/components/guides/GuidesDuModule";
 import { ModuleIntro } from "@/components/modules/ModuleIntro";
 import { DrainageStory } from "@/components/story/DomainStories";
 import { CtaBlocks, Screen, SectionHead } from "@/components/ui/primitives";
@@ -70,6 +71,8 @@ export default function AssainissementPage() {
           </div>
         </div>
       </section>
+
+      <GuidesDuModule metier="assainissement" />
 
       <section className="pb-16 md:pb-20">
         <div className="shell">

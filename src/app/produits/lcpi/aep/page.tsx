@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LoopSolver } from "@/components/diagrams/LoopSolver";
+import { GuidesDuModule } from "@/components/guides/GuidesDuModule";
 import { ModuleIntro } from "@/components/modules/ModuleIntro";
 import { MelodeStory } from "@/components/story/DomainStories";
 import { CtaBlocks, Screen, SectionHead, TextLink } from "@/components/ui/primitives";
@@ -93,6 +94,8 @@ export default function AepPage() {
           </figure>
         </div>
       </section>
+
+      <GuidesDuModule metier="eau-potable" />
 
       <section className="py-16 md:py-20">
         <div className="shell">
