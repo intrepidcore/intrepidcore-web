@@ -6,7 +6,7 @@ import { FAMILLES, PARTENAIRES } from "@/content/partenaires";
 import { FORMES } from "@/lib/partenariat";
 
 export const metadata: Metadata = {
-  title: "Partenaires, écoles et bureaux d'études",
+  title: "Collaborer : écoles, bureaux d'études, laboratoires",
   description:
     "Comment IntrepidCore travaille avec les écoles, les bureaux d'études, les laboratoires et les institutions, et comment proposer une collaboration.",
   alternates: { canonical: "/partenaires" },
