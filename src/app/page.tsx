@@ -13,7 +13,7 @@ import { ARTICLES, formatDate } from "@/lib/publications";
 import { EXTERNAL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "IntrepidCore, logiciels de calcul pour l'ingénierie civile" },
+  title: { absolute: "IntrepidCore, logiciels de calcul pour le génie civil" },
   alternates: { canonical: "/" },
 };
 

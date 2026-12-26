@@ -7,7 +7,7 @@ import { PageIntro, SectionHead, Status, TextLink } from "@/components/ui/primit
 export const metadata: Metadata = {
   title: "En développement",
   description:
-    "Les initiatives qu'IntrepidCore étudie sans les proposer encore : Nenist, supervision des réseaux d'eau, et IgnisCore, valorisation énergétique de la biomasse. Aucune n'est disponible.",
+    "Initiatives à l'étude, aucune n'est disponible : Nenist, supervision des réseaux d'eau, et IgnisCore, valorisation énergétique de la biomasse.",
   alternates: { canonical: "/en-developpement" },
   openGraph: { images: [{ url: "/og/en-developpement.png", width: 1200, height: 630, alt: "En développement" }] },
 };

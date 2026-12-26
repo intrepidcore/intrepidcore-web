@@ -6,7 +6,7 @@ import { formatDate } from "@/lib/publications";
 import { EXTERNAL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Aide et documentation",
+  title: "Aide et documentation de LCPI",
   description: "Installer LCPI, créer un projet, lancer un calcul, enregistrer une licence, résoudre une erreur et contrôler un document scellé ICES.",
   alternates: { canonical: "/documentation" },
   openGraph: { images: [{ url: "/og/documentation.png", width: 1200, height: 630, alt: "Aide et documentation d'IntrepidCore" }] },

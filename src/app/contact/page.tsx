@@ -3,7 +3,7 @@ import { ButtonLink, PageIntro } from "@/components/ui/primitives";
 import { EXTERNAL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contacter l'équipe",
   description: "Écrire à l'équipe d'IntrepidCore, candidater à la bêta de LCPI ou suivre nos publications.",
   alternates: { canonical: "/contact" },
 };

@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const f = ficheParSlug((await params).slug);
   if (!f) return {};
   return {
-    title: /LCPI|ICES/.test(f.titre) ? f.titre : `${f.titre}, aide de LCPI`,
+    title: /LCPI|ICES/.test(f.titre) || f.titre.length > 42 ? f.titre : `${f.titre}, aide de LCPI`,
     description: f.resume,
     alternates: { canonical: `/documentation/${f.slug}` },
     openGraph: { images: [{ url: "/og/documentation.png", width: 1200, height: 630, alt: "Aide et documentation d'IntrepidCore" }] },

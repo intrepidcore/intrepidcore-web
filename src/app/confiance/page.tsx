@@ -4,9 +4,9 @@ import { PageIntro, SectionHead, Status, TextLink } from "@/components/ui/primit
 import { EXTERNAL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Qualité et confiance",
+  title: "Qualité et vérification des calculs",
   description:
-    "Comment IntrepidCore construit et vérifie ses logiciels de calcul : protocoles, écarts mesurés avec les logiciels de référence, limites connues, données et versions.",
+    "Comment IntrepidCore construit et vérifie ses logiciels de calcul : protocoles, écarts mesurés avec les logiciels de référence, limites connues.",
   alternates: { canonical: "/confiance" },
   openGraph: { images: [{ url: "/og/confiance.png", width: 1200, height: 630, alt: "Qualité et confiance chez IntrepidCore" }] },
 };

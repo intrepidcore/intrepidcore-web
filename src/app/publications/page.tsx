@@ -6,7 +6,7 @@ import { ARTICLES, CATEGORIES, formatDate } from "@/lib/publications";
 import { EXTERNAL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Publications",
+  title: "Publications sur les structures et les réseaux d'eau",
   description:
     "Les articles d'IntrepidCore et d'IntrepidLab parus sur Medium et Substack : structures, réseaux d'eau, fiabilité et vérification des calculs, repris en entier.",
   alternates: { canonical: "/publications" },

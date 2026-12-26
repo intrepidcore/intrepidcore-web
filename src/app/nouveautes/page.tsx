@@ -5,7 +5,7 @@ import { NOUVEAUTES } from "@/lib/nouveautes";
 import { formatDate } from "@/lib/publications";
 
 export const metadata: Metadata = {
-  title: "Nouveautés",
+  title: "Nouveautés de LCPI et d'ICES",
   description: "Ce qui change dans LCPI et dans ICES : versions, fonctionnalités, corrections et phases de bêta, avec leurs dates et leurs limites connues.",
   alternates: { canonical: "/nouveautes" },
   openGraph: { images: [{ url: "/og/nouveautes.png", width: 1200, height: 630, alt: "Nouveautés d'IntrepidCore" }] },
