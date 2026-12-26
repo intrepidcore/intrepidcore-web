@@ -4,6 +4,8 @@ import Link from "next/link";
 import { FeatureCarousel } from "@/components/publications/FeatureCarousel";
 import { HeroMedia } from "@/components/hero/HeroMedia";
 import { IcesSeal } from "@/components/diagrams/IcesSeal";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { DONNEES_ACCUEIL } from "@/lib/donnees-structurees";
 import { TypeText } from "@/components/motion/TypeText";
 import { ModuleCards } from "@/components/modules/ModuleCards";
 import { ButtonLink, CtaBlocks, IndexRow, Screen, SectionHead, TextLink, ButtonPair } from "@/components/ui/primitives";
@@ -58,6 +60,7 @@ const METHODE = [
 export default function Home() {
   return (
     <>
+      <JsonLd donnees={DONNEES_ACCUEIL} />
       {/* Ouverture : l'image vivante occupe tout l'écran ; elle accueillera la vidéo commandée. */}
       <section className="relative isolate flex min-h-[100svh] items-end overflow-hidden">
         <HeroMedia image="/hero/ouverture-2400.webp" texture="/hero/ouverture-texture.jpg" alt="" />

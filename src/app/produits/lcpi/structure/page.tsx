@@ -6,9 +6,9 @@ import { CtaBlocks, SectionHead, TextLink } from "@/components/ui/primitives";
 import { EXTERNAL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "LCPI Structure, solveur par éléments finis",
+  title: "LCPI Structure, logiciel de calcul de structures",
   description:
-    "Le module Structure de LCPI : ossatures, dalles, voiles et fondations en trois dimensions, mailleur dédié aux voiles, calcul parallèle, comportements non linéaires. Mesures et limites publiées.",
+    "Calcul de structures par éléments finis : ossatures, dalles, voiles et fondations en 3D, comportements non linéaires. Mesures et limites publiées.",
   alternates: { canonical: "/produits/lcpi/structure" },
   openGraph: { images: [{ url: "/lcpi/structure/ouverture-1600.webp", width: 1600, height: 900, alt: "LCPI Structure" }] },
 };

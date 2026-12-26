@@ -7,13 +7,15 @@ import { CaptureStory } from "@/components/story/CaptureStory";
 import { WorkspaceExplorer } from "@/components/story/WorkspaceExplorer";
 import { ESPACE, PARCOURS } from "@/lib/recits";
 import { MODULES, type ModuleSlug } from "@/lib/modules";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { DONNEES_LCPI, filAriane } from "@/lib/donnees-structurees";
 import { TypeText } from "@/components/motion/TypeText";
 import { EXTERNAL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "LCPI, Logiciel de Calcul et Plateforme d'Ingénierie",
+  title: "LCPI, logiciel de calcul pour le génie civil",
   description:
-    "LCPI réunit l'eau potable, l'assainissement et les structures dans un même projet. Moteurs de calcul natifs, contrôle avant calcul, références tenues à part, statut de preuve publié pour chaque capacité.",
+    "Logiciel de Calcul et Plateforme d'Ingénierie : eau potable, assainissement et structures dans un même projet, avec un statut de preuve par capacité.",
   alternates: { canonical: "/produits/lcpi" },
   openGraph: { images: [{ url: "/og/lcpi.png", width: 1200, height: 630, alt: "LCPI" }] },
 };
@@ -68,11 +70,14 @@ const RESUMES: Record<ModuleSlug, React.ReactNode> = {
 export default function LcpiPage() {
   return (
     <>
+      <JsonLd donnees={{ "@graph": [DONNEES_LCPI, filAriane(["LCPI", "/produits/lcpi"])] }} />
       <section className="pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+5rem)]">
         <div className="shell grid-12 gap-y-10 pb-14 md:pb-20">
           <div className="col-span-12 lg:col-span-5">
-            <p className="text-small text-ink-3">Logiciel de Calcul et Plateforme d&apos;Ingénierie</p>
-            <TypeText as="h1" text="LCPI" className="mt-4 block text-display font-light tracking-[-0.04em]" />
+            <h1>
+              <span className="block text-small text-ink-3">Logiciel de Calcul et Plateforme d&apos;Ingénierie </span>
+              <TypeText text="LCPI" className="mt-4 block text-display font-light tracking-[-0.04em]" />
+            </h1>
             <p className="mt-8 text-lede text-ink-2">
               L&apos;eau potable, l&apos;assainissement et les structures dans un même projet, calculés par nos propres moteurs, avec pour chaque
               résultat la capacité qui l&apos;a produit et jusqu&apos;où elle a été vérifiée.

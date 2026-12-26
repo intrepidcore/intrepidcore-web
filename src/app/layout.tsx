@@ -13,11 +13,11 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "IntrepidCore, logiciels de calcul pour l'ingénierie civile",
+    default: "IntrepidCore, logiciels de calcul pour le génie civil",
     template: "%s | IntrepidCore",
   },
   description:
-    "IntrepidCore conçoit LCPI, logiciel de calcul et plateforme d'ingénierie pour l'eau potable, l'assainissement et les structures, et ICES, standard ouvert de preuve de calcul.",
+    "IntrepidCore conçoit LCPI, logiciel de calcul pour l'eau potable, l'assainissement et les structures, et ICES, standard ouvert de preuve de calcul.",
   applicationName: SITE_NAME,
   openGraph: {
     type: "website",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     images: [{ url: "/og/accueil.png", width: 1200, height: 630, alt: "IntrepidCore" }],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", site: "@IntrepidCore" },
   alternates: { canonical: "/" },
 };
 

@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { Comparatif } from "@/components/tarifs/Comparatif";
 import { GrilleOffres } from "@/components/tarifs/GrilleOffres";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { DONNEES_TARIFS, filAriane } from "@/lib/donnees-structurees";
 import { CtaBlocks, PageIntro, SectionHead } from "@/components/ui/primitives";
 import { ACTIONS, ENGAGEMENTS, ETABLISSEMENT, FAQ, FONDATRICE, PUBLIE, REGLES, fcfa } from "@/lib/tarifs";
 
 export const metadata: Metadata = {
-  title: "Tarifs de LCPI",
+  title: "Tarifs de LCPI, logiciel de génie civil",
   description:
-    "Quatre offres de LCPI : Starter gratuit, Étudiant, Pro et Max. Un prix par poste et par niveau de service ; le sceau ICES, la vérification et la qualité numérique des calculs ne dépendent jamais de l'offre.",
+    "Quatre offres de LCPI en FCFA : Starter gratuit, Étudiant, Pro et Max. Un prix par poste, jamais par calcul, et le sceau ICES compris partout.",
   alternates: { canonical: "/tarifs" },
 };
 
@@ -65,6 +67,7 @@ export default function TarifsPage() {
   const questions = FAQ.filter((q) => q.publie && q.r);
   return (
     <>
+      <JsonLd donnees={{ "@graph": [DONNEES_TARIFS, filAriane(["Tarifs", "/tarifs"])] }} />
       <PageIntro
         kicker="Tarifs de LCPI"
         title="Un prix par poste, jamais par calcul"

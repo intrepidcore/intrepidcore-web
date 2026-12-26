@@ -7,9 +7,9 @@ import { MANNING_N } from "@/lib/drainage";
 import { fr } from "@/lib/demo-calc";
 
 export const metadata: Metadata = {
-  title: "LCPI Assainissement, réseaux gravitaires",
+  title: "LCPI, logiciel d'assainissement gravitaire",
   description:
-    "Le module Assainissement de LCPI : réseaux d'eaux usées gravitaires sur un modèle de type SWMM, marqué expérimental. Récit animé de l'anatomie d'un réseau pluvial urbain.",
+    "Module Assainissement de LCPI, expérimental : réseaux d'eaux usées gravitaires sur un modèle de type SWMM, et anatomie d'un réseau pluvial urbain.",
   alternates: { canonical: "/produits/lcpi/assainissement" },
   openGraph: { images: [{ url: "/lcpi/assainissement/ouverture-1600.webp", width: 1600, height: 900, alt: "LCPI Assainissement" }] },
 };

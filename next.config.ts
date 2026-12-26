@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Ancienne adresse du site : même page, sur le domaine officiel. Les prévisualisations ont un autre nom et ne sont pas touchées.
+      { source: "/:chemin*", has: [{ type: "host", value: "intrepidcore-web.vercel.app" }], destination: "https://intrepidcore.net/:chemin*", permanent: true },
       // Pages retirées : on renvoie vers la page qui porte désormais le sujet.
       { source: "/produits/atlas", destination: "/", permanent: true },
       { source: "/produits/igniscore", destination: "/en-developpement#igniscore", permanent: true },

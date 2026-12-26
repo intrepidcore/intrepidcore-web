@@ -10,6 +10,8 @@ import { cn } from "@/lib/utils";
  * Les caractères apparaissent dans l'ordre, à une cadence lisible, derrière un
  * curseur de saisie qui s'efface à la fin. Les mots restent entiers au retour à
  * la ligne. Le texte reste lisible sans JavaScript et pour les lecteurs d'écran.
+ * Le titre n'est écrit qu'une fois dans la page : les caractères animés sont
+ * dessinés par la feuille de style, sinon les moteurs de recherche le lisent deux fois.
  *
  * - cadence « nom » : lente, pour un nom court qui doit se voir taper ;
  * - cadence « titre » : plus serrée, plafonnée, pour une phrase.
@@ -110,7 +112,7 @@ export function TypeText({
               return (
                 <span
                   key={n}
-                  data-c
+                  data-c={c}
                   data-dernier={n === nb - 1 ? "" : undefined}
                   className="inline-block"
                   style={
@@ -124,9 +126,7 @@ export function TypeText({
                         }
                       : undefined
                   }
-                >
-                  {c}
-                </span>
+                />
               );
             })}
           </span>

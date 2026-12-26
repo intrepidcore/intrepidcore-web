@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Fragment } from "react";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { absolue, EDITEUR, filAriane } from "@/lib/donnees-structurees";
 import { TextLink } from "@/components/ui/primitives";
 import { FICHES, ficheParSlug, RUBRIQUES } from "@/lib/documentation";
 import { NOM_PRODUIT } from "@/lib/produits";
@@ -16,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const f = ficheParSlug((await params).slug);
   if (!f) return {};
   return {
-    title: `${f.titre}, documentation`,
+    title: /LCPI|ICES/.test(f.titre) ? f.titre : `${f.titre}, aide de LCPI`,
     description: f.resume,
     alternates: { canonical: `/documentation/${f.slug}` },
     openGraph: { images: [{ url: "/og/documentation.png", width: 1200, height: 630, alt: "Aide et documentation d'IntrepidCore" }] },
@@ -32,6 +34,14 @@ export default async function FichePage({ params }: Props) {
   const apres = FICHES[i + 1];
   return (
     <div className="shell grid-12 gap-y-10 pb-24 pt-[calc(var(--header-h)+2.5rem)] md:pt-[calc(var(--header-h)+3.5rem)]">
+      <JsonLd
+        donnees={{
+          "@graph": [
+            { "@type": "TechArticle", headline: f.titre, description: f.resume, dateModified: f.maj, inLanguage: "fr", publisher: EDITEUR, mainEntityOfPage: absolue(`/documentation/${f.slug}`) },
+            filAriane(["Aide et documentation", "/documentation"], [f.titre, `/documentation/${f.slug}`]),
+          ],
+        }}
+      />
       {/* Sommaire complet : il reste à l'écran pendant la lecture, la fiche en cours y est marquée. */}
       <nav aria-label="Documentation" className="order-2 col-span-12 border-t border-ink pt-8 lg:order-1 lg:col-span-3 lg:border-t-0 lg:pt-0">
         <div className="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:max-h-[calc(100svh-var(--header-h)-3rem)] lg:overflow-y-auto lg:pr-4">

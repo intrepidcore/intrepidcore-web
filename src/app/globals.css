@@ -578,6 +578,10 @@ body {
 }
 
 /* ---------- Curseur de saisie : il passe sur chaque caractère tapé, clignote à la fin ---------- */
+/* Les caractères animés sont dessinés ici : le texte du titre n'existe qu'une fois dans la page. */
+[data-typetext] [data-c]::before {
+  content: attr(data-c);
+}
 [data-typetext="play"] [data-c] {
   position: relative;
 }

@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { absolue, EDITEUR, extrait, filAriane } from "@/lib/donnees-structurees";
 import { ArticleCard } from "@/components/publications/ArticleCard";
-import { type Block, ARTICLES, formatDate, getArticle, lede, neighbours, plain, related, SOURCE_LABEL } from "@/lib/publications";
+import { type Block, ARTICLES, formatDate, getArticle, lede, neighbours, plain, related, SOURCE_LABEL, titreRecherche } from "@/lib/publications";
 
 export const dynamicParams = false;
 
@@ -15,9 +17,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const a = getArticle(slug);
   if (!a) return {};
-  const description = lede(a).slice(0, 200);
+  const description = extrait(lede(a));
   return {
-    title: a.title,
+    // Sans le nom du site : la place va au sujet de l'article.
+    title: { absolute: titreRecherche(a) },
     description,
     alternates: { canonical: `/publications/${a.slug}` },
     authors: [{ name: "Serge TABE DJATO" }],
@@ -84,18 +87,22 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const more = related(a);
 
   const jsonLd = {
-    "@context": "https://schema.org",
     "@type": "Article",
     headline: a.title,
     datePublished: a.date,
-    author: { "@type": "Person", name: "Serge TABE DJATO" },
-    publisher: { "@type": "Organization", name: "IntrepidCore" },
-    mainEntityOfPage: a.url,
+    description: extrait(lede(a)),
+    image: absolue(a.cover ?? "/og/publications.png"),
+    inLanguage: "fr",
+    author: { "@type": "Person", name: "Serge TABE DJATO", url: absolue("/entreprise#equipe") },
+    publisher: EDITEUR,
+    // La page du site fait foi ; la parution d'origine est citée à part.
+    mainEntityOfPage: absolue(`/publications/${a.slug}`),
+    sameAs: a.url,
   };
 
   return (
     <article>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd donnees={{ "@graph": [jsonLd, filAriane(["Publications", "/publications"], [titreRecherche(a), `/publications/${a.slug}`])] }} />
       <header className="pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+5rem)]">
         <div className="shell grid-12 gap-y-6">
           <nav aria-label="Fil d'Ariane" className="col-span-12 text-small text-ink-3">

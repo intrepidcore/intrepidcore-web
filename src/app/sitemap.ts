@@ -7,6 +7,23 @@ import { ETUDES, POSTES } from "@/lib/rubriques-futures";
 import { SITE_URL } from "@/lib/site";
 import { TUTORIELS } from "@/lib/academy";
 
+/**
+ * Date du dernier changement réel de chaque page. À mettre à jour quand son
+ * contenu change : une date fausse apprend aux moteurs à ne plus la croire.
+ */
+const MODIFIEES: Record<string, string> = {
+  "": "2026-12-26",
+  "/produits/lcpi": "2026-12-26",
+  "/produits/lcpi/aep": "2026-12-26",
+  "/produits/lcpi/structure": "2026-12-26",
+  "/produits/lcpi/assainissement": "2026-12-26",
+  "/tarifs": "2026-12-26",
+  "/entreprise": "2026-12-26",
+  "/contact": "2026-12-22",
+  "/mentions-legales": "2026-12-22",
+  "/politique-confidentialite": "2026-12-25",
+};
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     "",
@@ -29,7 +46,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/mentions-legales",
     "/politique-confidentialite",
     "/politique-cookies",
-  ].map((p) => ({ url: `${SITE_URL}${p}`, lastModified: new Date("2026-12-19") }));
+  ].map((p) => ({ url: `${SITE_URL}${p}`, lastModified: new Date(MODIFIEES[p] ?? "2026-12-19") }));
   const articles = ARTICLES.filter((a) => a.reproduced).map((a) => ({
     url: `${SITE_URL}/publications/${a.slug}`,
     lastModified: new Date(a.date),

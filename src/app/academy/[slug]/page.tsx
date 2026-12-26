@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { absolue, EDITEUR, filAriane } from "@/lib/donnees-structurees";
 import { TextLink } from "@/components/ui/primitives";
 import { LIEN_PRODUIT, NOM_PRODUIT } from "@/lib/produits";
 import { formatDate } from "@/lib/publications";
@@ -30,6 +32,14 @@ export default async function TutorielPage({ params }: Props) {
   const suivant = suite[suite.indexOf(t) + 1];
   return (
     <article>
+      <JsonLd
+        donnees={{
+          "@graph": [
+            { "@type": "TechArticle", headline: t.titre, description: t.resume, dateModified: t.maj, inLanguage: "fr", publisher: EDITEUR, mainEntityOfPage: absolue(`/academy/${t.slug}`) },
+            filAriane(["Academy", "/academy"], [t.titre, `/academy/${t.slug}`]),
+          ],
+        }}
+      />
       <header className="on-night bg-night pb-14 pt-[calc(var(--header-h)+3rem)] text-night-ink md:pb-20 md:pt-[calc(var(--header-h)+4.5rem)]">
         <div className="shell grid-12 gap-y-10">
           <div className="col-span-12 lg:col-span-8">

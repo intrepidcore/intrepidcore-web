@@ -7,6 +7,8 @@ import {
   ButtonPair,
 } from "@/components/ui/primitives";
 import { EXTERNAL, WHITEPAPER_PAGES } from "@/lib/site";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { filAriane } from "@/lib/donnees-structurees";
 import { IcesStory } from "@/components/story/IcesStory";
 import {
   ForceBars,
@@ -112,6 +114,7 @@ const PHASES = [
 export default function IcesPage() {
   return (
     <>
+      <JsonLd donnees={filAriane(["ICES", "/produits/ices"])} />
       <PageIntro
         kicker="Standard ouvert, version 4.0 du livre blanc"
         title="ICES lie chaque note de calcul à ses entrées et à son auteur"

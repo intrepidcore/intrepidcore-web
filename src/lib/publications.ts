@@ -33,6 +33,23 @@ export const SOURCE_LABEL: Record<Article["source"], string> = {
   substack: "Substack",
 };
 
+/**
+ * Titres affichés par les moteurs de recherche quand le titre publié dépasse la
+ * longueur qu'ils montrent. Le titre de l'article, sur la page, ne change pas.
+ */
+const TITRES_COURTS: Record<string, string> = {
+  "savoir-verifier-un-resultat-compte": "Vérifier un résultat compte plus que manier le logiciel",
+  "notre-solveur-de-structures-a-fini": "Notre solveur de structures est développé, pas encore approuvé",
+  "remplacer-un-mailleur-de-reference": "Remplacer un mailleur de référence, cas par cas",
+  "pourquoi-le-plus-petit-de-nos-modeles": "L'histoire de notre solveur de structures par éléments finis",
+  "trois-defauts-deux-reseaux-publics": "HEO, l'histoire d'un optimiseur de réseaux d'eau potable",
+  "nexus-eau-energie-intermittence": "Nexus eau-énergie en Afrique : réseaux d'eau et coupures",
+  "cent-mille-calculs-pour-une-seule": "Probabilité de défaillance : éviter cent mille calculs",
+  "apprentissage-actif-fiabilite-hydraulique": "Fiabilité hydraulique d'un réseau d'eau et apprentissage actif",
+};
+
+export const titreRecherche = (a: Article) => TITRES_COURTS[a.slug] ?? a.title;
+
 export function getArticle(slug: string) {
   return ARTICLES.find((a) => a.slug === slug);
 }

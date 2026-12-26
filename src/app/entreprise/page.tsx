@@ -17,7 +17,7 @@ const SECTIONS = [
 ];
 
 export const metadata: Metadata = {
-  title: "À propos",
+  title: "L'entreprise et son équipe d'ingénieurs",
   description:
     "L'équipe, la vision et les principes d'IntrepidCore, qui conçoit des logiciels de calcul pour l'ingénierie civile, et son laboratoire IntrepidLab.",
   alternates: { canonical: "/entreprise" },

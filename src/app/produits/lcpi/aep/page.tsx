@@ -6,9 +6,9 @@ import { CtaBlocks, Screen, SectionHead, TextLink } from "@/components/ui/primit
 import { EXTERNAL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "LCPI AEP, alimentation en eau potable",
+  title: "LCPI AEP, logiciel de réseau d'eau potable",
   description:
-    "Le module AEP de LCPI : moteur hydraulique par la méthode du gradient global, optimiseur HEO, calibration, estimation d'état, détection de fuites et alimentation intermittente.",
+    "Concevoir, calculer et optimiser un réseau d'eau potable maillé : import EPANET, gradient global, optimiseur HEO, calibration, alimentation intermittente.",
   alternates: { canonical: "/produits/lcpi/aep" },
   icons: { icon: [{ url: "/lcpi/aep/favicon.ico", sizes: "any" }], apple: "/lcpi/aep/icone-256.png" },
   openGraph: { images: [{ url: "/lcpi/aep/ouverture-1600.webp", width: 1600, height: 900, alt: "LCPI AEP" }] },
