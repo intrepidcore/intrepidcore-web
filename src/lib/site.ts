@@ -21,7 +21,7 @@ export const EXTERNAL = {
 
 /** Bêta de LCPI V1 : reportée le 27 décembre 2026. Changer la date ici quand elle est fixée, toutes les pages suivent. */
 export const BETA = {
-  places: 33,
+  places: 35,
   periode: "nouvelle date annoncée prochainement",
   bandeau: "Bêta de LCPI V1 reportée, nouvelle date bientôt",
   candidatures: "Les candidatures sont closes depuis le 26 décembre 2026",
