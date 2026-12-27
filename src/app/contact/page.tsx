@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { ButtonLink, PageIntro } from "@/components/ui/primitives";
-import { EXTERNAL } from "@/lib/site";
+import { BETA, EXTERNAL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contacter l'équipe",
-  description: "Écrire à l'équipe d'IntrepidCore, candidater à la bêta de LCPI ou suivre nos publications.",
+  description: "Écrire à l'équipe d'IntrepidCore, suivre la bêta de LCPI ou suivre nos publications.",
   alternates: { canonical: "/contact" },
 };
 
@@ -29,8 +29,8 @@ const CANAUX = [
   },
   {
     titre: "Essayer LCPI",
-    texte: "La bêta de LCPI V1 se déroule du 28 décembre 2026 au 28 janvier 2027, avec au plus 25 testeurs. Les candidatures passent par un questionnaire de cinq minutes.",
-    action: "Déposer une candidature",
+    texte: `La bêta de LCPI V1 est reportée, ${BETA.periode}. Elle réunira ${BETA.places} testeurs au plus. ${BETA.candidatures}.`,
+    action: "Suivre la bêta",
     href: EXTERNAL.beta,
   },
   {

@@ -3,7 +3,7 @@ import { GuidesDuModule } from "@/components/guides/GuidesDuModule";
 import { ModuleIntro } from "@/components/modules/ModuleIntro";
 import { DrainageStory } from "@/components/story/DomainStories";
 import { CtaBlocks, Screen, SectionHead } from "@/components/ui/primitives";
-import { EXTERNAL } from "@/lib/site";
+import { BETA, EXTERNAL } from "@/lib/site";
 import { MANNING_N } from "@/lib/drainage";
 import { fr } from "@/lib/demo-calc";
 
@@ -79,7 +79,7 @@ export default function AssainissementPage() {
           <CtaBlocks
             items={[
               { label: "Revenir à LCPI", href: "/produits/lcpi", note: "Les trois modules, le parcours d'un calcul, l'espace de travail" },
-              { label: "Rejoindre la bêta", href: EXTERNAL.beta, external: true, note: "LCPI V1, du 28 décembre 2026 au 28 janvier 2027" },
+              { label: "Rejoindre la bêta", href: EXTERNAL.beta, external: true, note: `LCPI V1, ${BETA.periode}` },
             ]}
           />
         </div>

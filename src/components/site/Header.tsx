@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
-import { EXTERNAL, estActif, type NavGroup } from "@/lib/site";
+import { BETA, EXTERNAL, estActif, type NavGroup } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export type MenuArticle = { slug: string; title: string; dateLabel: string; category: string; cover: string | null };
@@ -381,14 +381,14 @@ export function Header({ latest, groupes }: { latest: MenuArticle[]; groupes: Na
 
           <aside style={{ animation: open ? "menu-in 420ms var(--ease-out) 120ms both" : undefined }}>
             <h2 className="border-b border-line pb-3 text-small text-ink-3">LCPI V1</h2>
-            <p className="mt-4 text-small text-ink-2">Bêta du 28 décembre 2026 au 28 janvier 2027, au plus 25 testeurs.</p>
+            <p className="mt-4 text-small text-ink-2">Bêta reportée, {BETA.periode}. {BETA.candidatures}.</p>
             <a
               href={EXTERNAL.beta}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-4 inline-flex h-10 items-center bg-ink px-4 text-small text-paper transition-colors hover:bg-cyan-ink"
             >
-              Candidater
+              Suivre la bêta
             </a>
             <h2 className="mt-10 border-b border-line pb-3 text-small text-ink-3">Liens rapides</h2>
             <ul className="mt-3 space-y-2">
@@ -408,9 +408,9 @@ export function Header({ latest, groupes }: { latest: MenuArticle[]; groupes: Na
       {/* Téléphone : l'action principale reste sous le pouce (masquée menu ouvert, qui la contient déjà). */}
       <div hidden={open} className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/80 backdrop-blur-xl sm:hidden">
         <div className="shell flex h-14 items-center justify-between gap-3">
-          <span className="text-caption text-ink-3">Bêta de LCPI V1, du 28 décembre au 28 janvier</span>
+          <span className="text-caption text-ink-3">{BETA.bandeau}</span>
           <a href={EXTERNAL.beta} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 shrink-0 items-center bg-ink px-4 text-small text-paper">
-            Rejoindre
+            Suivre
           </a>
         </div>
       </div>

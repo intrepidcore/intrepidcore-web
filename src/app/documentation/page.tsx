@@ -50,7 +50,7 @@ export default function DocumentationPage() {
                 Vérificateur ICES
               </ButtonLink>
               <ButtonLink href={EXTERNAL.beta} variant="line" external>
-                Candidater à la bêta
+                Suivre la bêta
               </ButtonLink>
             </div>
           </div>

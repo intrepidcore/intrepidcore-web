@@ -19,6 +19,14 @@ export const EXTERNAL = {
   whitepaper: "/whitepapers/ICES-whitepaper-v4.pdf",
 } as const;
 
+/** Bêta de LCPI V1 : reportée le 27 décembre 2026. Changer la date ici quand elle est fixée, toutes les pages suivent. */
+export const BETA = {
+  places: 33,
+  periode: "nouvelle date annoncée prochainement",
+  bandeau: "Bêta de LCPI V1 reportée, nouvelle date bientôt",
+  candidatures: "Les candidatures sont closes depuis le 26 décembre 2026",
+} as const;
+
 /** Nombre de pages du livre blanc servi, vérifié sur le fichier le 18 décembre 2026. */
 export const WHITEPAPER_PAGES = 41;
 

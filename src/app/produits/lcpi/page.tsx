@@ -10,7 +10,7 @@ import { MODULES, type ModuleSlug } from "@/lib/modules";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { DONNEES_LCPI, filAriane } from "@/lib/donnees-structurees";
 import { TypeText } from "@/components/motion/TypeText";
-import { EXTERNAL } from "@/lib/site";
+import { BETA, EXTERNAL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "LCPI, logiciel de calcul pour le génie civil",
@@ -268,19 +268,20 @@ export default function LcpiPage() {
       <section id="disponibilite" className="py-20 md:py-28">
         <div className="shell grid-12 gap-y-10">
           <div className="col-span-12 lg:col-span-6">
-            <h2 className="text-h2 font-light tracking-[-0.02em] text-balance">LCPI V1 entre en bêta le 28 décembre 2026</h2>
+            <h2 className="text-h2 font-light tracking-[-0.02em] text-balance">La bêta de LCPI V1 est reportée</h2>
             <p className="mt-6 text-body text-ink-2">
-              Au plus 25 testeurs l&apos;utilisent jusqu&apos;au 28 janvier 2027, sous Windows, sur un projet réel ou d&apos;école en eau potable,
-              en assainissement ou en structure. Chaque candidature est étudiée ; la réponse arrive par courriel au plus tard le 26 décembre.
+              Elle devait commencer le 28 décembre 2026, et nous nous excusons de ce report. Il nous reste à contrôler les trois modules ensemble,
+              comme un ingénieur s&apos;en servira. {BETA.places}{" "}testeurs au plus essaieront ensuite LCPI pendant un mois, sur un projet réel ou
+              d&apos;école.
             </p>
 
           </div>
           <dl className="col-span-12 grid grid-cols-2 gap-px self-start bg-line lg:col-span-5 lg:col-start-8">
             {[
-              ["Testeurs", "25 au plus"],
-              ["Période", "28 déc. 2026 au 28 janv. 2027"],
+              ["Testeurs", `${BETA.places} au plus`],
+              ["Période", "un mois, nouvelle date bientôt"],
               ["Système", "Windows"],
-              ["Réponse", "au plus tard le 26 décembre"],
+              ["Candidatures", "closes le 26 décembre"],
             ].map(([k, v]) => (
               <div key={k} className="bg-paper p-5">
                 <dt className="text-caption text-ink-3">{k}</dt>
@@ -296,7 +297,7 @@ export default function LcpiPage() {
           <CtaBlocks
             items={[
               { label: "Découvrir ICES", href: "/produits/ices", note: "Le standard ouvert qui scelle une note de calcul" },
-              { label: "Déposer une candidature", href: EXTERNAL.beta, external: true, note: "Réponse par courriel au plus tard le 26 décembre" },
+              { label: "Suivre la bêta", href: EXTERNAL.beta, external: true, note: BETA.candidatures },
             ]}
           />
         </div>

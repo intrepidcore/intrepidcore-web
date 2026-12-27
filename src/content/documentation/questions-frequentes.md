@@ -30,7 +30,7 @@ Les offres sont présentées sur la page [Tarifs](/tarifs). Aucun paiement n'est
 
 ## Comment participer à la bêta ?
 
-La candidature se dépose sur [le site de la bêta](https://beta.intrepidcore.net). Vingt-cinq places au plus sont prévues, attribuées sur dossier.
+Les candidatures sont closes depuis le 26 décembre 2026. La bêta est reportée, et la nouvelle date sera annoncée prochainement. Les personnes qui ont candidaté suivent leur dossier sur [le site de la bêta](https://beta.intrepidcore.net).
 
 ## ICES est-il payant ?
 

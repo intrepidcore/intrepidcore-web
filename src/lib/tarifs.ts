@@ -7,7 +7,7 @@
  * pas prise existent avec un drapeau à faux ; ils ne s'affichent que si le drapeau est vrai ET si
  * leur contenu validé est renseigné (aucun montant d'hypothèse ne figure ici).
  */
-import { EXTERNAL } from "@/lib/site";
+import { BETA, EXTERNAL } from "@/lib/site";
 
 export type Etat = "precommercialisation" | "commercialisation";
 export const ETAT = "precommercialisation" as Etat;
@@ -227,7 +227,7 @@ export const FONDATRICE: { prix: number | null; places: number | null; condition
 
 /** Actions de la page selon l'état. Chaque bouton mène à un parcours qui fonctionne aujourd'hui. */
 export const ACTIONS = {
-  essai: { label: "Candidater à la bêta", href: EXTERNAL.beta, note: "Bêta de LCPI V1 du 28 décembre 2026 au 28 janvier 2027 : questionnaire de cinq minutes." },
+  essai: { label: "Suivre la bêta", href: EXTERNAL.beta, note: `Bêta de LCPI V1 reportée, ${BETA.periode}.` },
   principale:
     ETAT === "commercialisation" && COMPTE_URL
       ? { label: "Souscrire sur votre compte", href: COMPTE_URL, note: "Paiement par Mobile Money, à votre initiative." }

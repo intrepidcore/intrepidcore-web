@@ -4,7 +4,7 @@ import { ModuleIntro } from "@/components/modules/ModuleIntro";
 import { AppSequence, type SequenceStep } from "@/components/story/AppSequence";
 import { StructureStory } from "@/components/story/DomainStories";
 import { CtaBlocks, SectionHead, TextLink } from "@/components/ui/primitives";
-import { EXTERNAL } from "@/lib/site";
+import { BETA, EXTERNAL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "LCPI Structure, logiciel de calcul de structures",
@@ -162,7 +162,7 @@ export default function StructurePage() {
           <CtaBlocks
             items={[
               { label: "Revenir à LCPI", href: "/produits/lcpi", note: "Les trois modules, le parcours d'un calcul, l'espace de travail" },
-              { label: "Rejoindre la bêta", href: EXTERNAL.beta, external: true, note: "LCPI V1, du 28 décembre 2026 au 28 janvier 2027" },
+              { label: "Rejoindre la bêta", href: EXTERNAL.beta, external: true, note: `LCPI V1, ${BETA.periode}` },
             ]}
           />
         </div>

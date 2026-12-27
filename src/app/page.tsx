@@ -10,7 +10,7 @@ import { TypeText } from "@/components/motion/TypeText";
 import { ModuleCards } from "@/components/modules/ModuleCards";
 import { ButtonLink, CtaBlocks, IndexRow, Screen, SectionHead, TextLink, ButtonPair } from "@/components/ui/primitives";
 import { ARTICLES, formatDate } from "@/lib/publications";
-import { EXTERNAL } from "@/lib/site";
+import { BETA, EXTERNAL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: { absolute: "IntrepidCore, logiciels de calcul pour le génie civil" },
@@ -251,15 +251,16 @@ export default function Home() {
           <div className="col-span-12 lg:col-span-8">
             <TypeText as="h2" cadence="titre" text="Essayer LCPI V1 sur un vrai projet" className="block text-h2 font-light tracking-[-0.02em] text-balance" />
             <p className="mt-5 max-w-[60ch] text-body text-ink-2">
-              Au plus 25 testeurs l&apos;utilisent du 28 décembre 2026 au 28 janvier 2027, sous Windows, en eau potable, en assainissement ou en
-              structure. L&apos;équipe étudie chaque candidature et répond par courriel au plus tard le 26 décembre.
+              La bêta devait commencer le 28 décembre 2026. Elle est reportée, et nous nous en excusons : il nous reste à contrôler les trois
+              modules ensemble. {BETA.places}{" "}testeurs au plus essaieront ensuite LCPI pendant un mois, sous Windows, en eau potable, en
+              assainissement ou en structure.
             </p>
           </div>
           <CtaBlocks
             className="col-span-12"
             items={[
-              { label: "Lire les conditions", href: EXTERNAL.betaConditions, external: true, note: "Périmètre, calendrier et engagements de la bêta" },
-              { label: "Déposer une candidature", href: EXTERNAL.beta, external: true, note: "Réponse par courriel au plus tard le 26 décembre" },
+              { label: "Lire les conditions", href: EXTERNAL.betaConditions, external: true, note: "Périmètre et engagements de la bêta" },
+              { label: "Suivre la bêta", href: EXTERNAL.beta, external: true, note: BETA.candidatures },
             ]}
           />
         </div>
