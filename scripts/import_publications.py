@@ -100,6 +100,8 @@ def clean_inline(node: Tag) -> str:
             else:
                 out.append(clean_inline(child))
     text = "".join(out)
+    # Titre en vigueur depuis le 27/12/2026 : les textes d'origine portent encore l'ancien.
+    text = text.replace("CEO Lead Vision et Architecture", "Cofondateur, Lead Vision et Architecture")
     return re.sub(r"\s+", " ", text.replace("\u00a0", "\u00a0")).strip()
 
 
