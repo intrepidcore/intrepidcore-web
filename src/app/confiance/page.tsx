@@ -89,7 +89,7 @@ const LIMITES: [string, string[]][] = [
   ["Structure", ["Sur une fondation en sol frottant, le calcul en éléments hexaédriques surestime la charge de ruine de 40 %.", "Le découpage de certains voiles percés reste moins bon que celui de Gmsh, qui sert alors d'arbitre."]],
   ["AEP", ["Aucune capacité n'est encore qualifiée.", "Sur le réseau L-Town, aucune des 23 fuites connues n'a été retrouvée à moins de 300 mètres."]],
   ["Assainissement", ["Le module est expérimental. Aucune mesure n'est encore publiée."]],
-  ["ICES", ["La date d'un sceau est celle que déclare le signataire.", "Aucun audit cryptographique indépendant n'a été réalisé."]],
+  ["ICES", ["Sans dépôt dans un registre daté, la date d'un sceau est celle que déclare le signataire. Aucun registre public n'est encore ouvert.", "Un sceau au format 0.1 ne protège ni la date ni le nom du projet.", "Aucun audit cryptographique indépendant n'a été réalisé."]],
 ];
 
 const DONNEES = [

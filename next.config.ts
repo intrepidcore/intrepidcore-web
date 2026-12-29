@@ -24,6 +24,8 @@ const nextConfig: NextConfig = {
       { source: "/university/:slug", destination: "/academy/:slug", permanent: true },
       { source: "/lcpi", destination: "/produits/lcpi", permanent: true },
       { source: "/ices", destination: "/produits/ices", permanent: true },
+      // Livre blanc : les liens déjà partagés vers la v4.0 mènent à la version corrigée. La v4.0 reste sur le dépôt public.
+      { source: "/whitepapers/ICES-whitepaper-v4.pdf", destination: "/whitepapers/ICES-whitepaper-v4-1.pdf", permanent: false },
     ];
   },
 };

@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """Données réelles du récit ICES de la page produit : une petite note de calcul hydraulique, ses
-empreintes SHA3-256, une signature Ed25519 produite avec une clé de démonstration (non enrôlée),
+empreintes SHA3-256, deux signatures (Ed25519 et SLH-DSA) produites avec des clés de démonstration (non enrôlées),
 et la même note altérée (diamètre remplacé) pour montrer l'échec de la vérification.
 Format simplifié pour l'illustration ; le format réel est celui du livre blanc ICES."""
-import hashlib, json, sys
+import hashlib, json, os, subprocess, sys, tempfile
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.hazmat.primitives import serialization
 
@@ -34,6 +34,21 @@ def sceller(e, m, r):
 emp = sceller(entrees, moteur, res)
 signature = cle.sign(bytes.fromhex(emp["racine"])).hex()
 
+def slh(racine, racine_alteree):
+    """Signature SLH-DSA-SHAKE-192s par OpenSSL 3.5 ou plus récent, et sa vérification sur les deux racines."""
+    with tempfile.TemporaryDirectory() as d:
+        f = lambda n: os.path.join(d, n)
+        o = lambda *a: subprocess.run(["openssl", *a], capture_output=True, text=True)
+        o("genpkey", "-algorithm", "SLH-DSA-SHAKE-192s", "-out", f("k"))
+        o("pkey", "-in", f("k"), "-pubout", "-out", f("p"))
+        for n, r in (("m", racine), ("a", racine_alteree)):
+            open(f(n), "wb").write(bytes.fromhex(r))
+        o("pkeyutl", "-sign", "-inkey", f("k"), "-rawin", "-in", f("m"), "-out", f("s"))
+        bon = lambda n: o("pkeyutl", "-verify", "-pubin", "-inkey", f("p"), "-rawin", "-in", f(n), "-sigfile", f("s")).returncode == 0
+        sig = open(f("s"), "rb").read()
+        assert len(sig) == 16224 and bon("m") and not bon("a")
+        return sig.hex()
+
 alterees = dict(entrees, diametre_mm=150)  # le diamètre remplacé en silence ; le résultat recopié tel quel
 emp_alt = sceller(alterees, moteur, res)
 ok = True
@@ -42,7 +57,9 @@ try:
 except Exception:
     ok = False
 
-out = {"entrees": entrees, "moteur": moteur, "resultat": res, "empreintes": emp, "signature": signature, "cle_publique": pub,
+out = {"entrees": entrees, "moteur": moteur, "resultat": res, "empreintes": emp, "signature": signature,
+       "signature_slh": slh(emp["racine"], emp_alt["racine"])[:128],  # début seulement : 16 224 octets au total
+       "cle_publique": pub,
        "alteration": {"entrees": alterees, "empreintes": emp_alt, "signature_valide": ok}}
 json.dump(out, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(res, emp["racine"][:16], emp_alt["racine"][:16], "valide après altération :", ok)

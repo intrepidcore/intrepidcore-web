@@ -14,6 +14,7 @@ const D = data as {
   resultat: Record<string, number>;
   empreintes: { entrees: string; moteur: string; resultat: string; racine: string };
   signature: string;
+  signature_slh: string;
   alteration: { entrees: Record<string, string | number>; empreintes: { entrees: string; racine: string }; signature_valide: boolean };
 };
 
@@ -161,8 +162,10 @@ function IcesScene({ progress: p, narrow }: { progress: number; narrow: boolean 
           <Hex v={racine} part={racinePart} contre={altere ? D.empreintes.racine : undefined} max={narrow ? 20 : undefined} />
           {narrow ? null : (
             <>
-              <p className="mt-3 text-[10px] uppercase tracking-[0.08em] text-ink-3">Signature Ed25519, clé de démonstration</p>
-              <Hex v={D.signature} part={signPart} className="text-ink-2" />
+              <p className="mt-3 text-[10px] uppercase tracking-[0.08em] text-ink-3">Signature Ed25519, 64 octets</p>
+              <Hex v={D.signature} part={signPart} max={36} className="text-ink-2" />
+              <p className="mt-2 text-[10px] uppercase tracking-[0.08em] text-ink-3">Signature SLH-DSA, 16 224 octets</p>
+              <Hex v={D.signature_slh} part={signPart} max={36} className="text-ink-2" />
             </>
           )}
         </div>
@@ -174,8 +177,8 @@ function IcesScene({ progress: p, narrow }: { progress: number; narrow: boolean 
           <p className={cn("mt-1 text-[15px] font-normal md:text-h4", altere ? "text-[#b42318]" : "text-cyan-ink")}>{altere ? "Sceau invalide" : "Sceau valide"}</p>
           <p className="mt-1 hidden text-small text-ink-2 md:block">
             {altere
-              ? "L'empreinte des entrées recalculée ne correspond plus : la signature ne vaut pas pour ce dossier."
-              : "Les empreintes recalculées sont identiques et la signature correspond à la racine."}
+              ? "L'empreinte des entrées recalculée ne correspond plus : aucune des deux signatures ne vaut pour ce dossier."
+              : "Les empreintes recalculées sont identiques et les deux signatures correspondent à la racine."}
           </p>
         </div>
       </div>
@@ -183,7 +186,7 @@ function IcesScene({ progress: p, narrow }: { progress: number; narrow: boolean 
       {/* Ce que le sceau ne dit pas : les trois garanties, bornées. */}
       <div className="absolute inset-x-0 bottom-0 bg-paper/95 p-3 backdrop-blur-sm md:p-4" style={{ opacity: limites, pointerEvents: "none" }}>
         {[
-          ["Intégrité du calcul", "Absolue", 3],
+          ["Intégrité du calcul", "Forte", 3],
           ["Attribution", "Conditionnelle", 2],
           ["Véracité physique", "Nulle par construction", 0],
         ].map(([t, f, n]) => (
@@ -212,9 +215,9 @@ const STEPS: StoryStep[] = [
     texte: "De l'étude à la réception, le document change de mains. Un diamètre remplacé en route ne laisse rien qui le signale.",
   },
   { at: A.empreintes, titre: "Trois empreintes", texte: "Chaque partie du dossier reçoit son empreinte SHA3-256. Le moindre caractère modifié en change l'empreinte." },
-  { at: A.sceau, titre: "Le sceau", texte: "Les trois empreintes donnent la racine du dossier, que l'émetteur signe avec sa clé Ed25519." },
-  { at: A.verif, titre: "La vérification, hors ligne", texte: "N'importe qui recalcule les empreintes avec un outil public, sans réseau ni compte, et contrôle la signature." },
-  { at: A.alteration, titre: "Une altération", texte: "Le diamètre passe de 200 à 150 mm. L'empreinte des entrées change, la racine aussi : le sceau ne vaut plus." },
+  { at: A.sceau, titre: "Le sceau", texte: "Les trois empreintes donnent la racine du dossier. L'émetteur la signe deux fois, avec deux familles de maths : casser l'une ne suffit pas." },
+  { at: A.verif, titre: "La vérification, hors ligne", texte: "N'importe qui recalcule les empreintes avec un outil public, sans réseau ni compte, et contrôle les deux signatures." },
+  { at: A.alteration, titre: "Une altération", texte: "Le diamètre passe de 200 à 150 mm. L'empreinte des entrées change, la racine aussi : le sceau ne vaut plus." },
   { at: A.limites, titre: "Ce que le sceau ne dit pas", texte: "Il prouve l'intégrité du calcul. Il ne prouve pas que l'ouvrage construit est conforme : cela relève d'un témoin indépendant." },
 ];
 

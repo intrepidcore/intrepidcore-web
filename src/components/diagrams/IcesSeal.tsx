@@ -102,7 +102,7 @@ export function IcesSeal() {
             <rect key={i} x={92 + i * 7.6} y={160} width="5.2" height="8" fill={i < Math.round(16 * segment(seal, 0.4, 0.9)) ? "var(--ink)" : "var(--line)"} />
           ))}
           <text x={152} y={184} textAnchor="middle" className="text-[10px]" fill="var(--ink-3)">
-            empreinte SHA3-256, signature Ed25519
+            empreinte SHA3-256, double signature
           </text>
         </g>
         {/* Cadenas : la signature scelle le résultat */}

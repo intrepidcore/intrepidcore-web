@@ -48,17 +48,17 @@ const TRANSITIONS = [
 const GARANTIES = [
   {
     nom: "Intégrité du calcul",
-    force: "Absolue",
+    force: "Forte",
     texte:
       "Le résultat scellé provient de ces entrées, via ce moteur, sans altération depuis la signature.",
-    note: "SHA3-256 et Ed25519, standards publics éprouvés depuis plus d'une décennie.",
+    note: "Deux signatures de familles mathématiques différentes, Ed25519 et SLH-DSA. La garantie tient tant que l'une des deux et l'empreinte SHA3-256 résistent.",
     niveau: 3,
   },
   {
     nom: "Attribution",
     force: "Conditionnelle",
     texte:
-      "Un acteur identifié, à une clé enrôlée par une autorité reconnue, a produit cette signature à un instant donné.",
+      "Un acteur identifié, à une clé enrôlée par une autorité reconnue, a produit cette signature. Un registre daté peut prouver qu'elle existait avant une date.",
     note: "Dépend de la gouvernance du registre de confiance, cédée par phases.",
     niveau: 2,
   },
@@ -72,11 +72,31 @@ const GARANTIES = [
   },
 ];
 
+const CORRECTIONS = [
+  {
+    nom: "La date et le projet sont signés",
+    avant: "On pouvait changer la date affichée ou le nom du projet sans casser le sceau.",
+    apres: "Tout le document est signé. Le moindre changement fait refuser le sceau.",
+  },
+  {
+    nom: "Une clé volée ne sert plus à antidater",
+    avant: "Une clé révoquée passait encore si l'on reculait la date.",
+    apres:
+      "Elle est refusée, sauf si un registre daté prouve que le sceau existait avant la révocation.",
+  },
+  {
+    nom: "Deux familles de maths au lieu d'une",
+    avant: "Toute la preuve reposait sur un seul algorithme de signature.",
+    apres:
+      "Deux signatures sont exigées, et la preuve se renouvelle avant qu'un algorithme vieillisse.",
+  },
+];
+
 const PHASES = [
   {
     nom: "Standard bien public",
     texte:
-      "Spécification, vecteurs de test et vérificateur de référence (Python et Rust, en ligne de commande) publiés sous licence ouverte, dans une première version bornée.",
+      "Spécification, vecteurs de test et vérificateur de référence (Python et Rust, en ligne de commande) publiés sous licence ouverte. Le format 0.2 est public depuis le 29 décembre 2026.",
     fait: true,
   },
   {
@@ -88,7 +108,7 @@ const PHASES = [
   {
     nom: "Attribution",
     texte:
-      "Clés à durée de vie courte, horodatage en deux paliers, révocation asynchrone.",
+      "Clés à durée de vie courte et registre public tenu par plusieurs organismes. Le format et l'outil sont prêts, le registre reste à ouvrir.",
     fait: false,
   },
   {
@@ -116,7 +136,7 @@ export default function IcesPage() {
     <>
       <JsonLd donnees={filAriane(["ICES", "/produits/ices"])} />
       <PageIntro
-        kicker="Standard ouvert, version 4.0 du livre blanc"
+        kicker="Standard ouvert, format 0.2, livre blanc 4.1"
         title="ICES lie chaque note de calcul à ses entrées et à son auteur"
         lede="Gratuit à produire et à vérifier, contrôlable hors ligne avec un outil public. ICES dit précisément ce qu'il garantit, et ce qu'il ne garantit pas."
         aside={
@@ -160,8 +180,8 @@ export default function IcesPage() {
         <IcesStory />
         <p className="shell mt-4 pb-20 text-caption text-ink-3 md:pb-28">
           Démonstration calculée pour cette page : empreintes SHA3-256 réelles
-          d&apos;un petit dossier, signature Ed25519 produite avec une clé de
-          démonstration non enrôlée. Le format est simplifié pour
+          d&apos;un petit dossier, signatures Ed25519 et SLH-DSA produites avec des
+          clés de démonstration non enrôlées. Le format est simplifié pour
           l&apos;illustration ; le format ICES est décrit dans le livre blanc.
         </p>
       </section>
@@ -208,9 +228,9 @@ export default function IcesPage() {
             <p>
               Un sceau valide atteste l&apos;intégrité du dossier et son
               origine. Il n&apos;atteste pas que le modèle est physiquement
-              correct. Le vérificateur de référence est public depuis le 5
-              novembre 2026, en ligne de commande ; son horodatage reprend la
-              date déclarée par l&apos;émetteur.
+              correct. Le vérificateur est public, en ligne de commande. Il
+              distingue la date déclarée par le signataire et la date prouvée
+              par un registre.
             </p>
           </SectionHead>
           <ScrollLine tone="night" className="pt-0">
@@ -222,7 +242,7 @@ export default function IcesPage() {
                 ],
                 [
                   "Sceau",
-                  "ICES scelle le résultat : empreinte SHA3-256, signature Ed25519 déterministe.",
+                  "ICES scelle le document entier : empreinte SHA3-256 et deux signatures, Ed25519 et SLH-DSA.",
                 ],
                 [
                   "Vérification",
@@ -247,7 +267,54 @@ export default function IcesPage() {
         </div>
       </section>
 
-      <section className="py-20 md:py-28">
+      <section id="version-0-2" className="py-20 md:py-28">
+        <div className="shell">
+          <SectionHead title="Trois faiblesses trouvées par nous, corrigées dans le format 0.2">
+            <p>
+              Fin décembre 2026, nous avons attaqué notre propre format. Voici ce
+              que la première version laissait passer, et ce que fait la
+              nouvelle.
+            </p>
+          </SectionHead>
+          <ul>
+            {CORRECTIONS.map((c) => (
+              <li
+                key={c.nom}
+                data-reveal="lift"
+                className="grid-12 gap-y-4 border-t border-line-strong py-8"
+              >
+                <h3 className="col-span-12 text-h4 font-normal md:col-span-4">
+                  {c.nom}
+                </h3>
+                <p className="col-span-12 text-small text-ink-3 md:col-span-4">
+                  <span className="block text-ink-2">Format 0.1</span>
+                  {c.avant}
+                </p>
+                <p className="col-span-12 text-small text-ink md:col-span-4">
+                  <span className="block text-cyan-ink">Format 0.2</span>
+                  {c.apres}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <div className="border-t border-line-strong pt-8">
+          <p className="max-w-[70ch] text-small text-ink-2">
+            Un sceau 0.1 garde sa valeur pour les entrées, les résultats et les
+            contrôles. Il ne doit pas servir à établir une date ni un projet.
+            Deux points restent ouverts : aucun registre public n&apos;est encore
+            en service, et aucun cryptographe indépendant n&apos;a audité
+            l&apos;ensemble.
+          </p>
+          </div>
+          <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+            <TextLink href="/publications/conduite-et-signature">
+              Pourquoi une signature peut vieillir plus vite qu&apos;une conduite
+            </TextLink>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-paper-2 py-20 md:py-28">
         <div className="shell">
           <SectionHead title="Le sceau ne se vend pas">
             <p>
@@ -260,7 +327,7 @@ export default function IcesPage() {
         </div>
       </section>
 
-      <section id="gouvernance" className="bg-paper-2 py-20 md:py-28">
+      <section id="gouvernance" className="py-20 md:py-28">
         <div className="shell">
           <SectionHead title="Une gouvernance cédée par phases">
             <p>
@@ -308,7 +375,7 @@ export default function IcesPage() {
         </div>
       </section>
 
-      <section id="bailleurs" className="py-20 md:py-28">
+      <section id="bailleurs" className="bg-paper-2 py-20 md:py-28">
         <div className="shell grid-12 items-end gap-y-8">
           <div className="col-span-12 lg:col-span-8">
             <h2 className="text-h2 font-light tracking-[-0.02em] text-balance">

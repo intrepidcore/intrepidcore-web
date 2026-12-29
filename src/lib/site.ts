@@ -16,7 +16,7 @@ export const EXTERNAL = {
   medium: "https://medium.com/@serge.tdjato",
   substack: "https://sergetabedjato.substack.com",
   icesRepo: "https://github.com/intrepidcore/intrepidcore-ices",
-  whitepaper: "/whitepapers/ICES-whitepaper-v4.pdf",
+  whitepaper: "/whitepapers/ICES-whitepaper-v4-1.pdf",
 } as const;
 
 /** Bêta de LCPI V1 : reportée le 27 décembre 2026. Changer la date ici quand elle est fixée, toutes les pages suivent. */
@@ -27,7 +27,7 @@ export const BETA = {
   candidatures: "Les candidatures sont closes depuis le 26 décembre 2026",
 } as const;
 
-/** Nombre de pages du livre blanc servi, vérifié sur le fichier le 18 décembre 2026. */
+/** Nombre de pages du livre blanc servi, vérifié sur le fichier v4.1 le 29 décembre 2026. */
 export const WHITEPAPER_PAGES = 41;
 
 export type NavLink = { label: string; href: string; note?: string; external?: boolean; sous?: NavLink[] };

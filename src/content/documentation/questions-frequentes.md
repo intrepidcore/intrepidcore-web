@@ -36,6 +36,10 @@ Les candidatures sont closes depuis le 26 décembre 2026. La bêta est reportée
 
 Non. La spécification et les vérificateurs sont publics, sous licence ouverte.
 
+## J'ai un sceau au format 0.1, que vaut-il ?
+
+Il prouve toujours que les entrées, les résultats et les contrôles n'ont pas changé. Il ne protège ni la date ni le nom du projet. Pour un dossier important, demandez un nouveau sceau au format 0.2.
+
 ## Un sceau ICES garantit-il que le calcul est juste ?
 
 Non. Il garantit que le document n'a pas changé et identifie son signataire. Voyez [Lire le verdict du vérificateur ICES](/documentation/verdicts-ices).
