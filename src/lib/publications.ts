@@ -10,7 +10,7 @@ export type Block =
 
 export type Article = {
   slug: string;
-  source: "medium" | "substack";
+  source: "medium" | "substack" | "intrepidcore";
   title: string;
   subtitle: string;
   date: string;
@@ -31,6 +31,7 @@ export const CATEGORIES = ["Structures", "Hydraulique", "Fiabilité", "Vérifica
 export const SOURCE_LABEL: Record<Article["source"], string> = {
   medium: "Medium",
   substack: "Substack",
+  intrepidcore: "intrepidcore.net",
 };
 
 /**
@@ -38,6 +39,7 @@ export const SOURCE_LABEL: Record<Article["source"], string> = {
  * longueur qu'ils montrent. Le titre de l'article, sur la page, ne change pas.
  */
 const TITRES_COURTS: Record<string, string> = {
+  "conduite-et-signature": "Signature numérique : la preuve doit durer autant que l'ouvrage",
   "savoir-verifier-un-resultat-compte": "Vérifier un résultat compte plus que manier le logiciel",
   "notre-solveur-de-structures-a-fini": "Notre solveur de structures est développé, pas encore approuvé",
   "remplacer-un-mailleur-de-reference": "Remplacer un mailleur de référence, cas par cas",

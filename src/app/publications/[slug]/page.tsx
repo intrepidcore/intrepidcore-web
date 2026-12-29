@@ -97,7 +97,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     publisher: EDITEUR,
     // La page du site fait foi ; la parution d'origine est citée à part.
     mainEntityOfPage: absolue(`/publications/${a.slug}`),
-    sameAs: a.url,
+    ...(a.source === "intrepidcore" ? {} : { sameAs: a.url }),
   };
 
   return (
@@ -118,9 +118,11 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <span>Serge TABE DJATO</span>
             <time dateTime={a.date}>{formatDate(a.date)}</time>
             {a.readingMinutes ? <span>{a.readingMinutes} min de lecture</span> : null}
-            <a href={a.url} target="_blank" rel="noopener noreferrer" className="ml-auto text-cyan-ink underline underline-offset-4">
-              Article d&apos;origine sur {SOURCE_LABEL[a.source]}
-            </a>
+            {a.source === "intrepidcore" ? null : (
+              <a href={a.url} target="_blank" rel="noopener noreferrer" className="ml-auto text-cyan-ink underline underline-offset-4">
+                Article d&apos;origine sur {SOURCE_LABEL[a.source]}
+              </a>
+            )}
           </div>
         </div>
       </header>
@@ -146,8 +148,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <Render key={i} b={b} />
           ))}
           <p className="!mt-12 border-t border-line pt-6 text-small text-ink-3">
-            Publié le {formatDate(a.date)} sur {SOURCE_LABEL[a.source]}. Texte repris sans modification ; les liens renvoient aux sources citées
-            par l&apos;auteur.
+            {a.source === "intrepidcore"
+              ? `Publié le ${formatDate(a.date)}. Première parution sur ce site.`
+              : `Publié le ${formatDate(a.date)} sur ${SOURCE_LABEL[a.source]}. Texte repris sans modification ; les liens renvoient aux sources citées par l’auteur.`}
           </p>
         </div>
       </div>

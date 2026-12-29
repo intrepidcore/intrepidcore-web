@@ -1,5 +1,178 @@
 [
  {
+  "slug": "conduite-et-signature",
+  "source": "intrepidcore",
+  "title": "La conduite tiendra 40 ans, la signature peut-être pas",
+  "subtitle": "Des faiblesses viennent d’être trouvées dans des maths qui protègent Internet. Pour un ingénieur, le risque porte sur les notes de calcul déjà signées.",
+  "date": "2026-12-30",
+  "url": "https://intrepidcore.net/publications/conduite-et-signature",
+  "author": "serge TABE DJATO",
+  "category": "Vérification",
+  "readingMinutes": 5,
+  "reproduced": true,
+  "note": "",
+  "cover": "/publications/conduite-et-signature/image-01.webp",
+  "blocks": [
+   {
+    "type": "figure",
+    "src": "/publications/conduite-et-signature/image-01.webp",
+    "width": 1600,
+    "height": 900,
+    "alt": "Une note de calcul dont le sceau de cire daté de 2026 se brise, devant une conduite en fonte intacte",
+    "caption": "Le sceau se brise, la conduite tient. Illustration 3D IntrepidCore.",
+    "origin": ""
+   },
+   {
+    "type": "p",
+    "html": "Imaginons la scène. Nous sommes en 2045. Une conduite éclate sous une route, un quartier perd l’eau pendant trois jours, et l’assureur demande la note de calcul de 2026. Le fichier sort des archives. Il annonce un diamètre de 90 mm, il porte votre nom, et le logiciel affiche une signature valide."
+   },
+   {
+    "type": "p",
+    "html": "Vous aviez calculé 110 mm. Vous vous en souvenez très bien. Le fichier dit le contraire, et la signature lui donne raison."
+   },
+   {
+    "type": "p",
+    "html": "Cette scène suppose qu’entre 2026 et 2045, quelqu’un ait appris à imiter votre signature numérique. Un événement récent m’oblige à prendre cette hypothèse au sérieux."
+   },
+   {
+    "type": "h2",
+    "text": "Ce qui s’est passé en décembre"
+   },
+   {
+    "type": "p",
+    "html": "Le 2 décembre 2026, trois autorités américaines ont averti que des laboratoires d’intelligence artificielle leur avaient signalé des découvertes touchant <a href=\"https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance\">une partie de la cryptographie en service</a>. Trois jours plus tard, OpenAI et Anthropic ont confirmé que leurs chercheurs avaient trouvé, chacun de leur côté, <a href=\"https://openai.com/index/joint-statement-recent-advances-cryptography/\">des faiblesses dans les fondements mathématiques</a> de certains mécanismes."
+   },
+   {
+    "type": "p",
+    "html": "Il faut lire ces textes avec soin. Ils parlent d’absence de menace immédiate. Ils ne nomment pas les algorithmes concernés, et ils précisent que les nouvelles normes dites post-quantiques ne sont pas touchées. La presse évoque les courbes elliptiques, sans confirmation officielle. Le 18 décembre, l’agence française de cybersécurité a pourtant recommandé <a href=\"https://www.lemondeinformatique.fr/cybersecurite-conformite/face-aux-progres-de-l-ia-l-anssi-recommande-de-renforcer-la-cryptographie-rsa-et-ecc\">d’allonger les clés de cette famille</a> en attendant de migrer."
+   },
+   {
+    "type": "p",
+    "html": "Je ne sais donc pas quelle signature tombera, ni quand. Je sais en revanche que la question vient de changer d’échelle de temps."
+   },
+   {
+    "type": "h2",
+    "text": "Un algorithme vieillit plus vite qu’un tuyau"
+   },
+   {
+    "type": "p",
+    "html": "Une conduite en polyéthylène est calculée pour tenir cinquante ans, et beaucoup de réseaux servent plus longtemps que prévu. Un algorithme de cryptographie vit rarement aussi vieux. Le chiffrement DES a tenu vingt et un ans avant qu’une machine le casse en public. L’empreinte MD5 a tenu douze ans, et SHA-1 vingt-deux. SIKE, présenté en 2017 comme un candidat pour l’avenir, est tombé en 2022 devant un ordinateur ordinaire."
+   },
+   {
+    "type": "figure",
+    "src": "/publications/conduite-et-signature/image-02.webp",
+    "width": 1614,
+    "height": 926,
+    "alt": "Durées entre publication et première attaque publique réussie : SIKE 5 ans, MD5 12 ans, DES 21 ans, SHA-1 22 ans ; Ed25519 tient depuis 15 ans ; une conduite d’eau est calculée pour 50 ans",
+    "caption": "Durée entre la publication d’un algorithme et la première attaque publique réussie, comparée à la durée de calcul d’une conduite en polyéthylène.",
+    "origin": ""
+   },
+   {
+    "type": "p",
+    "html": "L’informatique s’en accommode, car un message chiffré perd souvent son intérêt en quelques années. Un ouvrage, non. On rouvre un dossier de réseau quand la conduite casse, quand le quartier double, quand un tribunal cherche un responsable. La preuve doit alors être plus solide que le jour de la signature."
+   },
+   {
+    "type": "h2",
+    "text": "Le danger regarde vers le passé"
+   },
+   {
+    "type": "p",
+    "html": "On imagine le faussaire qui signe un document demain. Le vrai risque concerne hier. Si une signature devient imitable en 2035, un faux daté de 2026 ressemble trait pour trait à un vrai de 2026. Votre signature d’aujourd’hui perd sa valeur rétroactivement, sans que vous ayez commis la moindre erreur."
+   },
+   {
+    "type": "p",
+    "html": "Ajouter la date dans la signature paraît régler le problème. J’y ai cru aussi. En reprenant notre propre format, j’ai compris que cela ne suffisait pas. Celui qui sait imiter votre signature choisit la date qu’il signe. Il écrit 2026, et la signature est exacte."
+   },
+   {
+    "type": "h2",
+    "text": "Trois réponses, empruntées au métier"
+   },
+   {
+    "type": "p",
+    "html": "<strong>Deux serrures de fabricants différents.</strong> Sur un réseau, on évite de confier la sécurité à une vanne unique. Pour un document, on peut signer deux fois, avec deux familles de maths sans rapport entre elles. La première repose sur les courbes elliptiques. La seconde, <a href=\"https://csrc.nist.gov/pubs/fips/205/final\">normalisée en 2024 sous le nom SLH-DSA</a>, repose sur les seules fonctions de hachage. Si l’une cède, l’autre tient encore la porte."
+   },
+   {
+    "type": "figure",
+    "src": "/publications/conduite-et-signature/image-03.webp",
+    "width": 1600,
+    "height": 900,
+    "alt": "Deux cadenas différents ferment une barre d’acier ; l’anse du premier est coupée, le second tient",
+    "caption": "Le premier cadenas est coupé, la barre reste fermée. Illustration 3D IntrepidCore.",
+    "origin": ""
+   },
+   {
+    "type": "p",
+    "html": "<strong>Un registre qui date à votre place.</strong> Le jour de la signature, on dépose l’empreinte du document dans un registre où l’on peut ajouter une ligne, et d’où l’on ne peut rien retirer. L’empreinte ne révèle rien du contenu. Elle prouve que le document existait ce jour-là. Un faux fabriqué en 2045 arrive avec dix-neuf ans de retard, et le registre le montre."
+   },
+   {
+    "type": "figure",
+    "src": "/publications/conduite-et-signature/image-04.webp",
+    "width": 1600,
+    "height": 900,
+    "alt": "Huit notes scellées reliées par des tuyaux de laiton à une plaque de registre datée ; le chemin d’une seule note est éclairé",
+    "caption": "Huit notes, un seul point daté. Le tuyau clair suit le chemin de preuve d’une note jusqu’au registre. Illustration 3D IntrepidCore.",
+    "origin": ""
+   },
+   {
+    "type": "p",
+    "html": "J’aime voir ce registre comme un réseau. Les empreintes se rejoignent deux par deux, comme des branches qui confluent, jusqu’à un point unique que l’on signe et que l’on date. Pour contrôler une note, il suffit de suivre son chemin jusqu’au collecteur. Les autres notes restent chez leurs auteurs."
+   },
+   {
+    "type": "p",
+    "html": "<strong>Une vanne posée d’avance.</strong> On n’attend pas la fuite pour prévoir l’isolement d’un tronçon. Un format de preuve doit pouvoir changer d’algorithme sans tout refaire. Avant qu’une famille de maths ne tombe, on redépose l’ancienne preuve sous une protection plus récente. Des milliers de documents passent en une seule opération."
+   },
+   {
+    "type": "h2",
+    "text": "Nous avons commencé par nous"
+   },
+   {
+    "type": "p",
+    "html": "Chez IntrepidCore, nous développons ICES, un format ouvert qui scelle les notes de calcul pour qu’un bureau de contrôle ou un bailleur puisse les vérifier sans connexion. En le relisant à la lumière de cette actualité, j’ai trouvé trois faiblesses. La première version ne portait qu’une signature. Elle ne protégeait ni la date ni le nom du projet. Et une clé volée puis révoquée restait acceptée si l’on reculait la date affichée."
+   },
+   {
+    "type": "p",
+    "html": "La version 0.2 corrige ces trois points. Le document entier est signé, avec deux familles de maths. Une clé révoquée est refusée, sauf si un registre prouve que le sceau existait avant la révocation. L’outil de vérification porte aussi une date limite. Passé ce délai, il demande une mise à jour, qui peut voyager sur une clé USB jusqu’à un chantier isolé."
+   },
+   {
+    "type": "p",
+    "html": "Deux limites demeurent, et je préfère les écrire. Le format et l’outil savent utiliser un registre, mais il reste à ouvrir un registre public tenu par plusieurs organismes. Et ce travail attend encore l’examen d’un cryptographe indépendant."
+   },
+   {
+    "type": "h2",
+    "text": "Ce que vous pouvez faire dès maintenant"
+   },
+   {
+    "type": "list",
+    "ordered": false,
+    "items": [
+     "Demander à votre fournisseur de signature quel algorithme il emploie, et ce qu’il prévoit le jour où cet algorithme sera abandonné.",
+     "Faire horodater vos dossiers importants par un tiers, au moment où vous les signez.",
+     "Garder les données d’entrée et la version du logiciel avec la note, pour qu’un confrère puisse refaire le calcul."
+    ]
+   },
+   {
+    "type": "p",
+    "html": "Signer une note, c’est accepter d’en répondre longtemps. La preuve qui porte ce nom mérite d’être dimensionnée comme le reste, pour la durée de l’ouvrage et avec une marge."
+   },
+   {
+    "type": "h2",
+    "text": "Sources"
+   },
+   {
+    "type": "list",
+    "ordered": false,
+    "items": [
+     "<a href=\"https://openai.com/index/joint-statement-recent-advances-cryptography/\">Déclaration commune d’OpenAI et d’Anthropic</a>, 5 décembre 2026.",
+     "<a href=\"https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance\">The Record</a>, sur l’avis des autorités américaines, 2 décembre 2026.",
+     "<a href=\"https://www.lemondeinformatique.fr/cybersecurite-conformite/face-aux-progres-de-l-ia-l-anssi-recommande-de-renforcer-la-cryptographie-rsa-et-ecc\">Le Monde Informatique</a>, sur l’avis de l’ANSSI du 18 décembre 2026.",
+     "Durées du graphique. DES, <a href=\"https://csrc.nist.gov/pubs/fips/46/final\">norme de 1977</a>, cassé par la machine de l’Electronic Frontier Foundation en juillet 1998. MD5, <a href=\"https://www.rfc-editor.org/rfc/rfc1321\">1992</a>, <a href=\"https://eprint.iacr.org/2004/199\">collisions en 2004</a>. SHA-1, 1995, <a href=\"https://shattered.io/\">collision en 2017</a>. SIKE, 2017, <a href=\"https://eprint.iacr.org/2022/975\">attaque de 2022</a>.",
+     "Registre à ajout seul, <a href=\"https://www.rfc-editor.org/rfc/rfc9162\">RFC 9162</a>. Renouvellement des preuves, <a href=\"https://www.rfc-editor.org/rfc/rfc4998\">RFC 4998</a>.",
+     "La vidéo qui a lancé cette réflexion, <a href=\"https://youtu.be/UkrdMCi10KE\">« L’humanité s’est piégée toute seule »</a>, Grand Angle Nova, 27 décembre 2026."
+    ]
+   }
+  ]
+ },
+ {
   "slug": "savoir-verifier-un-resultat-compte",
   "source": "substack",
   "title": "Savoir vérifier un résultat compte désormais plus que savoir manier le logiciel",
