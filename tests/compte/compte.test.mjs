@@ -35,6 +35,18 @@ async function testeur(places = 1, fin = B.maintenant() + 80 * JOUR) {
   return { compte, droit, code: (await P.nouveauCodePour(droit.id)).affiche };
 }
 
+test("le certificat public de la cérémonie du 16 décembre se vérifie ici comme dans LCPI", () => {
+  // Signé par l'outil hors ligne, dans un autre langage : même forme canonique, à l'octet près.
+  const certificat = {
+    schema: "lcpi.certificat.v1", certificat_id: "cert-emission-2026-12", cle_emission_id: "emission-2026-12",
+    cle_emission: "685c5b52232aa0b9ce423ac4b9763c6712e0ec8b894ca1048599ebc6e62f3911", valide_du: 1797379200, valide_au: 1812931199,
+    proof: { alg: "Ed25519", key_id: "ic-racine-2026", signature: "NX6hpO9114gcIokODdJOdBTqWMVzPfebRXbIHwjn3o97kzrh7OMS39+EOhH1vM/GxK7hRKAto5/VBEpt/WnyAA==" },
+  };
+  const vraieRacine = "af85b8f62cd72c1afb059621631360cd6edef431f60ca8a1baa7b8cb15d86655";
+  assert.ok(L0.authentique(certificat, vraieRacine));
+  assert.ok(!L0.authentique({ ...certificat, valide_au: certificat.valide_au + 1 }, vraieRacine));
+});
+
 test("un code se relit malgré la casse et les espaces, et une faute se voit", () => {
   const { affiche, code } = C.nouveauCode(Buffer.from("secret"), "aa");
   assert.match(affiche, /^[A-HJ-NP-Z2-9]{4}(-[A-HJ-NP-Z2-9]{4}){3}$/);
