@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 export type MenuArticle = { slug: string; title: string; dateLabel: string; category: string; cover: string | null };
 
 const QUICK = [
+  { label: "Mon compte", href: "/compte" },
   { label: "LinkedIn", href: EXTERNAL.linkedin },
   { label: "Medium", href: EXTERNAL.medium },
   { label: "Substack", href: EXTERNAL.substack },

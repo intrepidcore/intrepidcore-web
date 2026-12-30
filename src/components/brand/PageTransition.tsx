@@ -113,6 +113,7 @@ export function PageTransition() {
       const a = (e.target as Element).closest("a");
       if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
       const url = new URL(a.href, location.href);
+      if (a.dataset.horsRouteur !== undefined) return; // adresse servie hors des pages, par exemple le départ vers Google
       if (url.origin !== location.origin || url.pathname === location.pathname || /\.[a-z0-9]+$/i.test(url.pathname)) return;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       e.preventDefault();

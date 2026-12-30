@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "verifier": "node scripts/verifier-site.mjs",
+    "essais": "node --test \"tests/**/*.test.mjs\"",
     "propositions": "node --env-file-if-exists=.env.local scripts/propositions.mjs"
   },
   "dependencies": {

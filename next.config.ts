@@ -7,6 +7,17 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      // Pages personnelles : ni cadre étranger, ni adresse transmise, ni copie en cache.
+      {
+        source: "/compte/:chemin*",
+        headers: [
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'none'; form-action 'self'; base-uri 'none'" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Cache-Control", value: "private, no-store" },
+        ],
+      },
       // Images et vidéo de la séquence Structure : gardées un mois par le navigateur. Les remplacer demande un nouveau dossier.
       { source: "/lcpi/structure/sequence/:chemin*", headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }] },
     ];

@@ -1,0 +1,66 @@
+{
+  "schema": "lcpi.matrice.v1",
+  "version": 1,
+  "source": "note de paliers et prix 0.6 et cahier des charges du gestionnaire de licences 0.2",
+  "majoration_mensuelle_pourcent": 20,
+  "capacites_de_base": ["ices.seal", "ices.verify", "project.open", "project.export"],
+  "paliers": [
+    {
+      "palier": "starter",
+      "payant": false,
+      "machines": 0,
+      "plafonds": { "noeuds_aep": 50, "barres_structure": 100, "bassins_assainissement": 15 },
+      "capacites": []
+    },
+    {
+      "palier": "etudiant",
+      "payant": true,
+      "machines": 1,
+      "plafonds": { "noeuds_aep": 150, "barres_structure": 400, "bassins_assainissement": 50 },
+      "capacites": ["explore.multiobjectif"]
+    },
+    {
+      "palier": "etablissement",
+      "payant": true,
+      "machines": 50,
+      "plafonds": { "noeuds_aep": 150, "barres_structure": 400, "bassins_assainissement": 50 },
+      "capacites": ["explore.multiobjectif", "review.circuit"]
+    },
+    {
+      "palier": "pro",
+      "payant": true,
+      "machines": 1,
+      "plafonds": {},
+      "capacites": ["explore.multiobjectif", "plans.cahier"]
+    },
+    {
+      "palier": "max",
+      "payant": true,
+      "machines": 1,
+      "plafonds": {},
+      "capacites": [
+        "explore.multiobjectif",
+        "plans.cahier",
+        "explore.montecarlo",
+        "explore.pareto",
+        "decision.multicritere",
+        "interop.bim",
+        "review.circuit"
+      ]
+    },
+    {
+      "palier": "beta",
+      "payant": false,
+      "machines": 1,
+      "plafonds": {},
+      "capacites": ["explore.multiobjectif", "plans.cahier"]
+    },
+    {
+      "palier": "evaluation",
+      "payant": false,
+      "machines": 1,
+      "plafonds": {},
+      "capacites": ["explore.multiobjectif", "plans.cahier"]
+    }
+  ]
+}

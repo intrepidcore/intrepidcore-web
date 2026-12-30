@@ -3,7 +3,7 @@ import { LegalLayout } from "@/components/site/LegalLayout";
 
 export const metadata: Metadata = {
   title: "Politique de cookies",
-  description: "Ce site ne dépose aucun cookie. Il garde une seule information technique dans votre navigateur.",
+  description: "Ce site ne dépose aucun cookie de suivi. Un cookie sert seulement à garder ouvert votre compte, si vous en avez un.",
   alternates: { canonical: "/politique-cookies" },
 };
 
@@ -11,13 +11,21 @@ export default function CookiesPage() {
   return (
     <LegalLayout
       titre="Politique de cookies"
-      chapo="Ce site ne dépose aucun cookie, et c'est pourquoi il ne vous demande pas votre consentement."
-      majLe="18 décembre 2026"
+      chapo="Ce site ne dépose aucun cookie de suivi, et c'est pourquoi il ne vous demande pas votre consentement."
+      majLe="30 décembre 2026"
       sections={[
         {
           id: "cookies",
           titre: "Cookies déposés",
-          contenu: <p>Aucun. Le site n&apos;utilise ni cookie de mesure d&apos;audience, ni cookie publicitaire, ni cookie de réseau social.</p>,
+          contenu: (
+            <>
+              <p>Aucun si vous lisez seulement le site. Il n&apos;utilise ni cookie de mesure d&apos;audience, ni cookie publicitaire, ni cookie de réseau social.</p>
+              <p>
+                Si vous ouvrez votre compte, un cookie nécessaire garde votre session pendant trente jours au plus ; il s&apos;efface quand vous vous
+                déconnectez. La connexion avec Google en dépose un second, le temps du passage chez Google, dix minutes au plus.
+              </p>
+            </>
+          ),
         },
         {
           id: "stockage",

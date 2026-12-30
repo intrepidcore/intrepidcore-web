@@ -14,7 +14,7 @@ export default function ConfidentialitePage() {
     <LegalLayout
       titre="Politique de confidentialité"
       chapo="Ce site n'a ni outil de mesure d'audience, ni traceur publicitaire. Il contient un seul formulaire, celui des partenariats. Voici précisément ce qui est traité."
-      majLe="25 décembre 2026"
+      majLe="30 décembre 2026"
       aValider={[
         "Durée maximale de conservation des propositions de partenariat, à fixer.",
         "Adresse électronique à laquelle exercer vos droits, à publier dès sa création.",
@@ -72,6 +72,31 @@ export default function ConfidentialitePage() {
                 votre adresse IP est gardée en mémoire au plus une heure ; elle n&apos;est jamais enregistrée avec votre proposition.
               </p>
               <p>Pour corriger ou supprimer une proposition, citez la référence reçue à l&apos;envoi.</p>
+            </>
+          ),
+        },
+        {
+          id: "compte",
+          titre: "Compte IntrepidCore et activation de LCPI",
+          contenu: (
+            <>
+              <p>
+                <strong>Le compte</strong> garde votre nom, votre adresse électronique et votre licence. Le mot de passe n&apos;est jamais enregistré :
+                nous n&apos;en gardons qu&apos;une empreinte. Si vous choisissez Google, nous recevons votre nom, votre adresse et un identifiant, rien
+                d&apos;autre.
+              </p>
+              <p>
+                <strong>LCPI</strong> envoie, seulement quand vous l&apos;activez ou le connectez : votre code d&apos;activation, une empreinte de
+                l&apos;ordinateur, son nom et la version du logiciel. Vos projets et vos calculs ne quittent jamais votre poste.
+              </p>
+              <p>
+                Ces données servent à ouvrir votre licence et à vous laisser changer d&apos;ordinateur. Elles sont conservées dans une base privée chez
+                Cloudflare, dans l&apos;Union européenne. Les courriels partent par Resend. Elles ne sont ni vendues, ni publiées.
+              </p>
+              <p>
+                Depuis votre compte, vous téléchargez vos données ou vous supprimez tout, à tout moment. Pour garder votre session ouverte, le site
+                dépose un cookie, effacé à la déconnexion.
+              </p>
             </>
           ),
         },
