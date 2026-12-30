@@ -36,7 +36,7 @@ export function Footer() {
             </li>
             <li>
               <a href={EXTERNAL.beta} target="_blank" rel="noopener noreferrer" className="flex h-12 items-center justify-center bg-paper px-5 text-small text-ink transition-colors hover:bg-cyan">
-                Rejoindre la bêta
+                Suivre la bêta
               </a>
             </li>
           </ul>

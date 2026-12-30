@@ -84,7 +84,7 @@ export default function LcpiPage() {
             </p>
             <ButtonPair className="mt-10">
               <ButtonLink href={EXTERNAL.beta} external>
-                Rejoindre la bêta de LCPI V1
+                Suivre la bêta de LCPI V1
               </ButtonLink>
               <ButtonLink href="#parcours" variant="line">
                 Voir le parcours d&apos;un calcul
@@ -268,18 +268,17 @@ export default function LcpiPage() {
       <section id="disponibilite" className="py-20 md:py-28">
         <div className="shell grid-12 gap-y-10">
           <div className="col-span-12 lg:col-span-6">
-            <h2 className="text-h2 font-light tracking-[-0.02em] text-balance">La bêta de LCPI V1 est reportée</h2>
+            <h2 className="text-h2 font-light tracking-[-0.02em] text-balance">La bêta de LCPI V1 commence le {BETA.debut}</h2>
             <p className="mt-6 text-body text-ink-2">
-              Elle devait commencer le 28 décembre 2026, et nous nous excusons de ce report. Il nous reste à contrôler les trois modules ensemble,
-              comme un ingénieur s&apos;en servira. {BETA.places}{" "}testeurs au plus essaieront ensuite LCPI pendant un mois, sur un projet réel ou
-              d&apos;école.
+              {BETA.places}{" "}testeurs au plus essaieront LCPI pendant un mois, sur un projet réel ou d&apos;école. La bêta était prévue le
+              28 décembre 2026 : nous avons pris quelques jours de plus pour contrôler les trois modules ensemble.
             </p>
 
           </div>
           <dl className="col-span-12 grid grid-cols-2 gap-px self-start bg-line lg:col-span-5 lg:col-start-8">
             {[
               ["Testeurs", `${BETA.places} au plus`],
-              ["Période", "un mois, nouvelle date bientôt"],
+              ["Période", BETA.periode],
               ["Système", "Windows"],
               ["Candidatures", "closes le 26 décembre"],
             ].map(([k, v]) => (

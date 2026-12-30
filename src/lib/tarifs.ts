@@ -227,7 +227,7 @@ export const FONDATRICE: { prix: number | null; places: number | null; condition
 
 /** Actions de la page selon l'état. Chaque bouton mène à un parcours qui fonctionne aujourd'hui. */
 export const ACTIONS = {
-  essai: { label: "Suivre la bêta", href: EXTERNAL.beta, note: `Bêta de LCPI V1 reportée, ${BETA.periode}.` },
+  essai: { label: "Suivre la bêta", href: EXTERNAL.beta, note: `Bêta de LCPI V1, ${BETA.periode}.` },
   principale:
     ETAT === "commercialisation" && COMPTE_URL
       ? { label: "Souscrire sur votre compte", href: COMPTE_URL, note: "Paiement par Mobile Money, à votre initiative." }

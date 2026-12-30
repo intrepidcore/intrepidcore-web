@@ -19,11 +19,12 @@ export const EXTERNAL = {
   whitepaper: "/whitepapers/ICES-whitepaper-v4-1.pdf",
 } as const;
 
-/** Bêta de LCPI V1 : reportée le 27 décembre 2026. Changer la date ici quand elle est fixée, toutes les pages suivent. */
+/** Bêta de LCPI V1 : ouverte le 3 janvier 2027 (date fixée le 30 décembre 2026). Changer la date ici, toutes les pages suivent. */
 export const BETA = {
   places: 35,
-  periode: "nouvelle date annoncée prochainement",
-  bandeau: "Bêta de LCPI V1 reportée, nouvelle date bientôt",
+  debut: "3 janvier 2027",
+  periode: "du 3 janvier au 3 février 2027",
+  bandeau: "Bêta de LCPI V1 le 3 janvier 2027",
   candidatures: "Les candidatures sont closes depuis le 26 décembre 2026",
 } as const;
 

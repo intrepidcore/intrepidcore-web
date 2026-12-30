@@ -10,7 +10,7 @@ mots: gmsh, calculix, code_aster, epanet, swmm, moteurs, version
 ---
 ## La version distribuée
 
-La bêta de LCPI V1, prévue le 28 décembre 2026, est reportée. La nouvelle date sera annoncée prochainement. Ce sera une version d'essai : ne l'utilisez pas comme seul moyen de vérification d'un ouvrage réel.
+La bêta de LCPI V1 se tient du 3 janvier au 3 février 2027. C'est une version d'essai : ne l'utilisez pas comme seul moyen de vérification d'un ouvrage réel.
 
 ## Les logiciels de référence
 

@@ -30,7 +30,7 @@ Les offres sont présentées sur la page [Tarifs](/tarifs). Aucun paiement n'est
 
 ## Comment participer à la bêta ?
 
-Les candidatures sont closes depuis le 26 décembre 2026. La bêta est reportée, et la nouvelle date sera annoncée prochainement. Les personnes qui ont candidaté suivent leur dossier sur [le site de la bêta](https://beta.intrepidcore.net).
+Les candidatures sont closes depuis le 26 décembre 2026. La bêta se tient du 3 janvier au 3 février 2027. Les personnes qui ont candidaté suivent leur dossier sur [le site de la bêta](https://beta.intrepidcore.net).
 
 ## ICES est-il payant ?
 

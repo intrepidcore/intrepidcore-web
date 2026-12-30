@@ -83,7 +83,7 @@ export default function Home() {
             <ButtonPair className="mt-10">
               <ButtonLink href="/produits/lcpi">Découvrir LCPI</ButtonLink>
               <ButtonLink href={EXTERNAL.beta} variant="line" external>
-                Rejoindre la bêta
+                Suivre la bêta
               </ButtonLink>
             </ButtonPair>
           </div>
@@ -251,9 +251,8 @@ export default function Home() {
           <div className="col-span-12 lg:col-span-8">
             <TypeText as="h2" cadence="titre" text="Essayer LCPI V1 sur un vrai projet" className="block text-h2 font-light tracking-[-0.02em] text-balance" />
             <p className="mt-5 max-w-[60ch] text-body text-ink-2">
-              La bêta devait commencer le 28 décembre 2026. Elle est reportée, et nous nous en excusons : il nous reste à contrôler les trois
-              modules ensemble. {BETA.places}{" "}testeurs au plus essaieront ensuite LCPI pendant un mois, sous Windows, en eau potable, en
-              assainissement ou en structure.
+              La bêta commence le {BETA.debut}. {BETA.places}{" "}testeurs au plus essaieront LCPI pendant un mois, sous Windows, en eau potable,
+              en assainissement ou en structure.
             </p>
           </div>
           <CtaBlocks

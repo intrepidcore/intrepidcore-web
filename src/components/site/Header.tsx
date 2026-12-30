@@ -275,7 +275,7 @@ export function Header({ latest, groupes }: { latest: MenuArticle[]; groupes: Na
                   glassDark ? "bg-paper text-ink hover:bg-cyan" : "bg-ink text-paper hover:bg-cyan-ink",
                 )}
               >
-                Rejoindre la bêta
+                Suivre la bêta
               </a>
               <button
                 ref={toggleRef}
@@ -381,7 +381,7 @@ export function Header({ latest, groupes }: { latest: MenuArticle[]; groupes: Na
 
           <aside style={{ animation: open ? "menu-in 420ms var(--ease-out) 120ms both" : undefined }}>
             <h2 className="border-b border-line pb-3 text-small text-ink-3">LCPI V1</h2>
-            <p className="mt-4 text-small text-ink-2">Bêta reportée, {BETA.periode}. {BETA.candidatures}.</p>
+            <p className="mt-4 text-small text-ink-2">Bêta {BETA.periode}. {BETA.candidatures}.</p>
             <a
               href={EXTERNAL.beta}
               target="_blank"

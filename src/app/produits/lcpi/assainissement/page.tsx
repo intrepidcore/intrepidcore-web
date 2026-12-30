@@ -79,7 +79,7 @@ export default function AssainissementPage() {
           <CtaBlocks
             items={[
               { label: "Revenir à LCPI", href: "/produits/lcpi", note: "Les trois modules, le parcours d'un calcul, l'espace de travail" },
-              { label: "Rejoindre la bêta", href: EXTERNAL.beta, external: true, note: `LCPI V1, ${BETA.periode}` },
+              { label: "Suivre la bêta", href: EXTERNAL.beta, external: true, note: `LCPI V1, ${BETA.periode}` },
             ]}
           />
         </div>

@@ -29,7 +29,7 @@ const CANAUX = [
   },
   {
     titre: "Essayer LCPI",
-    texte: `La bêta de LCPI V1 est reportée, ${BETA.periode}. Elle réunira ${BETA.places} testeurs au plus. ${BETA.candidatures}.`,
+    texte: `La bêta de LCPI V1 se tient ${BETA.periode}, avec ${BETA.places} testeurs au plus. ${BETA.candidatures}.`,
     action: "Suivre la bêta",
     href: EXTERNAL.beta,
   },
