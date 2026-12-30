@@ -45,7 +45,14 @@ export async function nouveauCodePour(droit) {
   return { affiche, expire };
 }
 
-const EN_COURS = "revoque_le=0 AND fin>CAST(? AS INTEGER)";
+const EN_COURS = "revoque_le=0 AND CAST(? AS INTEGER) BETWEEN debut AND fin-1";
+
+/** Un droit futur ne donne rien : LCPI refuserait d'écrire avec une licence qui n'a pas commencé. @param {number | string} debut */
+function pasAvant(debut) {
+  if (Number(debut) <= maintenant()) return;
+  const jour = new Date(Number(debut) * 1000).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  throw new Refus("pas_commence", `Votre licence commence le ${jour}. Recommencez à partir de ce jour : votre code reste valable.`, 403);
+}
 
 /**
  * Droits du compte, avec les ordinateurs qui les occupent.
@@ -130,6 +137,7 @@ async function trouverCode(saisie) {
      FROM cpt_codes k JOIN cpt_droits d ON d.id=k.droit WHERE k.empreinte=?`, [empreinteCode(code)]);
   if (!l) throw new Refus("code_inconnu", "Ce code n'existe pas ou a été remplacé par un plus récent. Vérifiez votre dernier courriel.", 404);
   if (Number(l.revoque_le) || Number(l.fin) <= maintenant()) throw new Refus("droit_echu", "La licence liée à ce code n'est plus en vigueur.", 410);
+  pasAvant(l.debut);
   return l;
 }
 
@@ -274,6 +282,8 @@ export async function liberer(compte, id) {
 export async function fichierHorsLigne(compte, droitId, poste) {
   await limiter(`hors-ligne:${compte}`, 10, 3600);
   const pc = lirePoste(poste);
+  const [futur] = await q("SELECT debut FROM cpt_droits WHERE id=? AND compte=?", [droitId, compte]);
+  if (futur) pasAvant(futur.debut);
   const [droit] = await q(`SELECT * FROM cpt_droits WHERE id=? AND compte=? AND ${EN_COURS}`, [droitId, compte, maintenant()]);
   if (!droit) throw new Refus("droit_absent", "Cette licence n'est plus en vigueur.", 410);
   await emission();

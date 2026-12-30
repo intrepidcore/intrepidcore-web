@@ -64,7 +64,7 @@ export default async function MonCompte({ searchParams }: { searchParams: Promis
               <Ligne
                 key={d.id}
                 titre={`${PALIERS[d.palier]}, ${echeance(d.fin)}`}
-                valeur={d.postes.length ? `Active sur ${(d.postes as { nom: string }[]).map((p) => p.nom).join(", ")}` : `${Number(d.places) > 1 ? `${d.places} ordinateurs` : "Un ordinateur"} à relier`}
+                valeur={Number(d.debut) > maintenant ? `Commence le ${jour(d.debut)}` : d.postes.length ? `Active sur ${(d.postes as { nom: string }[]).map((p) => p.nom).join(", ")}` : `${Number(d.places) > 1 ? `${d.places} ordinateurs` : "Un ordinateur"} à relier`}
                 geste="Recevoir un nouveau code"
               >
                 <p className="mb-5 max-w-[56ch] text-small text-ink-2">Le code part à {c.courriel} et remplace le précédent. Si votre ordinateur a Internet, « Se connecter » dans LCPI suffit, sans code.</p>

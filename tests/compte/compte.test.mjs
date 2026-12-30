@@ -130,6 +130,20 @@ test("un code mal écrit, inconnu, expiré, remplacé ou révoqué est refusé a
   await assert.rejects(P.activer(u.code, { machine: "PC-FAUX" }, "ip2"), refus("machine"));
 });
 
+test("avant son premier jour, une licence n'est ni activée ni servie, et le code reste intact", async () => {
+  const { compte, code, droit } = await testeur();
+  await vieillir("UPDATE cpt_droits SET debut=? WHERE id=?", [B.maintenant() + JOUR, droit.id]);
+  await assert.rejects(P.activer(code, pc("tot"), "ip90"), refus("pas_commence"));
+  await assert.rejects(P.fichierHorsLigne(compte.id, droit.id, pc("tot")), refus("pas_commence"));
+  const d = await P.demander(pc("tot"), "ip90");
+  await P.trancher(d.code, compte.id, true);
+  const r = await P.suivre(d.demande);
+  assert.deepEqual([r.droit, r.licence], ["gratuit", null]);
+  await vieillir("UPDATE cpt_droits SET debut=? WHERE id=?", [B.maintenant() - 1, droit.id]);
+  assert.equal((await P.synchroniser(r.jeton, pc("tot"))).licence.droit.tier, "beta");
+  assert.equal((await P.activer(code, pc("tot"), "ip90")).licence.droit.tier, "beta");
+});
+
 test("la connexion par le navigateur relie l'ordinateur ; sans licence, il reste au palier gratuit", async () => {
   const { compte } = await A.assurer("gratuit@essai.test", "Libre", "inscription");
   const d = await P.demander(pc("g", "Portable"), "ip3");
