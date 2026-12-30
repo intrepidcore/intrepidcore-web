@@ -3,12 +3,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { BETA, EXTERNAL, estActif, type NavGroup } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export type MenuArticle = { slug: string; title: string; dateLabel: string; category: string; cover: string | null };
+
+/** Le site est le même fichier pour tous : la barre lit seule, dans le navigateur, si un compte est ouvert. */
+const sansSuite = () => () => {};
+const compteOuvert = () => /(?:^|; )ic_compte=1/.test(document.cookie);
 
 const QUICK = [
   { label: "LinkedIn", href: EXTERNAL.linkedin },
@@ -75,6 +79,9 @@ function Panneau({ groupe, pathname, onNavigate }: { groupe: NavGroup; pathname:
 
 export function Header({ latest, groupes }: { latest: MenuArticle[]; groupes: NavGroup[] }) {
   const pathname = usePathname();
+  const signale = useSyncExternalStore(sansSuite, compteOuvert, () => false);
+  // Ces deux pages ne s'affichent qu'une fois connecté.
+  const connecte = signale || pathname === "/compte" || pathname.startsWith("/compte/administration");
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [dark, setDark] = useState(false);
@@ -274,7 +281,7 @@ export function Header({ latest, groupes }: { latest: MenuArticle[]; groupes: Na
                   glassDark ? "text-night-ink-2 hover:text-night-ink" : "text-ink-2 hover:text-ink",
                 )}
               >
-                Connexion
+                {connecte ? "Mon compte" : "Connexion"}
               </Link>
               <a
                 href={EXTERNAL.beta}
@@ -342,11 +349,13 @@ export function Header({ latest, groupes }: { latest: MenuArticle[]; groupes: Na
             </p>
             <div className="flex flex-wrap gap-3">
               <Link href="/compte" onClick={close} className="inline-flex h-10 items-center bg-ink px-4 text-small text-paper transition-colors hover:bg-cyan-ink">
-                Se connecter
+                {connecte ? "Ouvrir mon compte" : "Se connecter"}
               </Link>
-              <Link href="/compte/creer" onClick={close} className="inline-flex h-10 items-center border border-ink/20 px-4 text-small text-ink transition-colors hover:border-ink">
-                Créer un compte
-              </Link>
+              {connecte ? null : (
+                <Link href="/compte/creer" onClick={close} className="inline-flex h-10 items-center border border-ink/20 px-4 text-small text-ink transition-colors hover:border-ink">
+                  Créer un compte
+                </Link>
+              )}
             </div>
           </section>
 

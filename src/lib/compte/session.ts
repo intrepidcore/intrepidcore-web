@@ -19,13 +19,19 @@ export const suiteSure = (s: unknown) => (typeof s === "string" && /^\/compte(\/
 export async function poserTemoin(nom: string, valeur: string, duree: number) {
   (await cookies()).set(nom, valeur, { httpOnly: true, secure: !local, sameSite: "lax", path: "/", maxAge: duree });
 }
+/** Dit seulement à la barre du site d'écrire « Mon compte ». Il n'ouvre rien : la session reste dans l'autre témoin, illisible par la page. */
+async function signaler(ouvert: boolean) {
+  (await cookies()).set("ic_compte", ouvert ? "1" : "", { secure: !local, sameSite: "lax", path: "/", maxAge: ouvert ? DUREE_SESSION : 0 });
+}
 export async function entrer(compte: string) {
   await poserTemoin(TEMOIN, await ouvrirSession(compte), DUREE_SESSION);
+  await signaler(true);
 }
 export async function sortir() {
   const secret = await jetonSession();
   if (secret) await fermerSession(secret);
   await poserTemoin(TEMOIN, "", 0);
+  await signaler(false);
 }
 export const jetonSession = async () => (await cookies()).get(TEMOIN)?.value ?? "";
 

@@ -95,7 +95,7 @@ export default function ConfidentialitePage() {
               </p>
               <p>
                 Depuis votre compte, vous téléchargez vos données ou vous supprimez tout, à tout moment. Pour garder votre session ouverte, le site
-                dépose un cookie, effacé à la déconnexion.
+                dépose deux cookies nécessaires, effacés à la déconnexion.
               </p>
             </>
           ),

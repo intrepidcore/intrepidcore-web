@@ -3,7 +3,7 @@ import { LegalLayout } from "@/components/site/LegalLayout";
 
 export const metadata: Metadata = {
   title: "Politique de cookies",
-  description: "Ce site ne dépose aucun cookie de suivi. Un cookie sert seulement à garder ouvert votre compte, si vous en avez un.",
+  description: "Ce site ne dépose aucun cookie de suivi. Seuls des cookies nécessaires à votre compte sont déposés, si vous en avez un.",
   alternates: { canonical: "/politique-cookies" },
 };
 
@@ -22,7 +22,8 @@ export default function CookiesPage() {
               <p>Aucun si vous lisez seulement le site. Il n&apos;utilise ni cookie de mesure d&apos;audience, ni cookie publicitaire, ni cookie de réseau social.</p>
               <p>
                 Si vous ouvrez votre compte, un cookie nécessaire garde votre session pendant trente jours au plus ; il s&apos;efface quand vous vous
-                déconnectez. La connexion avec Google en dépose un second, le temps du passage chez Google, dix minutes au plus.
+                déconnectez. Un second, « ic_compte », dit seulement au menu d&apos;afficher « Mon compte » ; il ne contient que le chiffre 1 et s&apos;efface en
+                même temps. La connexion avec Google en dépose un dernier, le temps du passage chez Google, dix minutes au plus.
               </p>
             </>
           ),
