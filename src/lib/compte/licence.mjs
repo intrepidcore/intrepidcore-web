@@ -8,6 +8,8 @@ import matrice from "./matrice.json" with { type: "json" };
 export const RACINE = { id: "ic-racine-2026", publique: (process.env.COMPTES_BASE_LOCALE && process.env.COMPTES_RACINE_ESSAI) || "af85b8f62cd72c1afb059621631360cd6edef431f60ca8a1baa7b8cb15d86655" };
 export const A_VIE = 253_402_300_799;
 export const JOUR = 86_400;
+/** Date en toutes lettres : « 1er janvier 2027 ». @param {number | string} s secondes */
+export const jour = (s) => new Date(Number(s) * 1000).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).replace(/^1 /, "1er ");
 const GRACE_JOURS = 30;
 
 /** @param {any} v JSON aux clés triées, comme le noyau de LCPI. Les licences ne portent que des textes et des entiers. */

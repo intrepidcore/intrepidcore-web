@@ -92,7 +92,10 @@ test("le code active la licence, une seule fois, sur un seul ordinateur", async 
   assert.equal(d.machine, C.codeMachine("a"));
   assert.equal(d.tier, "beta");
   assert.equal(d.subject.holder_id, droit.reference);
-  assert.ok(d.expires_at - d.issued_at <= 60 * JOUR);
+  assert.equal(d.expires_at, Number(droit.fin), "près du terme, la copie va jusqu'au bout");
+  const loin = await testeur(1, B.maintenant() + 200 * JOUR);
+  const copie = (await P.activer(loin.code, pc("loin"), "ip1")).licence.droit;
+  assert.equal(copie.expires_at - copie.issued_at, 60 * JOUR);
   assert.ok(L0.authentique(certificat, L0.RACINE.publique) && L0.authentique(d, certificat.cle_emission));
   assert.ok(!L0.authentique({ ...d, machine: C.codeMachine("b") }, certificat.cle_emission), "changer d'ordinateur casse la signature");
   // Réponse perdue : le même ordinateur retrouve la même licence.

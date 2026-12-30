@@ -8,13 +8,12 @@ import { LICENCE_BETA } from "@/lib/compte/beta";
 import { coffrePret, etatCle } from "@/lib/compte/coffre.mjs";
 import { envoiPret, TEXTES } from "@/lib/compte/courriels.mjs";
 import { googlePret } from "@/lib/compte/google.mjs";
-import { PALIERS } from "@/lib/compte/licence.mjs";
+import { jour, PALIERS } from "@/lib/compte/licence.mjs";
 import { exigerAdmin } from "@/lib/compte/session";
 
 export const metadata: Metadata = { title: "Administration des comptes" };
 export const maxDuration = 120;
 
-const jour = (s: number | string) => new Date(Number(s) * 1000).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 export default async function Administration() {
   await exigerAdmin();

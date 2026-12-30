@@ -5,13 +5,12 @@ import { Annonce } from "@/components/compte/Annonce";
 import { BoutonGoogle, Ligne, Rubrique } from "@/components/compte/Cadre";
 import { Formulaire, type Champ } from "@/components/compte/Formulaire";
 import { googlePret } from "@/lib/compte/google.mjs";
-import { A_VIE, PALIERS } from "@/lib/compte/licence.mjs";
+import { A_VIE, jour, PALIERS } from "@/lib/compte/licence.mjs";
 import { droitsDe } from "@/lib/compte/postes.mjs";
 import { estAdmin, exigerCompte } from "@/lib/compte/session";
 
 export const metadata: Metadata = { title: "Mon compte" };
 
-const jour = (s: number | string) => new Date(Number(s) * 1000).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const echeance = (fin: number | string) => (Number(fin) >= A_VIE ? "à vie" : `jusqu'au ${jour(fin)}`);
 const MOT: Champ = { nom: "mot_de_passe", libelle: "Votre mot de passe", type: "password", auto: "current-password" };
 

@@ -1,8 +1,8 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import nodemailer from "nodemailer";
+import { jour } from "./licence.mjs";
 
-const jour = (/** @type {number} */ s) => new Date(s * 1000).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const FIN = "\n\nL'équipe IntrepidCore\nhttps://intrepidcore.net";
 const PAS_VOUS = "Si vous n'êtes pas à l'origine de cette demande, ignorez ce message : rien ne change.";
 

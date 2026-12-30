@@ -3,7 +3,7 @@ import { limiter, maintenant, noter, q, Refus } from "./base.mjs";
 import { codeCourt, empreinte, empreinteCode, jeton, lireCode, lireCodeCourt, lireMachine, nouveauCode } from "./codes.mjs";
 import { emission, secretCodes } from "./coffre.mjs";
 import { lireCompte } from "./comptes.mjs";
-import { etablir, JOUR, palier } from "./licence.mjs";
+import { etablir, JOUR, jour, palier } from "./licence.mjs";
 
 /** Une copie en ligne vaut 60 jours et se renouvelle dès qu'il en reste moins de 30. */
 const COPIE = 60 * JOUR;
@@ -50,8 +50,7 @@ const EN_COURS = "revoque_le=0 AND CAST(? AS INTEGER) BETWEEN debut AND fin-1";
 /** Un droit futur ne donne rien : LCPI refuserait d'écrire avec une licence qui n'a pas commencé. @param {number | string} debut */
 function pasAvant(debut) {
   if (Number(debut) <= maintenant()) return;
-  const jour = new Date(Number(debut) * 1000).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-  throw new Refus("pas_commence", `Votre licence commence le ${jour}. Recommencez à partir de ce jour : votre code reste valable.`, 403);
+  throw new Refus("pas_commence", `Votre licence commence le ${jour(debut)}. Recommencez à partir de ce jour : votre code reste valable.`, 403);
 }
 
 /**
@@ -113,7 +112,9 @@ async function signerPour(droit, machine, horsLigne = false) {
   const cle = await emission();
   const compte = await lireCompte(droit.compte);
   const t = maintenant();
-  const expire = Math.min(Number(droit.fin), t + (horsLigne ? COPIE_HORS_LIGNE : COPIE));
+  // Près du terme, la copie va jusqu'au bout : LCPI affiche alors la vraie échéance.
+  const duree = horsLigne ? COPIE_HORS_LIGNE : COPIE;
+  const expire = Number(droit.fin) - t <= duree + RENOUVELER ? Number(droit.fin) : t + duree;
   const [{ serie }] = await q("INSERT INTO cpt_licences(compte,droit,machine,emise_le,expire_le) VALUES(?,?,?,?,?) RETURNING serie", [droit.compte, droit.id, machine, t, expire]);
   const titulaire = { id: droit.source === "beta" ? droit.reference : compte.id, nom: compte.nom, courriel: compte.courriel };
   const licence = etablir({ serie: Number(serie), palier: droit.palier, debut: Number(droit.debut), expire, maintenant: t, machine, titulaire }, cle);
