@@ -155,6 +155,16 @@ test("la synchronisation renouvelle, et la révocation atteint l'ordinateur", as
   await assert.rejects(P.synchroniser(r.jeton, pc("s")), refus("poste_libere"));
 });
 
+test("une licence arrivée à son terme garde sa période de grâce, puis cède à une nouvelle", async () => {
+  const { code, droit, compte } = await testeur();
+  const r = await P.activer(code, pc("t"), "ip8");
+  await vieillir("UPDATE cpt_droits SET fin=? WHERE id=?", [B.maintenant() - 10, droit.id]);
+  const s = await P.synchroniser(r.jeton, pc("t"));
+  assert.deepEqual([s.etat, s.licence], ["echue", null], "« échue » ne retire rien du poste");
+  await P.accorder({ compte: compte.id, palier: "pro", debut: B.maintenant() - 1, fin: B.maintenant() + 365 * JOUR, source: "achat", reference: "ACH-2" });
+  assert.equal((await P.synchroniser(r.jeton, pc("t"))).licence.droit.tier, "pro");
+});
+
 test("changer d'ordinateur se fait depuis le compte, trois fois par mois", async () => {
   const { code, compte, droit } = await testeur();
   await P.activer(code, pc("v0"), "ip5");

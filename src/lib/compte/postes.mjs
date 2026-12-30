@@ -240,7 +240,13 @@ async function posteDe(secret, poste) {
 export async function synchroniser(secret, poste) {
   const { p, pc } = await posteDe(secret, poste);
   await limiter(`synchro:${p.id}`, 60, 3600);
-  const [tenu] = p.droit ? await q(`SELECT * FROM cpt_droits WHERE id=? AND ${EN_COURS}`, [p.droit, maintenant()]) : [];
+  const [connu] = p.droit ? await q("SELECT * FROM cpt_droits WHERE id=? AND revoque_le=0", [p.droit]) : [];
+  const tenu = connu && Number(connu.fin) > maintenant() ? connu : undefined;
+  if (connu && !tenu) {
+    // Fin naturelle : la copie du poste garde sa période de grâce. Seul un droit plus récent la remplace.
+    const [{ n }] = await q(`SELECT COUNT(*) AS n FROM cpt_droits WHERE compte=? AND ${EN_COURS}`, [p.compte, maintenant()]);
+    if (!Number(n)) return { licence: null, etat: "echue", message: "Votre licence est arrivée à son terme. Vos travaux restent ouvrables et exportables.", compte: await resume(p.compte) };
+  }
   if (tenu) await q("UPDATE cpt_postes SET vu_le=?, version=?, nom=? WHERE id=?", [maintenant(), pc.version, pc.nom, p.id]);
   const place = tenu ? { droit: tenu } : await placer(p.compte, pc, "");
   return { ...(await reponse(place, pc.machine)), compte: await resume(p.compte) };
