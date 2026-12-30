@@ -11,7 +11,6 @@ import { cn } from "@/lib/utils";
 export type MenuArticle = { slug: string; title: string; dateLabel: string; category: string; cover: string | null };
 
 const QUICK = [
-  { label: "Mon compte", href: "/compte" },
   { label: "LinkedIn", href: EXTERNAL.linkedin },
   { label: "Medium", href: EXTERNAL.medium },
   { label: "Substack", href: EXTERNAL.substack },
@@ -211,7 +210,7 @@ export function Header({ latest, groupes }: { latest: MenuArticle[]; groupes: Na
                     : "border-ink/5 bg-paper/45",
             )}
           >
-          <div className="flex h-14 items-center justify-between gap-6 px-4 sm:px-5">
+          <div className="flex h-14 items-center justify-between gap-6 px-4 sm:px-5 lg:gap-3 xl:gap-6">
             <Link href="/" aria-label="IntrepidCore, accueil" className="shrink-0">
               <Logo tone={glassDark ? "sombre" : "clair"} className="h-[22px] w-auto sm:h-[24px]" />
             </Link>
@@ -234,7 +233,7 @@ export function Header({ latest, groupes }: { latest: MenuArticle[]; groupes: Na
                         }}
                         onPointerEnter={(e) => e.pointerType === "mouse" && viser(g.id, famille ? 60 : 140)}
                         className={cn(
-                          "relative inline-flex h-10 items-center gap-1.5 whitespace-nowrap px-3 text-small transition-colors",
+                          "relative inline-flex h-10 items-center gap-1.5 whitespace-nowrap px-2 xl:px-3 text-small transition-colors",
                           glassDark ? "text-night-ink-2 hover:text-night-ink" : "text-ink-2 hover:text-ink",
                           (deplie || (actif && !famille)) && (glassDark ? "text-night-ink" : "text-ink"),
                         )}
@@ -254,7 +253,7 @@ export function Header({ latest, groupes }: { latest: MenuArticle[]; groupes: Na
                     aria-current={estActif(pathname, "/tarifs") ? "page" : undefined}
                     onPointerEnter={(e) => e.pointerType === "mouse" && famille && viser(null, 60)}
                     className={cn(
-                      "relative inline-flex h-10 items-center whitespace-nowrap px-3 text-small transition-colors",
+                      "relative inline-flex h-10 items-center whitespace-nowrap px-2 xl:px-3 text-small transition-colors",
                       glassDark ? "text-night-ink-2 hover:text-night-ink" : "text-ink-2 hover:text-ink",
                       estActif(pathname, "/tarifs") && (glassDark ? "text-night-ink" : "text-ink"),
                     )}
@@ -267,6 +266,16 @@ export function Header({ latest, groupes }: { latest: MenuArticle[]; groupes: Na
             </nav>
 
             <div className="flex items-center gap-2">
+              <Link
+                href="/compte"
+                aria-current={estActif(pathname, "/compte") ? "page" : undefined}
+                className={cn(
+                  "hidden h-10 items-center whitespace-nowrap px-3 text-small transition-colors md:inline-flex lg:hidden xl:inline-flex", // entre les deux, la barre est pleine
+                  glassDark ? "text-night-ink-2 hover:text-night-ink" : "text-ink-2 hover:text-ink",
+                )}
+              >
+                Connexion
+              </Link>
               <a
                 href={EXTERNAL.beta}
                 target="_blank"
@@ -322,6 +331,25 @@ export function Header({ latest, groupes }: { latest: MenuArticle[]; groupes: Na
         className="fixed inset-0 z-40 overflow-y-auto bg-paper/95 backdrop-blur-xl"
       >
         <div className="shell grid-12 gap-y-12 pb-28 pt-[calc(var(--header-h)+2.5rem)] sm:pb-16">
+          {/* Le compte en tête : c'est ce que cherche une personne qui ouvre le menu pour se connecter. */}
+          <section
+            aria-label="Mon compte"
+            className="col-span-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border border-line bg-paper px-5 py-4"
+            style={{ animation: open ? "menu-in 420ms var(--ease-out) both" : undefined }}
+          >
+            <p className="text-small text-ink-2">
+              <span className="mr-2 text-ink">Mon compte.</span> Votre licence, vos ordinateurs et votre code d&apos;activation.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/compte" onClick={close} className="inline-flex h-10 items-center bg-ink px-4 text-small text-paper transition-colors hover:bg-cyan-ink">
+                Se connecter
+              </Link>
+              <Link href="/compte/creer" onClick={close} className="inline-flex h-10 items-center border border-ink/20 px-4 text-small text-ink transition-colors hover:border-ink">
+                Créer un compte
+              </Link>
+            </div>
+          </section>
+
           <nav aria-label="Pages du site" className="col-span-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:col-span-7" style={{ animation: open ? "menu-in 420ms var(--ease-out) both" : undefined }}>
             {groupes.map((g) => (
               <section key={g.id} aria-labelledby={`menu-${g.id}`}>
